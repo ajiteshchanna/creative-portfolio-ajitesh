@@ -143,6 +143,8 @@ h1{font-size:43px;line-height:1.2}
 .film-card:focus-visible .film-play{opacity:1}
 @media(hover:none),(pointer:coarse){.film-play{opacity:1}}
 @media(hover:hover) and (pointer:fine){.film-card:hover .film-play{opacity:1}.media-rail.dragging .film-play{opacity:0}}
+.music-soon{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:140px;color:var(--muted);font-size:14px}
+.music-soon p{margin:0}
 </style>
 </head>
 <body>
@@ -188,7 +190,6 @@ h1{font-size:43px;line-height:1.2}
 <dialog class="gallery-dialog" id="gallery" aria-labelledby="gallerytitle"><div class="modal-head"><h2 id="gallerytitle">Creative archive</h2><button class="icon close" aria-label="Close gallery"></button></div><div class="gallery-grid" id="grid"></div></dialog>
 <dialog class="detail-dialog" id="detail" aria-labelledby="detailtitle"><div class="modal-head"><h2 id="detailtitle"></h2><button class="icon close" aria-label="Close project"></button></div><div id="detailcontent"></div></dialog>
 <dialog class="gallery-dialog media-archive-dialog" id="media-archive" aria-labelledby="media-archive-title"><div class="modal-head"><h2 id="media-archive-title"></h2><button class="icon close" aria-label="Close archive"></button></div><p class="media-archive-note">Temporary cover artwork</p><div class="media-archive-grid focus-group" id="media-archive-grid"></div></dialog>
-<dialog class="detail-dialog media-detail-dialog" id="media-detail" aria-labelledby="media-detail-title"><div class="modal-head"><h2 id="media-detail-title"></h2><button class="icon close" aria-label="Close cover preview"></button></div><img id="media-detail-img" alt="" class="media-detail-cover"><p class="media-detail-note" id="media-detail-note"></p></dialog>
 <dialog class="poem-reader" id="poem-reader" aria-labelledby="poem-title"><div class="poem-bar"><button class="icon close" type="button" aria-label="Close poem"></button></div><div class="poem-scroll" id="poem-scroll"><article class="poem" id="poem"><h2 class="poem-title" id="poem-title" tabindex="-1"></h2><p class="poem-author">Ajitesh Channa</p><p class="poem-date" id="poem-date"></p><div class="poem-verses" id="poem-verses"></div></article></div><nav class="poem-nav" aria-label="Poem navigation"><button type="button" id="poem-prev"></button><button type="button" id="poem-next"></button></nav><p class="sr" id="poem-status" role="status"></p></dialog>
 <script src="assets/writings/poetry/poems.js"></script>
 <script>
@@ -309,25 +310,14 @@ function openFilmArchive(){
  $("#media-archive-title").textContent="All Films & Reels";$(".media-archive-note").hidden=true;const grid=$("#media-archive-grid");grid.classList.add("article-grid");grid.replaceChildren(...films.map(filmCard));open($("#media-archive"))
 }
 const filmView={title:"Short Films & Reels",note:"Published on Instagram & Google Drive",viewAll:"View All Films & Reels",cards:()=>films.map(filmCard),openAll:openFilmArchive,railClass:" article-rail"};
-const mediaCollections={
- music:{title:"Original Music",singular:"Music",note:"The original audio has not been added yet.",items:["Blue Reverie","Amber Resonance","Midnight Haze","Green Frequencies","Silver Stillness"]}
-};
-function mediaCard(key,index){
- const name=mediaCollections[key].items[index],btn=document.createElement("button");btn.type="button";btn.className="media-card";btn.setAttribute("aria-label","Preview "+name+" — temporary "+mediaCollections[key].singular.toLowerCase()+" cover");
- const img=document.createElement("img");img.src="assets/media/"+key+"-"+(index+1)+".jpg";img.alt="";img.className="media-cover";img.draggable=false;img.loading="lazy";
- const label=document.createElement("span");label.className="media-card-title";label.textContent=name;btn.append(img,label);btn.onclick=()=>openMediaDetail(key,index);return btn
-}
-function openMediaDetail(key,index){
- const collection=mediaCollections[key];$("#media-detail-title").textContent=collection.items[index];$("#media-detail-img").src="assets/media/"+key+"-"+(index+1)+".jpg";$("#media-detail-img").alt=collection.items[index]+" temporary cover artwork";$("#media-detail-note").textContent="Temporary cover concept. "+collection.note;open($("#media-detail"))
-}
-function openMediaArchive(key){
- const collection=mediaCollections[key];$("#media-archive-title").textContent=collection.title;$(".media-archive-note").hidden=false;const grid=$("#media-archive-grid");grid.classList.remove("article-grid");grid.replaceChildren();collection.items.forEach((_,i)=>grid.append(mediaCard(key,i)));open($("#media-archive"))
+/* Original Music: add released tracks here as {title, cover, url, platform}. The tab shows "Coming Soon" whatever this list holds,
+   until initMusic can render track cards. Replace the fallback there when that is built. */
+const tracks=[];
+function initMusic(panel){
+ panel.tabIndex=0;panel.innerHTML='<div class="music-soon"><span class="category-symbol"><svg viewBox="0 0 24 24" aria-hidden="true">'+categoryIcons.music+'</svg></span><p>Coming Soon</p></div>'
 }
 function openWritingArchive(key,heading,card){
  $("#media-archive-title").textContent=heading;$(".media-archive-note").hidden=true;const grid=$("#media-archive-grid");grid.classList.add("article-grid");grid.replaceChildren(...writingCollections[key].items.map(card));open($("#media-archive"))
-}
-function mediaView(key){
- const c=mediaCollections[key];return {title:c.title,note:"Temporary cover artwork",viewAll:"View all "+c.title.toLowerCase(),cards:()=>c.items.map((_,i)=>mediaCard(key,i)),openAll:()=>openMediaArchive(key),railClass:""}
 }
 function writingView(key,note,viewAll,heading,card=articleCard){
  const c=writingCollections[key];return {title:c.label,note,viewAll,cards:()=>c.items.map(card),openAll:()=>openWritingArchive(key,heading,card),railClass:" article-rail"}
@@ -362,7 +352,7 @@ function initWritings(panel){
 }
 initWritings($("#panel-writing"));
 initMediaPanel($("#panel-film"),filmView);
-initMediaPanel($("#panel-music"),mediaView("music"));
+initMusic($("#panel-music"));
 
 const observer=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");observer.unobserve(e.target)}}),{threshold:.08});$$(".reveal").forEach(x=>observer.observe(x));
 </script>
