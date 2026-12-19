@@ -1,0 +1,28 @@
+You are working on Ajitesh Channa's dedicated creative portfolio website in the current VS Code workspace. This is the exact exported source of our latest design iteration, not a fresh project. Treat it as the visual and functional baseline.
+
+PHASE 0 — UNDERSTAND, CHECKPOINT, VERIFY. NO REDESIGN.
+
+1. Read README.md. Inspect the current folder, dist/index.html (HTML, CSS, vanilla JS), all dist/assets files, and scripts/build-heading-font.py. Identify how the UI, interactions, local fonts and content data work. Do not rewrite or restructure anything.
+2. Check Git status. If the extracted folder is not already a Git repository, initialize Git there (never outside it) and create a baseline commit capturing the unchanged imported files, if the local Git identity is configured. Use a clear message: "Checkpoint: imported creative portfolio V2". If identity is missing, report it and ask me to configure it; do not invent an identity. If a repository already exists, do not reset, force-push or overwrite history; report its status before taking any checkpoint action. No remote/push/deployment.
+3. Run the existing static site on localhost using Python HTTP server (py -m http.server 8000 --directory dist on Windows, python equivalent if required) or an existing local server. No npm install, frontend framework, backend, external API or new dependency is necessary.
+4. Validate the current site without modifying it. If browser tooling is available, test desktop and mobile layout, both themes, toggle persistence, keyboard/focus behavior, sound on/off (audio requires a browser user gesture), image and font loading, navigation and scroll, selected work carousel, Writings/Short Films & Reels/Original Music tabs, four-cover desktop presentation, drag/touch scrolling, next/previous controls, view-all and item preview dialogs, card hover blur, education and creative toolkit animations, FAQ accordion, contact form copy behavior and console errors. If tests cannot be run, explicitly mark them NOT TESTED, not passed.
+5. Verify ALL visual baseline constraints:
+   - pure white light background and pure black dark background
+   - custom geometric font for Ajitesh Channa, Filmmaker · Writer · Creative storyteller, main section headings and main archive dialog titles
+   - Arvo text font for body, secondary text, buttons, labels and project typography
+   - current spacing, responsive layout, original concept artwork and temporary category covers
+   - preserve reveal animations, hover focus/blur, navigation transitions, sound and theme controls
+   - no changes to content, typography, images, animations or layout in Phase 0
+6. Report architecture, key file locations, baseline commit hash (or reason no commit), local run command/URL, actual test results (PASS / FAIL / NOT TESTED), known placeholder content, and any real problems. Stop after Phase 0 and wait for my explicit next instruction. Do not fix, redesign, refactor, add features, publish or push.
+
+FUTURE ITERATIONS — only after I ask:
+- Make small, targeted changes and preserve all unrelated behavior.
+- Keep the visual direction, original fonts and both pure themes.
+- Replace AC avatar / toolkit initials with image assets only when I provide or approve them.
+- Replace actual article, film/reel and music cover assets and metadata when provided; retain the interaction design.
+- Never invent real article contents, URLs, film credits, course dates or contact details.
+- Contact is currently clipboard-only; do not make it send or collect data without explicit instructions.
+- Keep assets local and avoid unnecessary external dependencies.
+- Before and after meaningful edits, check git diff and test affected flows. Report the exact changes, tests, and any unresolved issues.
+
+Do not take creative liberties with the approved baseline. Start by doing Phase 0 only.
