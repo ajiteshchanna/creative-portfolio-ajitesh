@@ -113,6 +113,30 @@ h1{font-size:43px;line-height:1.2}
 .article-grid{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:20px}
 @media(max-width:650px){.article-rail.media-rail{grid-auto-columns:calc((100% - 10px)/1.5)}.article-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:390px){.writing-tab{padding:5px 9px;font-size:11px}.article-grid{grid-template-columns:1fr}}
+@font-face{font-family:PoemDevanagari;src:url("assets/noto-serif-devanagari.ttf") format("truetype");font-weight:100 900;font-style:normal;font-display:swap}
+.poem-reader{width:100vw;max-width:100vw;height:100vh;height:100dvh;max-height:100dvh;margin:0;padding:0;border:0;border-radius:0;background:var(--bg);box-shadow:none;overflow:hidden}
+.poem-reader[open]{display:flex;flex-direction:column;animation:poem-in .28s ease-out}
+.poem-reader.closing[open]{animation:poem-out .2s ease-in forwards}
+.poem-reader::backdrop{background:var(--bg);backdrop-filter:none}
+@keyframes poem-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes poem-out{to{opacity:0;transform:translateY(10px)}}
+.poem-bar{display:flex;justify-content:flex-end;padding:14px 16px 6px;flex:none}
+.poem-bar .icon{border-radius:50%;background:var(--soft)}
+.poem-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:12px 24px 56px;text-align:center}
+.poem{max-width:640px;margin:0 auto;overflow-wrap:break-word;animation:category-in .23s ease-out}
+.poem-title{margin:0;font-family:PortfolioDisplay,PoemDevanagari,'Arial Narrow',sans-serif;font-weight:400;font-size:clamp(30px,6vw,46px);line-height:1.35;letter-spacing:.055em;text-wrap:balance;outline:none}
+.poem-title[lang="hi"]{font-family:PoemDevanagari,serif;font-weight:600;letter-spacing:0;line-height:1.55}
+.poem-author,.poem-date{margin:10px 0 0;font-size:13px;color:var(--muted);line-height:1.6}
+.poem-date{margin-top:0}
+.poem-verses{margin-top:44px;font-family:PortfolioText,Georgia,serif;font-size:17px;line-height:1.95}
+.poem-verses[lang="hi"]{font-family:PoemDevanagari,serif;font-size:19px;line-height:2.05}
+.poem-verses p{margin:0 0 2.4em}
+.poem-verses p:last-child{margin-bottom:0}
+.poem-verses span{display:block;text-wrap:balance}
+.poem-nav{flex:none;display:flex;justify-content:center;gap:12px;padding:12px 16px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.poem-nav button{display:flex;align-items:center;justify-content:center;gap:6px;min-width:128px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;font-size:13px}
+.poem-nav button:hover:not(:disabled){background:var(--soft)}
+@media(max-width:650px){.poem-scroll{padding:6px 18px 44px}.poem-verses{margin-top:34px;font-size:15.5px}.poem-verses[lang="hi"]{font-size:17.5px}}
 </style>
 </head>
 <body>
@@ -159,6 +183,8 @@ h1{font-size:43px;line-height:1.2}
 <dialog class="detail-dialog" id="detail" aria-labelledby="detailtitle"><div class="modal-head"><h2 id="detailtitle"></h2><button class="icon close" aria-label="Close project"></button></div><div id="detailcontent"></div></dialog>
 <dialog class="gallery-dialog media-archive-dialog" id="media-archive" aria-labelledby="media-archive-title"><div class="modal-head"><h2 id="media-archive-title"></h2><button class="icon close" aria-label="Close archive"></button></div><p class="media-archive-note">Temporary cover artwork</p><div class="media-archive-grid focus-group" id="media-archive-grid"></div></dialog>
 <dialog class="detail-dialog media-detail-dialog" id="media-detail" aria-labelledby="media-detail-title"><div class="modal-head"><h2 id="media-detail-title"></h2><button class="icon close" aria-label="Close cover preview"></button></div><img id="media-detail-img" alt="" class="media-detail-cover"><p class="media-detail-note" id="media-detail-note"></p></dialog>
+<dialog class="poem-reader" id="poem-reader" aria-labelledby="poem-title"><div class="poem-bar"><button class="icon close" type="button" aria-label="Close poem"></button></div><div class="poem-scroll" id="poem-scroll"><article class="poem" id="poem"><h2 class="poem-title" id="poem-title" tabindex="-1"></h2><p class="poem-author">Ajitesh Channa</p><p class="poem-date" id="poem-date"></p><div class="poem-verses" id="poem-verses"></div></article></div><nav class="poem-nav" aria-label="Poem navigation"><button type="button" id="poem-prev"></button><button type="button" id="poem-next"></button></nav><p class="sr" id="poem-status" role="status"></p></dialog>
+<script src="assets/writings/poetry/poems.js"></script>
 <script>
 const icons={sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/>',moon:'<path d="M20.7 13.1A9 9 0 1 1 10.9 3.3 7 7 0 0 0 20.7 13.1Z"/>',sound:'<path d="M3 9v6h4l5 4V5L7 9H3Zm12 0c2 2 2 4 0 6m3-9c4 4 4 8 0 12"/>',muted:'<path d="M3 9v6h4l5 4V5L7 9H3Zm13 1 5 5m0-5-5 5"/>',left:'<path d="m15 6-6 6 6 6"/>',right:'<path d="m9 6 6 6-6 6"/>',x:'<path d="m6 6 12 12M18 6 6 18"/>',plus:'<path d="M12 5v14M5 12h14"/>'};
 const svg=n=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[n]+'</svg>';
@@ -198,7 +224,7 @@ categoryTabs.forEach((tab,index)=>{tab.addEventListener("click",()=>chooseCatego
 /* Writings: three independent collections, shown in this order.
    Articles:         {title, cover, url} - external link, opens in a new tab.
    Original Stories: same {title, cover, url} shape; links go to Medium or Instagram.
-   Poetry:           empty for now; poems rendered on this site will need their own {title, lang, text} shape and renderer. */
+   Poetry:           poems read on this site; data lives in assets/writings/poetry/poems.js. */
 const writingCollections={
  articles:{label:"Articles",items:[
   {title:"What Dunki Teaches Us?",cover:"assets/writings/articles/what-dunki-teaches-us.png",url:"https://medium.com/@ac.ajiteshchanna/what-dunki-teaches-us-73a61fb75b6d"},
@@ -218,12 +244,48 @@ const writingCollections={
   {title:"Ek Shayar",cover:"assets/writings/stories/ek-shayar.png",url:"https://www.instagram.com/p/DViuYxOkRpy/"},
   {title:"Do Dost",cover:"assets/writings/stories/do-dost.png",url:"https://www.instagram.com/reel/DSWfzNzAbOn/"}
  ]},
- poetry:{label:"Poetry",empty:"Poetry will be added soon.",items:[]}
+ poetry:{label:"Poetry",items:poems}
 };
 function articleCard(item){
  const a=document.createElement("a");a.className="media-card article-card";a.href=item.url;a.target="_blank";a.rel="noopener noreferrer";a.draggable=false;a.title=item.title;a.setAttribute("aria-label",item.title+" (opens on "+(item.url.includes("instagram.com")?"Instagram":"Medium")+" in a new tab)");
  const img=document.createElement("img");img.src=item.cover;img.alt="";img.className="article-cover";img.draggable=false;img.loading="lazy";img.decoding="async";if(item.focus)img.style.objectPosition=item.focus;if(item.trim)img.classList.add("trim-margin");a.append(img);return a
 }
+const poemCover=p=>"assets/writings/poetry/"+p.file;
+function poemCard(p){
+ const b=document.createElement("button");b.type="button";b.className="media-card article-card";b.title=p.title;b.setAttribute("aria-label","Read poem: "+p.title);b.setAttribute("aria-haspopup","dialog");
+ const img=document.createElement("img");img.src=poemCover(p);img.alt="";img.className="article-cover";img.draggable=false;img.loading="lazy";img.decoding="async";b.append(img);b.onclick=()=>openPoem(poems.indexOf(p));return b
+}
+const reader=$("#poem-reader");let poemIndex=0,poemClosing=0;
+function showPoem(i){
+ poemIndex=i;const p=poems[i],title=$("#poem-title"),verses=$("#poem-verses");
+ title.textContent=p.title;title.lang=/[\u0900-\u097F]/.test(p.title)?"hi":p.lang==="hi"?"hi-Latn":p.lang;
+ $("#poem-date").textContent=p.date||"";$("#poem-date").hidden=!p.date;
+ verses.lang=p.lang;verses.replaceChildren(...p.stanzas.map(lines=>{const stanza=document.createElement("p");stanza.append(...lines.map(text=>{const line=document.createElement("span");line.textContent=text;return line}));return stanza}));
+ $("#poem-prev").disabled=i===0;$("#poem-next").disabled=i===poems.length-1;$("#poem-scroll").scrollTop=0;
+ // Restart the fade for each poem.
+ const article=$("#poem");article.style.animation="none";article.offsetWidth;article.style.animation=""
+}
+function openPoem(i){showPoem(i);$("#poem-status").textContent="";open(reader);$("#poem-scroll").scrollTop=0;$("#poem-title").focus({preventScroll:true})}
+function turnPoem(d){
+ const i=poemIndex+d;if(i<0||i>=poems.length||poemClosing)return;showPoem(i);$("#poem-status").textContent=poems[i].title+", poem "+(i+1)+" of "+poems.length;
+ // A disabled button drops focus, so move it to the new title.
+ if(!reader.contains(document.activeElement)||document.activeElement.disabled||document.activeElement===document.body)$("#poem-title").focus({preventScroll:true})
+}
+function closePoem(){
+ if(poemClosing||!reader.open)return;
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches){close(reader);return}
+ reader.classList.add("closing");clickSound("close");poemClosing=setTimeout(()=>reader.close(),200)
+}
+reader.addEventListener("close",()=>{clearTimeout(poemClosing);poemClosing=0;reader.classList.remove("closing")});
+reader.addEventListener("cancel",e=>{e.preventDefault();closePoem()});
+reader.addEventListener("keydown",e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.key==="Escape"){e.preventDefault();closePoem()}
+ else if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();turnPoem(e.key==="ArrowRight"?1:-1);clickSound()}
+});
+reader.querySelector(".close").onclick=closePoem;
+$("#poem-prev").innerHTML=svg("left")+"Previous";$("#poem-next").innerHTML="Next"+svg("right");
+$("#poem-prev").onclick=()=>turnPoem(-1);$("#poem-next").onclick=()=>turnPoem(1);
 const mediaCollections={
  film:{title:"Short Films & Reels",singular:"Film",note:"The original film or reel has not been added yet.",items:["Into the Mist","Departures","After Dark","Empty Seats","Last Light"]},
  music:{title:"Original Music",singular:"Music",note:"The original audio has not been added yet.",items:["Blue Reverie","Amber Resonance","Midnight Haze","Green Frequencies","Silver Stillness"]}
@@ -239,14 +301,14 @@ function openMediaDetail(key,index){
 function openMediaArchive(key){
  const collection=mediaCollections[key];$("#media-archive-title").textContent=collection.title;$(".media-archive-note").hidden=false;const grid=$("#media-archive-grid");grid.classList.remove("article-grid");grid.replaceChildren();collection.items.forEach((_,i)=>grid.append(mediaCard(key,i)));open($("#media-archive"))
 }
-function openWritingArchive(key,heading){
- $("#media-archive-title").textContent=heading;$(".media-archive-note").hidden=true;const grid=$("#media-archive-grid");grid.classList.add("article-grid");grid.replaceChildren(...writingCollections[key].items.map(articleCard));open($("#media-archive"))
+function openWritingArchive(key,heading,card){
+ $("#media-archive-title").textContent=heading;$(".media-archive-note").hidden=true;const grid=$("#media-archive-grid");grid.classList.add("article-grid");grid.replaceChildren(...writingCollections[key].items.map(card));open($("#media-archive"))
 }
 function mediaView(key){
  const c=mediaCollections[key];return {title:c.title,note:"Temporary cover artwork",viewAll:"View all "+c.title.toLowerCase(),cards:()=>c.items.map((_,i)=>mediaCard(key,i)),openAll:()=>openMediaArchive(key),railClass:""}
 }
-function writingView(key,note,viewAll,heading){
- const c=writingCollections[key];return {title:c.label,note,viewAll,cards:()=>c.items.map(articleCard),openAll:()=>openWritingArchive(key,heading),railClass:" article-rail"}
+function writingView(key,note,viewAll,heading,card=articleCard){
+ const c=writingCollections[key];return {title:c.label,note,viewAll,cards:()=>c.items.map(card),openAll:()=>openWritingArchive(key,heading,card),railClass:" article-rail"}
 }
 function initMediaPanel(panel,view){
  panel.innerHTML='<div class="media-panel-head"><p class="media-note">'+view.note+'</p><div class="media-controls"><button class="icon media-prev" type="button" aria-label="Previous '+view.title+' covers">'+svg("left")+'</button><button class="icon media-next" type="button" aria-label="Next '+view.title+' covers">'+svg("right")+'</button></div></div><div class="media-rail'+view.railClass+'" tabindex="0" aria-label="'+view.title+' covers"></div><div class="media-footer"><button type="button" class="media-view-all">'+view.viewAll+'</button></div>';
@@ -273,7 +335,8 @@ function initWritings(panel){
  const choose=(tab,focus=false)=>{tabs.forEach(t=>{const active=t===tab;t.setAttribute("aria-selected",String(active));t.tabIndex=active?0:-1;document.getElementById(t.getAttribute("aria-controls")).hidden=!active});if(focus)tab.focus()};
  tabs.forEach((tab,index)=>{tab.addEventListener("click",()=>choose(tab));tab.addEventListener("keydown",e=>{let next=index;if(e.key==="ArrowRight")next=(index+1)%tabs.length;else if(e.key==="ArrowLeft")next=(index+tabs.length-1)%tabs.length;else if(e.key==="Home")next=0;else if(e.key==="End")next=tabs.length-1;else return;e.preventDefault();choose(tabs[next],true);clickSound()})});
  initMediaPanel(panel.querySelector("#writing-articles"),writingView("articles","Published on Medium","View All Articles","All articles"));
- initMediaPanel(panel.querySelector("#writing-stories"),writingView("stories","Published on Medium & Instagram","View All Stories","All Original Stories"))
+ initMediaPanel(panel.querySelector("#writing-stories"),writingView("stories","Published on Medium & Instagram","View All Stories","All Original Stories"));
+ initMediaPanel(panel.querySelector("#writing-poetry"),writingView("poetry","Original poems","View All Poems","All Poems",poemCard))
 }
 initWritings($("#panel-writing"));
 $$(".media-panel[data-media=film],.media-panel[data-media=music]").forEach(p=>initMediaPanel(p,mediaView(p.dataset.media)));
