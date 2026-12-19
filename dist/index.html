@@ -197,7 +197,7 @@ categoryTabs.forEach((tab,index)=>{tab.addEventListener("click",()=>chooseCatego
 
 /* Writings: three independent collections, shown in this order.
    Articles:         {title, cover, url} - external link, opens in a new tab.
-   Original Stories: empty for now; external story links can use the same {title, cover, url} shape.
+   Original Stories: same {title, cover, url} shape; links go to Medium or Instagram.
    Poetry:           empty for now; poems rendered on this site will need their own {title, lang, text} shape and renderer. */
 const writingCollections={
  articles:{label:"Articles",items:[
@@ -209,11 +209,19 @@ const writingCollections={
   {title:"If Animal Was a Standalone Film: My Alternate Ending",cover:"assets/writings/articles/animal-alternate-ending.png",url:"https://medium.com/@ac.ajiteshchanna/if-animal-was-a-standalone-film-my-alternate-ending-1ce7436aeec8",focus:"15% 50%"},
   {title:"The Answer I Found at Ramghat",cover:"assets/writings/articles/the-answer-at-ramghat.png",url:"https://medium.com/@ac.ajiteshchanna/the-answer-i-found-at-ramghat-3a48ca99da30",focus:"50% 5%",trim:true}
  ]},
- stories:{label:"Original Stories",empty:"Original stories will be added soon.",items:[]},
+ stories:{label:"Original Stories",items:[
+  {title:"Dilkashi… (First Stage of Love)",cover:"assets/writings/stories/dilkashi.png",url:"https://medium.com/@ac.ajiteshchanna/dilkashi-first-stage-of-love-c3941d0af7e4"},
+  {title:"Unsss… (Second Stage of Love)",cover:"assets/writings/stories/unsss.png",url:"https://medium.com/@ac.ajiteshchanna/unsss-second-stage-of-love-27fc30354024"},
+  {title:"Mohobbat… (Third Stage of Love)",cover:"assets/writings/stories/mohobbat.png",url:"https://medium.com/@ac.ajiteshchanna/mohobbat-third-stage-of-love-fbcc88a2a092"},
+  {title:"Unlike Charges…",cover:"assets/writings/stories/unlike-charges.png",url:"https://medium.com/@ac.ajiteshchanna/unlike-charges-0a2c1f5ee174"},
+  {title:"The Lost Connection… (Part I)",cover:"assets/writings/stories/the-lost-connection.png",url:"https://medium.com/@ac.ajiteshchanna/the-lost-connection-part-i-e5c3e67a4b77"},
+  {title:"Ek Shayar",cover:"assets/writings/stories/ek-shayar.png",url:"https://www.instagram.com/p/DViuYxOkRpy/"},
+  {title:"Do Dost",cover:"assets/writings/stories/do-dost.png",url:"https://www.instagram.com/reel/DSWfzNzAbOn/"}
+ ]},
  poetry:{label:"Poetry",empty:"Poetry will be added soon.",items:[]}
 };
 function articleCard(item){
- const a=document.createElement("a");a.className="media-card article-card";a.href=item.url;a.target="_blank";a.rel="noopener noreferrer";a.draggable=false;a.title=item.title;a.setAttribute("aria-label",item.title+" (opens on Medium in a new tab)");
+ const a=document.createElement("a");a.className="media-card article-card";a.href=item.url;a.target="_blank";a.rel="noopener noreferrer";a.draggable=false;a.title=item.title;a.setAttribute("aria-label",item.title+" (opens on "+(item.url.includes("instagram.com")?"Instagram":"Medium")+" in a new tab)");
  const img=document.createElement("img");img.src=item.cover;img.alt="";img.className="article-cover";img.draggable=false;img.loading="lazy";img.decoding="async";if(item.focus)img.style.objectPosition=item.focus;if(item.trim)img.classList.add("trim-margin");a.append(img);return a
 }
 const mediaCollections={
@@ -231,13 +239,15 @@ function openMediaDetail(key,index){
 function openMediaArchive(key){
  const collection=mediaCollections[key];$("#media-archive-title").textContent=collection.title;$(".media-archive-note").hidden=false;const grid=$("#media-archive-grid");grid.classList.remove("article-grid");grid.replaceChildren();collection.items.forEach((_,i)=>grid.append(mediaCard(key,i)));open($("#media-archive"))
 }
-function openArticleArchive(){
- $("#media-archive-title").textContent="All articles";$(".media-archive-note").hidden=true;const grid=$("#media-archive-grid");grid.classList.add("article-grid");grid.replaceChildren(...writingCollections.articles.items.map(articleCard));open($("#media-archive"))
+function openWritingArchive(key,heading){
+ $("#media-archive-title").textContent=heading;$(".media-archive-note").hidden=true;const grid=$("#media-archive-grid");grid.classList.add("article-grid");grid.replaceChildren(...writingCollections[key].items.map(articleCard));open($("#media-archive"))
 }
 function mediaView(key){
  const c=mediaCollections[key];return {title:c.title,note:"Temporary cover artwork",viewAll:"View all "+c.title.toLowerCase(),cards:()=>c.items.map((_,i)=>mediaCard(key,i)),openAll:()=>openMediaArchive(key),railClass:""}
 }
-const articleView={title:"Articles",note:"Published on Medium",viewAll:"View All Articles",cards:()=>writingCollections.articles.items.map(articleCard),openAll:openArticleArchive,railClass:" article-rail"};
+function writingView(key,note,viewAll,heading){
+ const c=writingCollections[key];return {title:c.label,note,viewAll,cards:()=>c.items.map(articleCard),openAll:()=>openWritingArchive(key,heading),railClass:" article-rail"}
+}
 function initMediaPanel(panel,view){
  panel.innerHTML='<div class="media-panel-head"><p class="media-note">'+view.note+'</p><div class="media-controls"><button class="icon media-prev" type="button" aria-label="Previous '+view.title+' covers">'+svg("left")+'</button><button class="icon media-next" type="button" aria-label="Next '+view.title+' covers">'+svg("right")+'</button></div></div><div class="media-rail'+view.railClass+'" tabindex="0" aria-label="'+view.title+' covers"></div><div class="media-footer"><button type="button" class="media-view-all">'+view.viewAll+'</button></div>';
  const rail=panel.querySelector(".media-rail"),prev=panel.querySelector(".media-prev"),next=panel.querySelector(".media-next");
@@ -262,7 +272,8 @@ function initWritings(panel){
  const tabs=[...panel.querySelectorAll(".writing-tab")];
  const choose=(tab,focus=false)=>{tabs.forEach(t=>{const active=t===tab;t.setAttribute("aria-selected",String(active));t.tabIndex=active?0:-1;document.getElementById(t.getAttribute("aria-controls")).hidden=!active});if(focus)tab.focus()};
  tabs.forEach((tab,index)=>{tab.addEventListener("click",()=>choose(tab));tab.addEventListener("keydown",e=>{let next=index;if(e.key==="ArrowRight")next=(index+1)%tabs.length;else if(e.key==="ArrowLeft")next=(index+tabs.length-1)%tabs.length;else if(e.key==="Home")next=0;else if(e.key==="End")next=tabs.length-1;else return;e.preventDefault();choose(tabs[next],true);clickSound()})});
- initMediaPanel(panel.querySelector("#writing-articles"),articleView)
+ initMediaPanel(panel.querySelector("#writing-articles"),writingView("articles","Published on Medium","View All Articles","All articles"));
+ initMediaPanel(panel.querySelector("#writing-stories"),writingView("stories","Published on Medium & Instagram","View All Stories","All Original Stories"))
 }
 initWritings($("#panel-writing"));
 $$(".media-panel[data-media=film],.media-panel[data-media=music]").forEach(p=>initMediaPanel(p,mediaView(p.dataset.media)));
