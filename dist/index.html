@@ -137,6 +137,12 @@ h1{font-size:43px;line-height:1.2}
 .poem-nav button{display:flex;align-items:center;justify-content:center;gap:6px;min-width:128px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;font-size:13px}
 .poem-nav button:hover:not(:disabled){background:var(--soft)}
 @media(max-width:650px){.poem-scroll{padding:6px 18px 44px}.poem-verses{margin-top:34px;font-size:15.5px}.poem-verses[lang="hi"]{font-size:17.5px}}
+.film-card{position:relative}
+.film-play{position:absolute;right:3%;bottom:5%;width:13%;min-width:16px;max-width:32px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:#000a;color:#fff;border:1px solid #fff6;opacity:0;transition:opacity .28s;pointer-events:none}
+.film-play svg{width:55%;height:55%;fill:currentColor;stroke:none}
+.film-card:focus-visible .film-play{opacity:1}
+@media(hover:none),(pointer:coarse){.film-play{opacity:1}}
+@media(hover:hover) and (pointer:fine){.film-card:hover .film-play{opacity:1}.media-rail.dragging .film-play{opacity:0}}
 </style>
 </head>
 <body>
@@ -173,7 +179,7 @@ h1{font-size:43px;line-height:1.2}
 <section class="section reveal"><h2 class="section-label">A few things to know</h2><div class="faq">
 <details><summary>What kind of creative work do you do?<span data-icon="plus"></span></summary><p>I work across cinematic storytelling, creative writing, editing, and visual experimentation.</p></details>
 <details><summary>Can we collaborate on a film or script?<span data-icon="plus"></span></summary><p>Yes. Share the idea, its intended format, and the stage you're at so we can explore how to work together.</p></details>
-<details><summary>Are these projects completed films?<span data-icon="plus"></span></summary><p>The project visuals in this initial portfolio are illustrative concept artwork, not released-film stills. Project details will be expanded as the archive develops.</p></details>
+<details><summary>Are these projects completed films?<span data-icon="plus"></span></summary><p>The projects in Selected Work are conceptual, shown with illustrative concept artwork rather than released-film stills. The projects in Short Films &amp; Reels are published filmmaking work; select a cover to watch it. Project details will be expanded as the archive develops.</p></details>
 <details><summary>How can I get in touch?<span data-icon="plus"></span></summary><p>Use the collaboration form to prepare a message. Direct contact details will be added once confirmed.</p></details>
 </div><p style="margin-top:22px;color:var(--muted);font-size:15px">Have something in mind? <button class="textbtn contact-trigger">Let's talk.</button></p></section>
 <footer class="footer"><span>© 2026 Ajitesh Channa</span><button id="backtop">Back to top</button></footer>
@@ -286,8 +292,24 @@ reader.addEventListener("keydown",e=>{
 reader.querySelector(".close").onclick=closePoem;
 $("#poem-prev").innerHTML=svg("left")+"Previous";$("#poem-next").innerHTML="Next"+svg("right");
 $("#poem-prev").onclick=()=>turnPoem(-1);$("#poem-next").onclick=()=>turnPoem(1);
+/* Short Films & Reels, in display order. Each cover opens its video on the named platform. */
+const films=[
+ {title:"Chai Ki Tapri",cover:"assets/films/chai-ki-tapri.png",platform:"Google Drive",url:"https://drive.google.com/file/d/1-H_qk-tWpYctV9yYeWGj0rxyod0oTNbr/view"},
+ {title:"Kuch Kehna Tha",cover:"assets/films/kuch-kehna-tha.png",platform:"Instagram",url:"https://www.instagram.com/reel/DUbEfnhDEzJ/"},
+ {title:"The Man Who Believed",cover:"assets/films/the-man-who-believed.png",platform:"Instagram",url:"https://www.instagram.com/reel/DeEpPsyBGWK/"},
+ {title:"Mai Kon Hu",cover:"assets/films/mai-kon-hu.png",platform:"Instagram",url:"https://www.instagram.com/reel/DaFuSORBGsh/"},
+ {title:"Akhri Baar Bye",cover:"assets/films/akhri-baar-bye.png",platform:"Instagram",url:"https://www.instagram.com/reel/DPI63KRkYJ8/"},
+ {title:"Junoon: The Psycho Killer",cover:"assets/films/junoon.png",platform:"Instagram",url:"https://www.instagram.com/reel/DThqe9ej6yy/"}
+];
+function filmCard(item){
+ const a=articleCard(item);a.classList.add("film-card");a.setAttribute("aria-label",item.title+" (opens video on "+item.platform+" in a new tab)");
+ const play=document.createElement("span");play.className="film-play";play.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7Z"/></svg>';a.append(play);return a
+}
+function openFilmArchive(){
+ $("#media-archive-title").textContent="All Films & Reels";$(".media-archive-note").hidden=true;const grid=$("#media-archive-grid");grid.classList.add("article-grid");grid.replaceChildren(...films.map(filmCard));open($("#media-archive"))
+}
+const filmView={title:"Short Films & Reels",note:"Published on Instagram & Google Drive",viewAll:"View All Films & Reels",cards:()=>films.map(filmCard),openAll:openFilmArchive,railClass:" article-rail"};
 const mediaCollections={
- film:{title:"Short Films & Reels",singular:"Film",note:"The original film or reel has not been added yet.",items:["Into the Mist","Departures","After Dark","Empty Seats","Last Light"]},
  music:{title:"Original Music",singular:"Music",note:"The original audio has not been added yet.",items:["Blue Reverie","Amber Resonance","Midnight Haze","Green Frequencies","Silver Stillness"]}
 };
 function mediaCard(key,index){
@@ -339,7 +361,8 @@ function initWritings(panel){
  initMediaPanel(panel.querySelector("#writing-poetry"),writingView("poetry","Original poems","View All Poems","All Poems",poemCard))
 }
 initWritings($("#panel-writing"));
-$$(".media-panel[data-media=film],.media-panel[data-media=music]").forEach(p=>initMediaPanel(p,mediaView(p.dataset.media)));
+initMediaPanel($("#panel-film"),filmView);
+initMediaPanel($("#panel-music"),mediaView("music"));
 
 const observer=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");observer.unobserve(e.target)}}),{threshold:.08});$$(".reveal").forEach(x=>observer.observe(x));
 </script>
