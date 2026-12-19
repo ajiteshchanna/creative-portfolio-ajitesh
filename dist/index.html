@@ -101,6 +101,17 @@ h1{font-size:43px;line-height:1.2}
 .icon-fadein{overflow:hidden;box-shadow:0 0 0 1px var(--line)}
 .icon-fadein img{transform:scale(2.28)}
 @media(max-width:340px){.stack.focus-group li{gap:8px}.stack-use{white-space:nowrap}}
+.writing-tabs{display:flex;width:fit-content;max-width:100%;margin:0 auto 14px;gap:2px;padding:3px;background:var(--soft);border:1px solid var(--line);border-radius:10px}
+.writing-tab{min-height:30px;padding:5px 13px;border-radius:7px;color:var(--muted);font-size:12px;line-height:1.25;transition:background .2s,color .2s,box-shadow .2s}
+.writing-tab:hover{color:var(--ink)}.writing-tab[aria-selected=true]{color:var(--ink);background:var(--panel);box-shadow:0 1px 4px #00000013}
+:root[data-theme=dark] .writing-tab[aria-selected=true]{background:#292929;box-shadow:none}
+.writing-panel{animation:category-in .23s ease-out}.writing-panel[hidden]{display:none}
+.writing-empty{margin:0;padding:34px 12px 36px;text-align:center;color:var(--muted);font-size:14px}
+.article-card{text-decoration:none}
+.article-cover{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:var(--soft);border-radius:10px;border:1px solid var(--line);pointer-events:none}
+.article-grid{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:20px}
+@media(max-width:650px){.article-rail.media-rail{grid-auto-columns:calc((100% - 10px)/1.5)}.article-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:390px){.writing-tab{padding:5px 9px;font-size:11px}.article-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -172,7 +183,7 @@ const rail=$("#rail");function nav(){const max=rail.scrollWidth-rail.clientWidth
 let openDialogs=[];function open(d){if(d.open)return;d.showModal();openDialogs.push(d);document.body.style.overflow="hidden";clickSound("open")}function close(d){if(d.open){d.close();clickSound("close")}}$$("dialog").forEach(d=>{d.querySelector(".close").onclick=()=>close(d);d.addEventListener("click",e=>{if(e.target===d){let r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close(d)}});d.addEventListener("close",()=>{openDialogs=openDialogs.filter(x=>x!==d);if(!openDialogs.length)document.body.style.overflow=""})});
 $$(".gallery-trigger").forEach(b=>b.onclick=()=>open($("#gallery")));$$(".contact-trigger").forEach(b=>b.onclick=()=>open($("#contact")));
 function showProject(i){const p=projects[i];$("#detailtitle").textContent=p.title;$("#detailcontent").innerHTML=art(p)+'<p class="detail-meta">'+p.type+' · Illustrative preview</p><p class="detail-text">'+p.desc+'</p>';open($("#detail"))}
-document.addEventListener("click",e=>{if(e.target.closest("button,summary")&&!e.target.closest("#sound,.close,.contact-trigger,.gallery-trigger,.card"))clickSound()});document.addEventListener("pointerover",e=>{if(audio?.state==="running"&&e.target.closest(".card,.media-card,.icon,summary")&&!e.target.closest(".card,.media-card,.icon,summary").contains(e.relatedTarget))clickSound("hover")});
+document.addEventListener("click",e=>{if(e.target.closest("button,summary,a.media-card")&&!e.target.closest("#sound,.close,.contact-trigger,.gallery-trigger,.card"))clickSound()});document.addEventListener("pointerover",e=>{if(audio?.state==="running"&&e.target.closest(".card,.media-card,.icon,summary")&&!e.target.closest(".card,.media-card,.icon,summary").contains(e.relatedTarget))clickSound("hover")});
 $("#backtop").onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
 $("#contactform").onsubmit=async e=>{e.preventDefault();let d=new FormData(e.target),message="Name: "+d.get("name")+"\nEmail: "+d.get("email")+"\nProject: "+d.get("type")+"\nTimeline: "+d.get("timeline")+"\n\n"+d.get("message");try{await navigator.clipboard.writeText(message);$("#feedback").textContent="Message copied. Nothing has been sent."}catch{const a=document.createElement("textarea");a.value=message;$("#contact").append(a);a.select();let ok=document.execCommand("copy");a.remove();$("#feedback").textContent=ok?"Message copied. Nothing has been sent.":"Clipboard unavailable. Please copy the text from the form."}};
 
@@ -183,8 +194,28 @@ function chooseCategory(tab,focus=false){categoryTabs.forEach(btn=>{const active
 categoryTabs.forEach((tab,index)=>{tab.addEventListener("click",()=>chooseCategory(tab));tab.addEventListener("keydown",e=>{let next=index;if(e.key==="ArrowRight")next=(index+1)%categoryTabs.length;else if(e.key==="ArrowLeft")next=(index+categoryTabs.length-1)%categoryTabs.length;else if(e.key==="Home")next=0;else if(e.key==="End")next=categoryTabs.length-1;else return;e.preventDefault();chooseCategory(categoryTabs[next],true);clickSound()})});
 
 
+/* Writings: three independent collections, shown in this order.
+   Articles:         {title, cover, url} - external link, opens in a new tab.
+   Original Stories: empty for now; external story links can use the same {title, cover, url} shape.
+   Poetry:           empty for now; poems rendered on this site will need their own {title, lang, text} shape and renderer. */
+const writingCollections={
+ articles:{label:"Articles",items:[
+  {title:"What Dunki Teaches Us?",cover:"assets/writings/articles/what-dunki-teaches-us.png",url:"https://medium.com/@ac.ajiteshchanna/what-dunki-teaches-us-73a61fb75b6d"},
+  {title:"When OTT Found the Lost Authenticity in Indian Cinema!",cover:"assets/writings/articles/ott-authenticity.png",url:"https://medium.com/@ac.ajiteshchanna/when-ott-found-the-lost-authenticity-in-indian-cinema-12e117342590"},
+  {title:"Baahubali is Mahabharata: It is Always the Same Story",cover:"assets/writings/articles/baahubali-mahabharata.png",url:"https://medium.com/@ac.ajiteshchanna/2-baahubali-is-mahabharata-it-is-always-the-same-story-1fee127a2144"},
+  {title:"Rockstar: A Symphony of Love, Loss, and Stardom",cover:"assets/writings/articles/rockstar-symphony.png",url:"https://medium.com/@ac.ajiteshchanna/1-rockstar-a-symphony-of-love-loss-and-stardom-23abdfbe9482"},
+  {title:"Multiverse of Mirzapur",cover:"assets/writings/articles/multiverse-of-mirzapur.png",url:"https://medium.com/@ac.ajiteshchanna/multiverse-of-mirzapur-29cd60d32a75"},
+  {title:"If Animal Was a Standalone Film: My Alternate Ending",cover:"assets/writings/articles/animal-alternate-ending.png",url:"https://medium.com/@ac.ajiteshchanna/if-animal-was-a-standalone-film-my-alternate-ending-1ce7436aeec8"},
+  {title:"The Answer I Found at Ramghat",cover:"assets/writings/articles/the-answer-at-ramghat.png",url:"https://medium.com/@ac.ajiteshchanna/the-answer-i-found-at-ramghat-3a48ca99da30"}
+ ]},
+ stories:{label:"Original Stories",empty:"Original stories will be added soon.",items:[]},
+ poetry:{label:"Poetry",empty:"Poetry will be added soon.",items:[]}
+};
+function articleCard(item){
+ const a=document.createElement("a");a.className="media-card article-card";a.href=item.url;a.target="_blank";a.rel="noopener noreferrer";a.draggable=false;a.title=item.title;a.setAttribute("aria-label",item.title+" (opens on Medium in a new tab)");
+ const img=document.createElement("img");img.src=item.cover;img.alt="";img.className="article-cover";img.draggable=false;img.loading="lazy";img.decoding="async";a.append(img);return a
+}
 const mediaCollections={
- writing:{title:"Writings",singular:"Article",note:"The original article has not been added yet.",items:["Ink & Paper","The Quiet Desk","Between the Shelves","Through the Rain","The Cinema Journal"]},
  film:{title:"Short Films & Reels",singular:"Film",note:"The original film or reel has not been added yet.",items:["Into the Mist","Departures","After Dark","Empty Seats","Last Light"]},
  music:{title:"Original Music",singular:"Music",note:"The original audio has not been added yet.",items:["Blue Reverie","Amber Resonance","Midnight Haze","Green Frequencies","Silver Stillness"]}
 };
@@ -197,18 +228,24 @@ function openMediaDetail(key,index){
  const collection=mediaCollections[key];$("#media-detail-title").textContent=collection.items[index];$("#media-detail-img").src="assets/media/"+key+"-"+(index+1)+".jpg";$("#media-detail-img").alt=collection.items[index]+" temporary cover artwork";$("#media-detail-note").textContent="Temporary cover concept. "+collection.note;open($("#media-detail"))
 }
 function openMediaArchive(key){
- const collection=mediaCollections[key];$("#media-archive-title").textContent=collection.title;const grid=$("#media-archive-grid");grid.replaceChildren();collection.items.forEach((_,i)=>grid.append(mediaCard(key,i)));open($("#media-archive"))
+ const collection=mediaCollections[key];$("#media-archive-title").textContent=collection.title;$(".media-archive-note").hidden=false;const grid=$("#media-archive-grid");grid.classList.remove("article-grid");grid.replaceChildren();collection.items.forEach((_,i)=>grid.append(mediaCard(key,i)));open($("#media-archive"))
 }
-function initMediaPanel(panel){
- const key=panel.dataset.media,collection=mediaCollections[key];
- panel.innerHTML='<div class="media-panel-head"><p class="media-note">Temporary cover artwork</p><div class="media-controls"><button class="icon media-prev" type="button" aria-label="Previous '+collection.title+' covers">'+svg("left")+'</button><button class="icon media-next" type="button" aria-label="Next '+collection.title+' covers">'+svg("right")+'</button></div></div><div class="media-rail" tabindex="0" aria-label="'+collection.title+' covers"></div><div class="media-footer"><button type="button" class="media-view-all">View all '+collection.title.toLowerCase()+'</button></div>';
+function openArticleArchive(){
+ $("#media-archive-title").textContent="All articles";$(".media-archive-note").hidden=true;const grid=$("#media-archive-grid");grid.classList.add("article-grid");grid.replaceChildren(...writingCollections.articles.items.map(articleCard));open($("#media-archive"))
+}
+function mediaView(key){
+ const c=mediaCollections[key];return {title:c.title,note:"Temporary cover artwork",viewAll:"View all "+c.title.toLowerCase(),cards:()=>c.items.map((_,i)=>mediaCard(key,i)),openAll:()=>openMediaArchive(key),railClass:""}
+}
+const articleView={title:"Articles",note:"Published on Medium",viewAll:"View All Articles",cards:()=>writingCollections.articles.items.map(articleCard),openAll:openArticleArchive,railClass:" article-rail"};
+function initMediaPanel(panel,view){
+ panel.innerHTML='<div class="media-panel-head"><p class="media-note">'+view.note+'</p><div class="media-controls"><button class="icon media-prev" type="button" aria-label="Previous '+view.title+' covers">'+svg("left")+'</button><button class="icon media-next" type="button" aria-label="Next '+view.title+' covers">'+svg("right")+'</button></div></div><div class="media-rail'+view.railClass+'" tabindex="0" aria-label="'+view.title+' covers"></div><div class="media-footer"><button type="button" class="media-view-all">'+view.viewAll+'</button></div>';
  const rail=panel.querySelector(".media-rail"),prev=panel.querySelector(".media-prev"),next=panel.querySelector(".media-next");
- collection.items.forEach((_,i)=>rail.append(mediaCard(key,i)));
+ rail.append(...view.cards());
  const nav=()=>{const max=rail.scrollWidth-rail.clientWidth;prev.disabled=rail.scrollLeft<=3;next.disabled=rail.scrollLeft>=max-3};
  const step=()=>rail.querySelector(".media-card").getBoundingClientRect().width+10;
  const move=d=>rail.scrollBy({left:d*step(),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
  prev.onclick=()=>move(-1);next.onclick=()=>move(1);rail.addEventListener("scroll",nav,{passive:true});new ResizeObserver(nav).observe(rail);nav();
- rail.addEventListener("keydown",e=>{if(e.target===rail&&(e.key==="ArrowRight"||e.key==="ArrowLeft")){e.preventDefault();move(e.key==="ArrowRight"?1:-1);clickSound()}});
+ rail.addEventListener("keydown",e=>{dragged=false;if(e.target===rail&&(e.key==="ArrowRight"||e.key==="ArrowLeft")){e.preventDefault();move(e.key==="ArrowRight"?1:-1);clickSound()}});
  // Native touch and trackpad scrolling remain available; mouse drag adds an alternative.
  let down=false,dragged=false,startX=0,startLeft=0;
  rail.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse"||e.button!==0)return;down=true;dragged=false;startX=e.clientX;startLeft=rail.scrollLeft});
@@ -216,9 +253,18 @@ function initMediaPanel(panel){
  const endDrag=e=>{if(!down)return;down=false;if(dragged){rail.classList.remove("dragging");if(rail.hasPointerCapture(e.pointerId))rail.releasePointerCapture(e.pointerId);rail.scrollTo({left:Math.round(rail.scrollLeft/step())*step(),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"})}};
  rail.addEventListener("pointerup",endDrag);rail.addEventListener("pointercancel",endDrag);rail.addEventListener("pointerleave",e=>{if(!dragged)down=false});
  rail.addEventListener("click",e=>{if(dragged){e.stopImmediatePropagation();e.preventDefault();dragged=false}},true);
- panel.querySelector(".media-view-all").onclick=()=>openMediaArchive(key)
+ panel.querySelector(".media-view-all").onclick=view.openAll
 }
-$$(".media-panel").forEach(initMediaPanel);
+function initWritings(panel){
+ const keys=Object.keys(writingCollections);
+ panel.innerHTML='<div class="writing-tabs" role="tablist" aria-label="Writing types">'+keys.map((k,i)=>'<button type="button" class="writing-tab" role="tab" id="writing-tab-'+k+'" aria-controls="writing-'+k+'" aria-selected="'+(i===0)+'" tabindex="'+(i?-1:0)+'">'+writingCollections[k].label+'</button>').join("")+'</div>'+keys.map((k,i)=>'<div class="writing-panel" role="tabpanel" id="writing-'+k+'" aria-labelledby="writing-tab-'+k+'"'+(i?' hidden':'')+'>'+(writingCollections[k].empty?'<p class="writing-empty">'+writingCollections[k].empty+'</p>':'')+'</div>').join("");
+ const tabs=[...panel.querySelectorAll(".writing-tab")];
+ const choose=(tab,focus=false)=>{tabs.forEach(t=>{const active=t===tab;t.setAttribute("aria-selected",String(active));t.tabIndex=active?0:-1;document.getElementById(t.getAttribute("aria-controls")).hidden=!active});if(focus)tab.focus()};
+ tabs.forEach((tab,index)=>{tab.addEventListener("click",()=>choose(tab));tab.addEventListener("keydown",e=>{let next=index;if(e.key==="ArrowRight")next=(index+1)%tabs.length;else if(e.key==="ArrowLeft")next=(index+tabs.length-1)%tabs.length;else if(e.key==="Home")next=0;else if(e.key==="End")next=tabs.length-1;else return;e.preventDefault();choose(tabs[next],true);clickSound()})});
+ initMediaPanel(panel.querySelector("#writing-articles"),articleView)
+}
+initWritings($("#panel-writing"));
+$$(".media-panel[data-media=film],.media-panel[data-media=music]").forEach(p=>initMediaPanel(p,mediaView(p.dataset.media)));
 
 const observer=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");observer.unobserve(e.target)}}),{threshold:.08});$$(".reveal").forEach(x=>observer.observe(x));
 </script>
