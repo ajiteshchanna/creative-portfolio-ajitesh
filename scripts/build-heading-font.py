@@ -76,6 +76,23 @@ make('period',220,[],[[(80,0),(140,0),(140,60),(80,60)]]);cmap[46]='period'
 make('middot',240,[],[[(90,310),(150,310),(150,370),(90,370)]]);cmap[183]='middot'
 make('colon',220,[],[[(80,100),(140,100),(140,160),(80,160)],[(80,420),(140,420),(140,480),(80,480)]]);cmap[58]='colon'
 make('apostrophe',220,[[(130,700),(86,515)]]);cmap[39]='apostrophe';cmap[8217]='apostrophe'
+# Figures and ampersand, on the same grid and stroke as the letters.
+# Added after the earlier glyphs so that their order and outlines stay unchanged.
+extra={
+'0':('zero',600,[[(300,700),(468,585),(525,350),(468,115),(300,0),(132,115),(75,350),(132,585),(300,700)]], [[(245,285),(355,415),(245,415)]]),
+'1':('one',470,[[(92,535),(265,700),(265,0)],[(110,0),(400,0)]], [[(150,85),(235,85),(235,205)]]),
+'2':('two',600,[[(85,550),(205,700),(395,700),(505,575),(505,465),(95,0),(525,0)]], [[(290,85),(435,85),(362,185)]]),
+'3':('three',590,[[(88,700),(495,700),(270,420),(420,385),(515,275),(505,140),(390,25),(250,0),(78,92)]], [[(245,215),(360,150),(360,280)]]),
+'4':('four',630,[[(430,0),(430,700),(75,210),(565,210)]], [[(255,295),(345,295),(345,420)]]),
+'5':('five',600,[[(498,700),(135,700),(112,405),(295,432),(455,368),(522,240),(488,105),(355,8),(220,0),(80,82)]], [[(225,215),(340,150),(340,280)]]),
+'6':('six',610,[[(455,700),(270,555),(140,375),(88,210),(165,65),(305,0),(450,55),(525,195),(462,342),(318,400),(130,325)]], [[(255,135),(255,265),(375,200)]]),
+'7':('seven',570,[[(65,700),(515,700),(205,0)]], [[(120,585),(240,585),(120,465)]]),
+'8':('eight',600,[[(300,700),(465,612),(465,480),(300,370),(135,480),(135,612),(300,700)],[(300,370),(510,250),(510,130),(300,0),(90,130),(90,250),(300,370)]], [[(255,135),(255,245),(355,190)]]),
+'9':('nine',610,[[(155,0),(340,145),(470,325),(522,490),(445,635),(305,700),(160,645),(85,505),(148,358),(292,300),(480,375)]], [[(355,565),(355,435),(235,500)]]),
+'&':('ampersand',640,[[(555,0),(175,470),(150,590),(240,700),(355,700),(435,610),(410,505),(125,290),(78,160),(150,40),(290,0),(430,60),(545,265)]], [[(205,120),(205,230),(290,175)]]),
+}
+for ch,(name,w,st,tr) in extra.items():
+    make(name,w,st,tr); cmap[ord(ch)]=name
 fb=FontBuilder(1000,isTTF=True);fb.setupGlyphOrder(list(glyphs));fb.setupCharacterMap(cmap);fb.setupGlyf(glyphs);fb.setupHorizontalMetrics(metrics);fb.setupHorizontalHeader(ascent=820,descent=-180);fb.setupNameTable({'familyName':'Channa Geometry','styleName':'Regular','uniqueFontIdentifier':'ChannaGeometry-Regular-v1','fullName':'Channa Geometry Regular','psName':'ChannaGeometry-Regular','version':'Version 1.000'});fb.setupOS2(sTypoAscender=820,sTypoDescender=-180,usWinAscent=850,usWinDescent=180,usWeightClass=400);fb.setupPost();fb.setupMaxp()
 out=Path('dist/assets/channa-geometry.ttf');fb.save(out)
 f=TTFont(out); print(f['name'].getDebugName(1),len(f.getBestCmap()),out.stat().st_size)

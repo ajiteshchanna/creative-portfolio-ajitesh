@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
+<script>
+/* Apply the saved theme before first paint. The theme controls are set up by the main script. */
+(function(){var t="light";try{t=localStorage.getItem("ac-theme")==="dark"?"dark":"light"}catch(e){}document.documentElement.dataset.theme=t;if(t==="dark")document.querySelector('meta[name="theme-color"]').content="#000000"})();
+</script>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <title>Ajitesh Channa — Creative Portfolio</title>
 <meta name="description" content="Ajitesh Channa — filmmaker, writer and creative storyteller.">
 <style>
