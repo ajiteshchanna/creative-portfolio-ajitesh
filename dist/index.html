@@ -107,8 +107,9 @@ h1{font-size:43px;line-height:1.2}
 :root[data-theme=dark] .writing-tab[aria-selected=true]{background:#292929;box-shadow:none}
 .writing-panel{animation:category-in .23s ease-out}.writing-panel[hidden]{display:none}
 .writing-empty{margin:0;padding:34px 12px 36px;text-align:center;color:var(--muted);font-size:14px}
-.article-card{text-decoration:none}
-.article-cover{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:var(--soft);border-radius:10px;border:1px solid var(--line);pointer-events:none}
+.article-card{text-decoration:none;overflow:hidden}
+.article-cover{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--soft);border-radius:10px;border:1px solid var(--line);pointer-events:none}
+.article-cover.trim-margin{transform:scale(1.045)}
 .article-grid{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:20px}
 @media(max-width:650px){.article-rail.media-rail{grid-auto-columns:calc((100% - 10px)/1.5)}.article-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:390px){.writing-tab{padding:5px 9px;font-size:11px}.article-grid{grid-template-columns:1fr}}
@@ -205,15 +206,15 @@ const writingCollections={
   {title:"Baahubali is Mahabharata: It is Always the Same Story",cover:"assets/writings/articles/baahubali-mahabharata.png",url:"https://medium.com/@ac.ajiteshchanna/2-baahubali-is-mahabharata-it-is-always-the-same-story-1fee127a2144"},
   {title:"Rockstar: A Symphony of Love, Loss, and Stardom",cover:"assets/writings/articles/rockstar-symphony.png",url:"https://medium.com/@ac.ajiteshchanna/1-rockstar-a-symphony-of-love-loss-and-stardom-23abdfbe9482"},
   {title:"Multiverse of Mirzapur",cover:"assets/writings/articles/multiverse-of-mirzapur.png",url:"https://medium.com/@ac.ajiteshchanna/multiverse-of-mirzapur-29cd60d32a75"},
-  {title:"If Animal Was a Standalone Film: My Alternate Ending",cover:"assets/writings/articles/animal-alternate-ending.png",url:"https://medium.com/@ac.ajiteshchanna/if-animal-was-a-standalone-film-my-alternate-ending-1ce7436aeec8"},
-  {title:"The Answer I Found at Ramghat",cover:"assets/writings/articles/the-answer-at-ramghat.png",url:"https://medium.com/@ac.ajiteshchanna/the-answer-i-found-at-ramghat-3a48ca99da30"}
+  {title:"If Animal Was a Standalone Film: My Alternate Ending",cover:"assets/writings/articles/animal-alternate-ending.png",url:"https://medium.com/@ac.ajiteshchanna/if-animal-was-a-standalone-film-my-alternate-ending-1ce7436aeec8",focus:"15% 50%"},
+  {title:"The Answer I Found at Ramghat",cover:"assets/writings/articles/the-answer-at-ramghat.png",url:"https://medium.com/@ac.ajiteshchanna/the-answer-i-found-at-ramghat-3a48ca99da30",focus:"50% 5%",trim:true}
  ]},
  stories:{label:"Original Stories",empty:"Original stories will be added soon.",items:[]},
  poetry:{label:"Poetry",empty:"Poetry will be added soon.",items:[]}
 };
 function articleCard(item){
  const a=document.createElement("a");a.className="media-card article-card";a.href=item.url;a.target="_blank";a.rel="noopener noreferrer";a.draggable=false;a.title=item.title;a.setAttribute("aria-label",item.title+" (opens on Medium in a new tab)");
- const img=document.createElement("img");img.src=item.cover;img.alt="";img.className="article-cover";img.draggable=false;img.loading="lazy";img.decoding="async";a.append(img);return a
+ const img=document.createElement("img");img.src=item.cover;img.alt="";img.className="article-cover";img.draggable=false;img.loading="lazy";img.decoding="async";if(item.focus)img.style.objectPosition=item.focus;if(item.trim)img.classList.add("trim-margin");a.append(img);return a
 }
 const mediaCollections={
  film:{title:"Short Films & Reels",singular:"Film",note:"The original film or reel has not been added yet.",items:["Into the Mist","Departures","After Dark","Empty Seats","Last Light"]},
