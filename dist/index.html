@@ -145,6 +145,8 @@ h1{font-size:43px;line-height:1.2}
 @media(hover:hover) and (pointer:fine){.film-card:hover .film-play{opacity:1}.media-rail.dragging .film-play{opacity:0}}
 .music-soon{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:140px;color:var(--muted);font-size:14px}
 .music-soon p{margin:0}
+.footer{flex-wrap:wrap}.social{flex-basis:100%;display:flex;flex-wrap:wrap;gap:4px 22px;margin-bottom:14px}.social a{padding:4px 0}.social a:hover{color:var(--ink)}
+.form-foot .primary{flex:none;white-space:nowrap}.primary[aria-disabled=true]{opacity:.5;cursor:default;transform:none}.feedback.failed{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -152,7 +154,23 @@ h1{font-size:43px;line-height:1.2}
 <div class="wrap">
 <header class="top"><div class="mark"><span class="avatar"><img src="assets/profile.webp" alt="Ajitesh Channa"></span></div><nav class="tools" aria-label="Display preferences"><button class="icon" id="sound" aria-label="Mute interaction sounds" aria-pressed="true" title="Toggle sound"></button><div class="switch" aria-label="Color theme"><button class="icon" id="light" aria-label="Light theme" title="Light theme"></button><button class="icon" id="dark" aria-label="Dark theme" title="Dark theme"></button></div></nav></header>
 <div class="identity"><h1>Ajitesh Channa</h1><div class="role">Filmmaker · Writer · Creative storyteller</div><div class="actions"><button class="primary contact-trigger">Let's create</button><button class="textbtn gallery-trigger">Explore my work</button></div></div>
-<div class="intro"><p>I'm a storyteller drawn to the space between <strong>frames and words</strong>. I explore ideas through cinema, writing, visual experiments and the worlds that emerge when those disciplines meet.</p><p>From the first line of a script to the last frame of a film, I care about the details that make a story feel alive. <button class="gallery-trigger">Explore the creative archive.</button></p><div class="status">Open to creative collaborations</div></div>
+<div class="intro">
+  <p>
+  I’ve always been fascinated by stories; the ones we watch on a screen, the ones we find between the pages of a book, and the ones quietly unfolding around us.
+</p>
+
+<p>
+  Sometimes, an idea becomes a film. Sometimes, it finds its way into a poem, a screenplay or an article. I enjoy exploring human emotions, relationships and the little things in life that often go unnoticed.
+</p>
+
+<p>
+  For me, creativity is about making someone feel something, even long after the story has ended.
+</p>
+
+<p>
+  <strong>This is my little corner of the world, where those stories live.</strong>
+</p>
+  <div class="status">Open to creative collaborations</div></div>
 <section class="section reveal"><div class="section-head"><h2 class="section-label">Selected work</h2><div class="controls"><button class="gallery-open gallery-trigger">View all</button><button class="icon" id="prev" aria-label="Previous project"></button><button class="icon" id="next" aria-label="Next project"></button></div></div></section>
 </div>
 <div class="rail" id="rail" aria-label="Selected creative projects" tabindex="0"></div>
@@ -182,11 +200,11 @@ h1{font-size:43px;line-height:1.2}
 <details><summary>What kind of creative work do you do?<span data-icon="plus"></span></summary><p>I work across cinematic storytelling, creative writing, editing, and visual experimentation.</p></details>
 <details><summary>Can we collaborate on a film or script?<span data-icon="plus"></span></summary><p>Yes. Share the idea, its intended format, and the stage you're at so we can explore how to work together.</p></details>
 <details><summary>What is in Selected work?<span data-icon="plus"></span></summary><p>Two short films, an original story, a poem and an article. The films, story and article open in a new tab where they are published; the poem, Tu Hai, can be read here. Short Films &amp; Reels and Writings hold the wider collection.</p></details>
-<details><summary>How can I get in touch?<span data-icon="plus"></span></summary><p>Use the collaboration form to prepare a message. Direct contact details will be added once confirmed.</p></details>
+<details><summary>How can I get in touch?<span data-icon="plus"></span></summary><p>Use the collaboration form to send a message, or email <a href="mailto:ac.ajiteshchanna@gmail.com">ac.ajiteshchanna@gmail.com</a>. Instagram, Medium and X links are at the bottom of the page.</p></details>
 </div><p style="margin-top:22px;color:var(--muted);font-size:15px">Have something in mind? <button class="textbtn contact-trigger">Let's talk.</button></p></section>
-<footer class="footer"><span>© 2026 Ajitesh Channa</span><button id="backtop">Back to top</button></footer>
+<footer class="footer"><nav class="social" aria-label="Contact and social links"><a href="mailto:ac.ajiteshchanna@gmail.com" aria-label="Email Ajitesh Channa at ac.ajiteshchanna@gmail.com">Email</a><a href="https://www.instagram.com/ajitesh_channa/" target="_blank" rel="me noopener noreferrer" aria-label="Instagram (opens in a new tab)">Instagram</a><a href="https://medium.com/@ac.ajiteshchanna" target="_blank" rel="me noopener noreferrer" aria-label="Medium (opens in a new tab)">Medium</a><a href="https://x.com/ajitesh_channa" target="_blank" rel="me noopener noreferrer" aria-label="X, formerly Twitter (opens in a new tab)">X</a></nav><span>© 2026 Ajitesh Channa</span><button id="backtop">Back to top</button></footer>
 </div></main>
-<dialog id="contact" aria-labelledby="contacttitle"><div class="modal-head"><h2 id="contacttitle">Let's create</h2><button class="icon close" aria-label="Close"></button></div><p class="modal-sub">Tell me what you're imagining.</p><form id="contactform"><label>Your name<input name="name" autocomplete="name" placeholder="Name" required></label><label>Email address<input name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label><div class="pair"><label>Project type<select name="type" required><option value="">Choose a type</option><option>Film / video</option><option>Writing</option><option>Creative collaboration</option><option>Other</option></select></label><label>Timeline<select name="timeline"><option>Flexible</option><option>This month</option><option>Next 1–3 months</option><option>Exploring an idea</option></select></label></div><label>About your project<textarea name="message" placeholder="What story are we telling?" required></textarea></label><div class="form-foot"><span class="form-note">Preview mode: copy your message; no email is sent.</span><button type="submit" class="primary">Copy message</button></div><p class="feedback" id="feedback" role="status"></p></form></dialog>
+<dialog id="contact" aria-labelledby="contacttitle"><div class="modal-head"><h2 id="contacttitle">Let's create</h2><button class="icon close" aria-label="Close"></button></div><p class="modal-sub">Tell me what you're imagining.</p><form id="contactform"><label>Your name<input name="name" maxlength="100" autocomplete="name" placeholder="Name" required></label><label>Email address<input name="email" type="email" maxlength="254" autocomplete="email" placeholder="you@example.com" required></label><div class="pair"><label>Project type<select name="type" required><option value="">Choose a type</option><option>Film / video</option><option>Writing</option><option>Creative collaboration</option><option>Other</option></select></label><label>Timeline<select name="timeline"><option>Flexible</option><option>This month</option><option>Next 1–3 months</option><option>Exploring an idea</option></select></label></div><label>About your project<textarea name="message" maxlength="5000" placeholder="What story are we telling?" required></textarea></label><div class="sr" aria-hidden="true"><label>Leave this empty<input name="contact_ref" tabindex="-1" autocomplete="off"></label></div><div class="form-foot"><span class="form-note">Your email address is only used to reply to you.</span><button type="submit" class="primary">Send message</button></div><p class="feedback" id="feedback" role="status"></p></form></dialog>
 <dialog class="gallery-dialog" id="gallery" aria-labelledby="gallerytitle"><div class="modal-head"><h2 id="gallerytitle">Creative archive</h2><button class="icon close" aria-label="Close gallery"></button></div><div class="gallery-grid" id="grid"></div></dialog>
 <dialog class="gallery-dialog media-archive-dialog" id="media-archive" aria-labelledby="media-archive-title"><div class="modal-head"><h2 id="media-archive-title"></h2><button class="icon close" aria-label="Close archive"></button></div><p class="media-archive-note">Temporary cover artwork</p><div class="media-archive-grid focus-group" id="media-archive-grid"></div></dialog>
 <dialog class="poem-reader" id="poem-reader" aria-labelledby="poem-title"><div class="poem-bar"><button class="icon close" type="button" aria-label="Close poem"></button></div><div class="poem-scroll" id="poem-scroll"><article class="poem" id="poem"><h2 class="poem-title" id="poem-title" tabindex="-1"></h2><p class="poem-author">Ajitesh Channa</p><p class="poem-date" id="poem-date"></p><div class="poem-verses" id="poem-verses"></div></article></div><nav class="poem-nav" aria-label="Poem navigation"><button type="button" id="poem-prev"></button><button type="button" id="poem-next"></button></nav><p class="sr" id="poem-status" role="status"></p></dialog>
@@ -206,9 +224,30 @@ $("#prev").innerHTML=svg("left");$("#next").innerHTML=svg("right");$$("[data-ico
 const rail=$("#rail");function nav(){const max=rail.scrollWidth-rail.clientWidth;$("#prev").disabled=rail.scrollLeft<4;$("#next").disabled=rail.scrollLeft>=max-4}function move(d){const w=rail.querySelector(".card").getBoundingClientRect().width+16;rail.scrollBy({left:d*w,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"})}$("#prev").onclick=()=>move(-1);$("#next").onclick=()=>move(1);rail.addEventListener("scroll",nav,{passive:true});window.addEventListener("resize",nav);rail.onkeydown=e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();move(e.key==="ArrowRight"?1:-1);clickSound()}};nav();
 let openDialogs=[];function open(d){if(d.open)return;d.showModal();openDialogs.push(d);document.body.style.overflow="hidden";clickSound("open")}function close(d){if(d.open){d.close();clickSound("close")}}$$("dialog").forEach(d=>{d.querySelector(".close").onclick=()=>close(d);d.addEventListener("click",e=>{if(e.target===d){let r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close(d)}});d.addEventListener("close",()=>{openDialogs=openDialogs.filter(x=>x!==d);if(!openDialogs.length)document.body.style.overflow=""})});
 $$(".gallery-trigger").forEach(b=>b.onclick=()=>open($("#gallery")));$$(".contact-trigger").forEach(b=>b.onclick=()=>open($("#contact")));
-document.addEventListener("click",e=>{if(e.target.closest("button,summary,a.media-card,a.card")&&!e.target.closest("#sound,.close,.contact-trigger,.gallery-trigger,button.card"))clickSound()});document.addEventListener("pointerover",e=>{if(audio?.state==="running"&&e.target.closest(".card,.media-card,.icon,summary")&&!e.target.closest(".card,.media-card,.icon,summary").contains(e.relatedTarget))clickSound("hover")});
+document.addEventListener("click",e=>{if(e.target.closest("button,summary,a.media-card,a.card,.social a")&&!e.target.closest("#sound,.close,.contact-trigger,.gallery-trigger,button.card"))clickSound()});document.addEventListener("pointerover",e=>{if(audio?.state==="running"&&e.target.closest(".card,.media-card,.icon,summary")&&!e.target.closest(".card,.media-card,.icon,summary").contains(e.relatedTarget))clickSound("hover")});
 $("#backtop").onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
-$("#contactform").onsubmit=async e=>{e.preventDefault();let d=new FormData(e.target),message="Name: "+d.get("name")+"\nEmail: "+d.get("email")+"\nProject: "+d.get("type")+"\nTimeline: "+d.get("timeline")+"\n\n"+d.get("message");try{await navigator.clipboard.writeText(message);$("#feedback").textContent="Message copied. Nothing has been sent."}catch{const a=document.createElement("textarea");a.value=message;$("#contact").append(a);a.select();let ok=document.execCommand("copy");a.remove();$("#feedback").textContent=ok?"Message copied. Nothing has been sent.":"Clipboard unavailable. Please copy the text from the form."}};
+/* Contact form: api/contact.js emails the message. The text stays in the form unless it was sent. */
+const contactForm=$("#contactform"),feedback=$("#feedback"),sendButton=contactForm.querySelector("[type=submit]"),EMAIL="ac.ajiteshchanna@gmail.com";let sending=false;
+function showFeedback(text,failed){
+ feedback.classList.toggle("failed",!!failed);feedback.textContent=text;
+ if(failed){const a=document.createElement("a");a.href="mailto:"+EMAIL;a.textContent=EMAIL;feedback.append(" You can also email ",a,".")}
+}
+function setSending(on){
+ sending=on;sendButton.setAttribute("aria-disabled",String(on));sendButton.textContent=on?"Sending…":"Send message";contactForm.setAttribute("aria-busy",String(on));
+ contactForm.querySelectorAll("input,textarea").forEach(f=>f.readOnly=on);contactForm.querySelectorAll("select").forEach(f=>f.disabled=on)
+}
+contactForm.addEventListener("input",()=>{if(!sending)showFeedback("")});
+contactForm.onsubmit=async e=>{
+ e.preventDefault();if(sending)return;
+ const data=Object.fromEntries(new FormData(contactForm));setSending(true);showFeedback("Sending your message…");
+ try{
+  const res=await fetch("/api/contact",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data),signal:AbortSignal.timeout(20000)});
+  const result=await res.json().catch(()=>null);
+  if(res.ok&&result&&result.ok){contactForm.reset();showFeedback("Thank you. Your message has been sent.")}
+  else showFeedback(result&&result.error||"Your message could not be sent. Please try again.",true)
+ }catch{showFeedback("Your message could not be sent. Check your connection and try again.",true)}
+ setSending(false)
+};
 
 const categoryIcons={writing:'<path d="M12 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l3 3 3-3h5a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2h-8Zm0-14v14"/>',film:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 3v18M17 3v18M3 8h4M3 16h4M17 8h4M17 16h4"/>',music:'<path d="M9 18V5l11-2v13M9 18a3 3 0 1 1-3-3c1.7 0 3 1.3 3 3Zm11-2a3 3 0 1 1-3-3c1.7 0 3 1.3 3 3Z"/>'};
 $$("[data-category-icon]").forEach(el=>el.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+categoryIcons[el.dataset.categoryIcon]+'</svg>');
