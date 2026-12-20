@@ -9,8 +9,62 @@
 (function(){var t="light";try{t=localStorage.getItem("ac-theme")==="dark"?"dark":"light"}catch(e){}document.documentElement.dataset.theme=t;if(t==="dark")document.querySelector('meta[name="theme-color"]').content="#000000"})();
 </script>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<title>Ajitesh Channa — Creative Portfolio</title>
-<meta name="description" content="Ajitesh Channa — filmmaker, writer and creative storyteller.">
+<title>Ajitesh Channa — Filmmaker, Writer and Creative Storyteller</title>
+<meta name="description" content="Ajitesh Channa is a filmmaker, writer and creative storyteller. Explore his short films, original stories, poetry and articles through his creative portfolio.">
+<meta name="author" content="Ajitesh Channa">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ajitesh Channa">
+<meta property="og:title" content="Ajitesh Channa — Filmmaker, Writer and Creative Storyteller">
+<meta property="og:description" content="Ajitesh Channa is a filmmaker, writer and creative storyteller. Explore his short films, original stories, poetry and articles through his creative portfolio.">
+<meta property="og:image" content="/assets/social-card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Black-and-white portrait of Ajitesh Channa beside the words Filmmaker, Writer, Creative Storyteller">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@ajitesh_channa">
+<meta name="twitter:creator" content="@ajitesh_channa">
+<meta name="twitter:title" content="Ajitesh Channa — Filmmaker, Writer and Creative Storyteller">
+<meta name="twitter:description" content="Ajitesh Channa is a filmmaker, writer and creative storyteller. Explore his short films, original stories, poetry and articles through his creative portfolio.">
+<meta name="twitter:image" content="/assets/social-card.jpg">
+<meta name="twitter:image:alt" content="Black-and-white portrait of Ajitesh Channa beside the words Filmmaker, Writer, Creative Storyteller">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Person",
+   "@id": "#person",
+   "name": "Ajitesh Channa",
+   "jobTitle": [
+    "Filmmaker",
+    "Writer",
+    "Creative Storyteller"
+   ],
+   "description": "Ajitesh Channa is a filmmaker, writer and creative storyteller. Explore his short films, original stories, poetry and articles through his creative portfolio.",
+   "image": "/assets/optimized/profile.webp",
+   "sameAs": [
+    "https://www.instagram.com/ajitesh_channa/",
+    "https://medium.com/@ac.ajiteshchanna",
+    "https://x.com/ajitesh_channa"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "#website",
+   "name": "Ajitesh Channa",
+   "description": "Ajitesh Channa is a filmmaker, writer and creative storyteller. Explore his short films, original stories, poetry and articles through his creative portfolio.",
+   "inLanguage": "en",
+   "author": {
+    "@id": "#person"
+   },
+   "about": {
+    "@id": "#person"
+   }
+  }
+ ]
+}
+</script>
 <link rel="preload" href="assets/optimized/fonts/arvo-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/optimized/fonts/arvo-bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/optimized/fonts/channa-geometry.woff2" as="font" type="font/woff2" crossorigin>
@@ -144,7 +198,7 @@ h1{font-size:43px;line-height:1.2}
 <body>
 <main id="top">
 <div class="wrap">
-<header class="top"><div class="mark"><span class="avatar"><img src="assets/optimized/profile.webp" alt="Ajitesh Channa" fetchpriority="high"></span></div><nav class="tools" aria-label="Display preferences"><button class="icon" id="sound" aria-label="Mute interaction sounds" aria-pressed="true" title="Toggle sound"></button><div class="switch" aria-label="Color theme"><button class="icon" id="light" aria-label="Light theme" title="Light theme"></button><button class="icon" id="dark" aria-label="Dark theme" title="Dark theme"></button></div></nav></header>
+<header class="top"><div class="mark"><span class="avatar"><img src="assets/optimized/profile.webp" alt="Ajitesh Channa" fetchpriority="high"></span></div><nav class="tools" aria-label="Display preferences"><button class="icon" id="sound" aria-label="Mute interaction sounds" aria-pressed="true" title="Toggle sound"></button><div class="switch" role="group" aria-label="Color theme"><button class="icon" id="light" aria-label="Light theme" title="Light theme"></button><button class="icon" id="dark" aria-label="Dark theme" title="Dark theme"></button></div></nav></header>
 <div class="identity"><h1>Ajitesh Channa</h1><div class="role">Filmmaker · Writer · Creative storyteller</div><div class="actions"><button class="primary contact-trigger">Let's create</button><button class="textbtn gallery-trigger">Explore my work</button></div></div>
 <div class="intro">
   <p>
@@ -165,7 +219,7 @@ h1{font-size:43px;line-height:1.2}
   <div class="status">Open to creative collaborations</div></div>
 <section class="section reveal"><div class="section-head"><h2 class="section-label">Selected work</h2><div class="controls"><button class="gallery-open gallery-trigger">View all</button><button class="icon" id="prev" aria-label="Previous project"></button><button class="icon" id="next" aria-label="Next project"></button></div></div></section>
 </div>
-<div class="rail" id="rail" aria-label="Selected creative projects" tabindex="0"></div>
+<div class="rail" id="rail" role="group" aria-label="Selected creative projects" tabindex="0"></div>
 <div class="wrap">
 
 <section class="categories reveal" aria-label="Explore creative work by medium">
@@ -369,7 +423,7 @@ function writingView(key,note,viewAll,heading,card=articleCard){
  const c=writingCollections[key];return {title:c.label,note,viewAll,cards:()=>c.items.map(card),openAll:()=>openWritingArchive(key,heading,card),railClass:" article-rail"}
 }
 function initMediaPanel(panel,view){
- panel.innerHTML='<div class="media-panel-head"><p class="media-note">'+view.note+'</p><div class="media-controls"><button class="icon media-prev" type="button" aria-label="Previous '+view.title+' covers">'+svg("left")+'</button><button class="icon media-next" type="button" aria-label="Next '+view.title+' covers">'+svg("right")+'</button></div></div><div class="media-rail'+view.railClass+'" tabindex="0" aria-label="'+view.title+' covers"></div><div class="media-footer"><button type="button" class="media-view-all">'+view.viewAll+'</button></div>';
+ panel.innerHTML='<div class="media-panel-head"><p class="media-note">'+view.note+'</p><div class="media-controls"><button class="icon media-prev" type="button" aria-label="Previous '+view.title+' covers">'+svg("left")+'</button><button class="icon media-next" type="button" aria-label="Next '+view.title+' covers">'+svg("right")+'</button></div></div><div class="media-rail'+view.railClass+'" tabindex="0" role="group" aria-label="'+view.title+' covers"></div><div class="media-footer"><button type="button" class="media-view-all">'+view.viewAll+'</button></div>';
  const rail=panel.querySelector(".media-rail"),prev=panel.querySelector(".media-prev"),next=panel.querySelector(".media-next");
  rail.append(...view.cards());rail.querySelectorAll("img").forEach(img=>img.sizes=RAIL_SIZES);
  const nav=()=>{const max=rail.scrollWidth-rail.clientWidth;prev.disabled=rail.scrollLeft<=3;next.disabled=rail.scrollLeft>=max-3};

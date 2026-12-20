@@ -48,6 +48,6 @@ test('dist holds only what the site serves', () => {
   assert.deepEqual(files(dist).sort().filter((f) => !f.startsWith('assets/optimized/')), [
     'assets/arvo-OFL.txt', 'assets/arvo-bold.ttf', 'assets/arvo-regular.ttf', 'assets/channa-geometry.ttf',
     'assets/favicon.svg', 'assets/noto-serif-devanagari-OFL.txt', 'assets/noto-serif-devanagari.ttf',
-    'assets/writings/poetry/poems.js', 'index.html',
-  ]);
+    'assets/social-card.jpg', 'assets/writings/poetry/poems.js', 'index.html', 'robots.txt',
+  ].concat(fs.existsSync(path.join(dist, 'sitemap.xml')) ? ['sitemap.xml'] : []));
 });

@@ -37,7 +37,7 @@ Never put the key in `.env.example`, in anything under `dist/`, in a commit or i
 ## Test
 
 ```powershell
-node --test tests/contact.test.js tests/assets.test.js
+node --test tests/*.test.js
 ```
 
 `contact.test.js` replaces Resend with a stand-in, so it sends nothing. To check real delivery, set up the key, submit the form on the local server, then confirm the email arrives (check spam too), that Reply goes to the address you typed, and that the message appears in the Resend dashboard.
@@ -75,6 +75,27 @@ Before relying on the form in production, complete the list below.
 - [ ] **Vercel environment variables.** Add `RESEND_API_KEY` and `RESEND_FROM_EMAIL` for Production and Preview. `.env` is not uploaded through Git.
 - [ ] **Production delivery check.** After deploying, submit the live form and confirm that the email arrives, is not marked as spam, and that Reply addresses the visitor.
 
+## Search and link previews
+
+The page title, description, Open Graph and X card tags and the Person and WebSite structured data are in the head of `dist/index.html`. `node scripts/build-social-card.js` redraws the preview image, `dist/assets/social-card.jpg`.
+
+### Set the production address
+
+The address is not final, so the site has no canonical link and no sitemap yet, and the preview image address is relative, which most social networks cannot load. Once the address is confirmed in Vercel:
+
+```powershell
+node scripts/set-site-url.js https://YOUR-ADDRESS
+node --test tests/assets.test.js tests/seo.test.js
+```
+
+Review the diff, deploy, then:
+
+- Check that `/robots.txt`, `/sitemap.xml` and `/assets/social-card.jpg` open.
+- Check the link in the Facebook Sharing Debugger and the LinkedIn Post Inspector, and by pasting it into a chat or draft post.
+- Submit the sitemap in Google Search Console and run the Rich Results Test or the Schema Markup Validator.
+
+Vercel sends `X-Robots-Tag: noindex` on preview deployments by default, so they stay out of search results. That does not apply to a custom domain assigned to a non-production branch. Check a preview with `curl -I`.
+
 ## What is where
 
 - `dist/` - everything that gets deployed.
@@ -87,7 +108,8 @@ Before relying on the form in production, complete the list below.
 - `scripts/dev-server.js` - local server for the site and the endpoint.
 - `scripts/optimize-images.js`, `scripts/build-web-fonts.py` - regenerate `dist/assets/optimized/`.
 - `scripts/build-heading-font.py` - source of the custom heading font (`dist/assets/channa-geometry.ttf`). Needs fontTools; only for regenerating that font.
-- `tests/` - endpoint and asset tests, and the browser suites in `tests/browser/`.
+- `scripts/set-site-url.js`, `scripts/build-social-card.js` - see "Search and link previews".
+- `tests/` - endpoint, asset and metadata tests, and the browser suites in `tests/browser/`.
 - `vercel.json`, `.vercelignore`, `.env.example` - deployment settings and the list of environment variables.
 - `ASSET_AUDIT.md` - size of every image and font, before and after optimization.
 - `CLAUDE_CODE_HANDOFF.txt` - notes for continuing work with Claude Code.
