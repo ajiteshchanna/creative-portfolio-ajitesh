@@ -1,45 +1,47 @@
-# Asset audit (Phase 8A)
+# Asset audit
 
 Sizes in KB (1 KB = 1,024 bytes). Originals are unchanged; optimized copies are in `dist/assets/optimized/`.
 
-- Original images and fonts: **61.65 MB**, of which 60.53 MB belongs to files the page uses and 1.12 MB to files it does not (Phase 8B).
+Since Phase 8B: fonts with an optimized copy and `favicon.svg` stay in `dist/assets/`; other used originals are in `source-assets/artwork/` under the path shown; unused files are in `source-assets/unused/`.
+
+- Original images and fonts: **61.65 MB**, of which 60.53 MB belongs to files the page uses and 1.12 MB to files it does not.
 - All optimized copies together: **4.93 MB**.
 
 | File | Format | Pixels | Original KB | Optimized KB |
 |---|---|---|---:|---|
-| amatic-sc-bold.ttf | TTF |  | 152.5 | not used |
+| amatic-sc-bold.ttf | TTF |  | 152.5 | unused, moved |
 | arvo-bold.ttf | TTF |  | 36.8 | 17.3 |
 | arvo-regular.ttf | TTF |  | 37.9 | 17.4 |
-| atom.jpg | JPEG | 887×443 | 99.5 | not used |
+| atom.jpg | JPEG | 887×443 | 99.5 | unused, moved |
 | channa-geometry.ttf | TTF |  | 10.0 | 3.1 |
-| dracula.jpg | JPEG | 887×444 | 89.6 | not used |
+| dracula.jpg | JPEG | 887×444 | 89.6 | unused, moved |
 | favicon.svg | SVG |  | 0.3 | as is |
-| ghosts.jpg | JPEG | 887×443 | 97.8 | not used |
+| ghosts.jpg | JPEG | 887×443 | 97.8 | unused, moved |
 | noto-serif-devanagari.ttf | TTF |  | 739.9 | 294.3 |
-| playfair-display.ttf | TTF |  | 188.8 | not used |
+| playfair-display.ttf | TTF |  | 188.8 | unused, moved |
 | profile.webp | JPEG | 1023×775 | 35.1 | 24.1 |
-| socha.jpg | JPEG | 887×444 | 99.1 | not used |
+| socha.jpg | JPEG | 887×444 | 99.1 | unused, moved |
 | films/akhri-baar-bye.png | PNG | 1672×941 | 330.7 | 640: 12.0 / 1280: 26.5 |
 | films/chai-ki-tapri.png | PNG | 1701×925 | 1,550.7 | 640: 24.1 / 1280: 56.4 |
 | films/junoon.png | PNG | 1672×941 | 1,531.0 | 640: 17.6 / 1280: 48.1 |
 | films/kuch-kehna-tha.png | PNG | 1672×941 | 2,091.7 | 640: 35.3 / 1280: 86.7 |
 | films/mai-kon-hu.png | PNG | 1672×941 | 690.1 | 640: 8.5 / 1280: 17.5 |
 | films/the-man-who-believed.png | PNG | 1672×941 | 2,278.0 | 640: 40.7 / 1280: 129.8 |
-| media/film-1.jpg | JPEG | 324×323 | 23.3 | not used |
-| media/film-2.jpg | JPEG | 324×323 | 36.6 | not used |
-| media/film-3.jpg | JPEG | 323×323 | 32.3 | not used |
-| media/film-4.jpg | JPEG | 324×323 | 26.7 | not used |
-| media/film-5.jpg | JPEG | 324×323 | 25.7 | not used |
-| media/music-1.jpg | JPEG | 324×324 | 15.2 | not used |
-| media/music-2.jpg | JPEG | 324×324 | 18.7 | not used |
-| media/music-3.jpg | JPEG | 323×324 | 27.4 | not used |
-| media/music-4.jpg | JPEG | 324×324 | 14.0 | not used |
-| media/music-5.jpg | JPEG | 324×324 | 15.7 | not used |
-| media/writing-1.jpg | JPEG | 324×324 | 32.1 | not used |
-| media/writing-2.jpg | JPEG | 324×324 | 23.8 | not used |
-| media/writing-3.jpg | JPEG | 323×324 | 45.3 | not used |
-| media/writing-4.jpg | JPEG | 324×324 | 47.6 | not used |
-| media/writing-5.jpg | JPEG | 324×324 | 31.1 | not used |
+| media/film-1.jpg | JPEG | 324×323 | 23.3 | unused, moved |
+| media/film-2.jpg | JPEG | 324×323 | 36.6 | unused, moved |
+| media/film-3.jpg | JPEG | 323×323 | 32.3 | unused, moved |
+| media/film-4.jpg | JPEG | 324×323 | 26.7 | unused, moved |
+| media/film-5.jpg | JPEG | 324×323 | 25.7 | unused, moved |
+| media/music-1.jpg | JPEG | 324×324 | 15.2 | unused, moved |
+| media/music-2.jpg | JPEG | 324×324 | 18.7 | unused, moved |
+| media/music-3.jpg | JPEG | 323×324 | 27.4 | unused, moved |
+| media/music-4.jpg | JPEG | 324×324 | 14.0 | unused, moved |
+| media/music-5.jpg | JPEG | 324×324 | 15.7 | unused, moved |
+| media/writing-1.jpg | JPEG | 324×324 | 32.1 | unused, moved |
+| media/writing-2.jpg | JPEG | 324×324 | 23.8 | unused, moved |
+| media/writing-3.jpg | JPEG | 323×324 | 45.3 | unused, moved |
+| media/writing-4.jpg | JPEG | 324×324 | 47.6 | unused, moved |
+| media/writing-5.jpg | JPEG | 324×324 | 31.1 | unused, moved |
 | toolkit/bandlab.png | JPEG | 1200×1200 | 51.2 | 3.3 |
 | toolkit/chatgpt.png | WEBP | 1280×1280 | 29.6 | 2.8 |
 | toolkit/claude.png | WEBP | 3840×3840 | 68.1 | 5.2 |

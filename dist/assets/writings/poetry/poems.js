@@ -1,8 +1,8 @@
 /* Poems shown in Writings > Poetry, in display order.
-   title: poem title   file: cover in this folder   lang: "hi" (Devanagari) or "hi-Latn" (Roman Hindi)
+   title: poem title   file: cover name in source-assets/artwork/writings/poetry/, without .png   lang: "hi" (Devanagari) or "hi-Latn" (Roman Hindi)
    date: optional   stanzas: array of stanzas, each an array of lines, exactly as written by the author. */
 const poems=[
-{title:"Tu Hai",file:"tu-hai.png",lang:"hi-Latn",stanzas:[
+{title:"Tu Hai",file:"tu-hai",lang:"hi-Latn",stanzas:[
  [
   "Manzil tak pohochne wali har rah mein tu hai,",
   "Rab se mangi har dua mein tu hai.",
@@ -48,7 +48,7 @@ const poems=[
   "Is bekhayali mein aana wala khayal bhi tu hai."
  ]
 ]},
-{title:"एक कहानी",file:"ek-kahani.png",lang:"hi",stanzas:[
+{title:"एक कहानी",file:"ek-kahani",lang:"hi",stanzas:[
  [
   "ये कहानी है उस लड़के की,",
   "जो एक जंग लड़ा करता था।",
@@ -86,7 +86,7 @@ const poems=[
   "जो कई कहानियाँ बोल गया।"
  ]
 ]},
-{title:"Tera Afsaana",file:"tera-afsaana.png",lang:"hi-Latn",stanzas:[
+{title:"Tera Afsaana",file:"tera-afsaana",lang:"hi-Latn",stanzas:[
  [
   "Yeh baarishon ka mausam tera fasana raha,",
   "In boondon ne aakar yeh taraana kaha.",
@@ -109,7 +109,7 @@ const poems=[
   "..."
  ]
 ]},
-{title:"पैग़ाम",file:"paigaam.png",lang:"hi",stanzas:[
+{title:"पैग़ाम",file:"paigaam",lang:"hi",stanzas:[
  [
   "मैं तेरी बातें ख़ुद से ख़ुद ही करता रहा,",
   "ख़ामोशी में भी तेरी आवाज़ सुनता रहा।",
@@ -129,7 +129,7 @@ const poems=[
   "इस मौसम की पहली बारिश में, मेरा तेरे लिए ये पैग़ाम है।"
  ]
 ]},
-{title:"Akelapan",file:"akelapan.png",lang:"hi",date:"July 18, 2025",stanzas:[
+{title:"Akelapan",file:"akelapan",lang:"hi",date:"July 18, 2025",stanzas:[
  [
   "अकेलापन क्या होता है,",
   "शायद कोई न समझ पाया...",
@@ -147,7 +147,7 @@ const poems=[
   "तब जो बचता है, वही होता है — अकेलापन।"
  ]
 ]},
-{title:"तेरा ज़िक्र",file:"tera-zikr.png",lang:"hi",stanzas:[
+{title:"तेरा ज़िक्र",file:"tera-zikr",lang:"hi",stanzas:[
  [
   "तेरा ज़िक्र हो मेरे हर गीत में",
   "चेहरा सिर्फ़ तेरा हो मेरी प्रीत में..."
@@ -167,7 +167,7 @@ const poems=[
   "ये सोचकर रोज़ ऐसे ख़त मैं लिखता हूँ..."
  ]
 ]},
-{title:"Koi Hai Jo Bohot Udaas Hai",file:"koi-hai-jo-bohot-udaas-hai.png",lang:"hi-Latn",stanzas:[
+{title:"Koi Hai Jo Bohot Udaas Hai",file:"koi-hai-jo-bohot-udaas-hai",lang:"hi-Latn",stanzas:[
  [
   "Koi hai jo bohot udaas hai...",
   "Jo udaas hai,",
@@ -192,7 +192,7 @@ const poems=[
   "Koi hai jo bohot udaas hai."
  ]
 ]},
-{title:"मेरे पंजाब की ज़मीन",file:"mere-punjab-ki-zameen.png",lang:"hi",stanzas:[
+{title:"मेरे पंजाब की ज़मीन",file:"mere-punjab-ki-zameen",lang:"hi",stanzas:[
  [
   "झेलम, रावी, सतलुज, ब्यास और चेनाब की वो ज़मीन है",
   "ना डरने, ना मिटने वाले ख़ालसा के ख़्वाब की वो ज़मीन है..."
@@ -215,7 +215,7 @@ const poems=[
   "मेरे पंजाब की वो ज़मीन है"
  ]
 ]},
-{title:"Mai Jhootha",file:"mai-jhootha.png",lang:"hi-Latn",stanzas:[
+{title:"Mai Jhootha",file:"mai-jhootha",lang:"hi-Latn",stanzas:[
  [
   "Mai Jhootha, meri saari batein jhoothi",
   "Tum Sache, Tumhari saari yaadien sachi…",

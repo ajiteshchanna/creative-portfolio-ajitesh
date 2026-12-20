@@ -7,3 +7,6 @@ __pycache__/
 .env.*
 !.env.example
 .vercel
+node_modules/
+tests/browser/package-lock.json
+tests/browser/output/

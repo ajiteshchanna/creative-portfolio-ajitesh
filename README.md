@@ -37,10 +37,27 @@ Never put the key in `.env.example`, in anything under `dist/`, in a commit or i
 ## Test
 
 ```powershell
-node --test tests/contact.test.js
+node --test tests/contact.test.js tests/assets.test.js
 ```
 
-These tests replace Resend with a stand-in, so they send nothing. To check real delivery, set up the key, submit the form on the local server, then confirm the email arrives (check spam too), that Reply goes to the address you typed, and that the message appears in the Resend dashboard.
+`contact.test.js` replaces Resend with a stand-in, so it sends nothing. To check real delivery, set up the key, submit the form on the local server, then confirm the email arrives (check spam too), that Reply goes to the address you typed, and that the message appears in the Resend dashboard.
+
+`assets.test.js` checks that every file the page asks for exists, that the originals match their recorded fingerprints and that `dist/` holds only what the site serves. ### Browser tests
+
+These drive a real browser (Microsoft Edge by default) against `dist/`. They start their own servers, send no email and write screenshots to `tests/browser/output/`. They need Git, `tar` and, once, their tools:
+
+```powershell
+npm install --prefix tests/browser
+node tests/browser/run.js
+node tests/browser/compare.js checkpoint-10-cleanup
+```
+
+- `run.js` runs the behaviour suites: Selected Work, cover rails and archives, and the contact form. Each can also be run on its own.
+- `compare.js <ref> [sizes]` compares the working site with the one in a commit or tag (default `HEAD`), state by state, at 1440, 768, 390 and 320px in both themes. After an intended visual change, expect differences and review the saved screenshots.
+
+Both take a few minutes. Run one at a time, since a heavily loaded machine can time out the browser.
+
+Set `BROWSER_CHANNEL=chrome` to use Google Chrome. The suites check Selected Work titles and order and the cover counts, so update them when that content changes.
 
 ## Deploy to Vercel
 
@@ -60,39 +77,48 @@ Before relying on the form in production, complete the list below.
 
 ## What is where
 
-- `dist/index.html` — original page markup, embedded CSS and JavaScript. The primary editing file.
-- `dist/assets/` — locally hosted fonts, cover artwork for the published works, and unused placeholder images. Includes licenses for third-party fonts and previously trialled font assets.
-- `dist/assets/media/` — five placeholder covers for each portfolio category.
-- `api/contact.js` — the contact form endpoint (`POST /api/contact`).
-- `scripts/dev-server.js` — local server for the site and the endpoint.
-- `tests/contact.test.js` — endpoint tests with a mocked Resend.
-- `vercel.json`, `.env.example` — deployment settings and the list of environment variables.
-- `dist/assets/optimized/` — generated WebP images and WOFF2 fonts that the page loads. Do not edit by hand.
-- `scripts/optimize-images.js`, `scripts/build-web-fonts.py` — regenerate them. See "Images and fonts".
-- `scripts/build-heading-font.py` — optional source generator for the custom geometric TTF. It requires Python and fontTools only if regenerating that font; ordinary site development does not require it.
-- `CLAUDE_CODE_HANDOFF.txt` — the initial prompt for Claude Code.
+- `dist/` - everything that gets deployed.
+  - `index.html` - page markup, embedded CSS and JavaScript. The primary editing file.
+  - `assets/writings/poetry/poems.js` - the poems.
+  - `assets/optimized/` - generated WebP images and WOFF2 fonts that the page loads. Do not edit by hand.
+  - `assets/*.ttf` - fallbacks for the WOFF2 fonts, with the licences of the third-party ones. `favicon.svg` is the site icon.
+- `source-assets/` - original artwork and unused files. Never deployed. See `source-assets/README.md`.
+- `api/contact.js` - the contact form endpoint (`POST /api/contact`).
+- `scripts/dev-server.js` - local server for the site and the endpoint.
+- `scripts/optimize-images.js`, `scripts/build-web-fonts.py` - regenerate `dist/assets/optimized/`.
+- `scripts/build-heading-font.py` - source of the custom heading font (`dist/assets/channa-geometry.ttf`). Needs fontTools; only for regenerating that font.
+- `tests/` - endpoint and asset tests, and the browser suites in `tests/browser/`.
+- `vercel.json`, `.vercelignore`, `.env.example` - deployment settings and the list of environment variables.
+- `ASSET_AUDIT.md` - size of every image and font, before and after optimization.
+- `CLAUDE_CODE_HANDOFF.txt` - notes for continuing work with Claude Code.
 
 ## Images and fonts
 
-The lists in `dist/index.html` name the original artwork, which stays untouched. The page loads copies from `dist/assets/optimized/`. After adding or changing an image, run:
+Each cover in `dist/index.html` and `poems.js` is named by its path under `source-assets/artwork/`, without the extension. The page loads the 640px and 1280px copies made from it.
+
+To add or change a cover:
+
+1. Put the original in the matching folder under `source-assets/artwork/` (PNG or JPEG).
+2. Add or update its entry in `dist/index.html` or `poems.js`.
+3. Run the commands below.
+4. Add or update its line in `source-assets/SHA256SUMS` (`Get-FileHash -Algorithm SHA256` gives the value; write it in lower case).
 
 ```powershell
-npm install --prefix $env:TEMP\sharp-tool sharp
+npm install --prefix $env:TEMP\sharp-tool sharp@0.35.6
 $env:SHARP="$env:TEMP\sharp-tool\node_modules\sharp"
 node scripts/optimize-images.js
 node --test tests/assets.test.js
 ```
 
-A new toolkit icon also needs a line in `scripts/optimize-images.js`. After changing a font, run `python scripts/build-web-fonts.py` (needs `fontTools` and `brotli`).
+With that version the script reproduces the committed files byte for byte. A new toolkit icon also needs a line in the script. After changing a font, run `python scripts/build-web-fonts.py` (tested with `fontTools` 4.51.0 and `brotli` 1.0.9). The test reports generated files that no original produces; delete those by hand.
 
 ## What must stay intact
 
 Pure white (#ffffff) light and pure black (#000000) dark mode; custom geometric heading font including the subtitle; Arvo body and secondary typography; selected work rail; category tabs and cover rails with four visible on desktop where space permits; drag/touch, arrows, view-all archives, previews, focus blur, reveal transitions, interactions and synthesized Web Audio sounds. Theme and sound preferences are localStorage-backed.
 
-## Known intentional placeholders / limits
+## Known limits
 
 - Original Music has no released tracks yet and shows "Coming Soon".
-- The AC monogram and toolkit initials are CSS/text placeholders. They may be replaced later by supplied portraits or official software icons.
 - Contact form messages are emailed to ac.ajiteshchanna@gmail.com and are not stored by the site.
 - Spam protection is a hidden field, input limits and a limit of 5 messages per 10 minutes per address. That last limit is kept in memory by each server instance, so it is not strict.
 
