@@ -6,8 +6,6 @@ const crypto = require('node:crypto');
 // Fixed here on purpose: nothing in a request can change where mail goes.
 const RECIPIENT = 'ac.ajiteshchanna@gmail.com';
 const TEST_SENDER = 'onboarding@resend.dev';
-// Resend's shared domain is for testing: local runs and previews only.
-const TEST_DOMAIN = /@resend\.dev>?$/i;
 // Mailbox providers' domains can never be verified in Resend, so they cannot be senders.
 const UNVERIFIABLE = /@(gmail|googlemail|outlook|hotmail|live|yahoo|icloud|proton|protonmail)\.[a-z.]+>?$/i;
 const SENDER = /^(?:[^<>@]*<[^\s<>@]+@[^\s<>@]+>|[^\s<>@]+@[^\s<>@]+)$/;
@@ -114,12 +112,11 @@ function effectiveSender() {
 const isProduction = () => (process.env.VERCEL_ENV || process.env.NODE_ENV) === 'production';
 
 // In production a missing or unusable sender is an error, not something to quietly replace.
+// The test sender is accepted there only when RESEND_FROM_EMAIL names it.
 function senderProblem() {
   if (!isProduction()) return '';
   if (!(process.env.RESEND_FROM_EMAIL || '').trim()) return 'RESEND_FROM_EMAIL is not set';
-  const { from, ignored } = effectiveSender();
-  if (ignored) return ignored;
-  return TEST_DOMAIN.test(from) ? 'RESEND_FROM_EMAIL is the Resend test sender; production needs a verified domain' : '';
+  return effectiveSender().ignored;
 }
 
 function buildEmail(data) {

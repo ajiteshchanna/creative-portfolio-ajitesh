@@ -75,8 +75,7 @@ test('a Gmail or malformed RESEND_FROM_EMAIL falls back to the test sender', asy
 test('in production a missing or unusable sender sends nothing', async () => {
   for (const environment of [{ VERCEL_ENV: 'production' }, { NODE_ENV: 'production' }]) {
     Object.assign(process.env, environment);
-    for (const value of [undefined, '  ', 'ac.ajiteshchanna@gmail.com', 're_test_pasted_in_wrong_place', 'a@b.com, c@d.com',
-      'onboarding@resend.dev', 'Portfolio <Onboarding@Resend.Dev>']) {
+    for (const value of [undefined, '  ', 'ac.ajiteshchanna@gmail.com', 're_test_pasted_in_wrong_place', 'a@b.com, c@d.com']) {
       if (value === undefined) delete process.env.RESEND_FROM_EMAIL;
       else process.env.RESEND_FROM_EMAIL = value;
       const result = await post(good);
@@ -95,6 +94,11 @@ test('production sends with a usable sender, and previews keep the test fallback
   process.env.VERCEL_ENV = 'production';
   process.env.RESEND_FROM_EMAIL = 'Portfolio <hello@example.org>';
   assert.equal((await post(good)).status, 200);
+  process.env.RESEND_FROM_EMAIL = 'onboarding@resend.dev';
+  assert.equal((await post({ ...good, message: 'Explicit test sender.' })).status, 200);
+  assert.equal(calls.at(-1).body.from, 'Ajitesh Portfolio <onboarding@resend.dev>');
+  assert.deepEqual(calls.at(-1).body.to, ['ac.ajiteshchanna@gmail.com']);
+  assert.equal(calls.at(-1).body.reply_to, 'asha@example.com');
   process.env.VERCEL_ENV = 'preview';
   process.env.NODE_ENV = 'production';
   delete process.env.RESEND_FROM_EMAIL;
@@ -102,7 +106,7 @@ test('production sends with a usable sender, and previews keep the test fallback
   assert.equal(calls.at(-1).body.from, 'Ajitesh Portfolio <onboarding@resend.dev>');
   process.env.RESEND_FROM_EMAIL = 'onboarding@resend.dev';
   assert.equal((await post({ ...good, message: 'Preview with the test sender.' })).status, 200);
-  assert.equal(calls.length, 3);
+  assert.equal(calls.length, 4);
 });
 
 test('the sender is logged locally but not on Vercel', async () => {

@@ -19,7 +19,7 @@ A plain static server (`py -m http.server 8000 --directory dist`) still shows th
 | Name | Required | Purpose |
 |---|---|---|
 | `RESEND_API_KEY` | Yes | Resend API key. Server only. |
-| `RESEND_FROM_EMAIL` | In production | Sender on your verified domain. Elsewhere it defaults to `onboarding@resend.dev`. |
+| `RESEND_FROM_EMAIL` | In production | Sender. Elsewhere it defaults to `onboarding@resend.dev`. |
 
 The recipient is fixed in `api/contact.js`.
 
@@ -69,9 +69,9 @@ Before relying on the form in production, complete the list below.
 
 ## Sending in production
 
-- **A sender must be set.** In production (`VERCEL_ENV=production`) a missing, malformed, free-mailbox or `resend.dev` `RESEND_FROM_EMAIL` disables sending: the form answers "not set up", offers the direct email link, and the reason is in the function log. Local runs and previews still fall back to the test sender.
-- **The test sender is for testing only.** `onboarding@resend.dev` works locally and on previews, delivering only to the email address of the Resend account itself. Production rejects it, so **the live form stays unavailable until you verify a domain you own**. Until then visitors use the email link.
-- **To enable the form, verify a domain** you own at https://resend.com/domains by adding the DNS records it shows (SPF and DKIM; DMARC is recommended), then set `RESEND_FROM_EMAIL` to an address on it, such as `Portfolio <hello@yourdomain.com>`. A `vercel.app` address cannot be verified because you do not control its DNS.
+- **A sender must be set.** In production (`VERCEL_ENV=production`) a missing, malformed or free-mailbox `RESEND_FROM_EMAIL` disables sending: the form answers "not set up", offers the direct email link, and the reason is in the function log. Local runs and previews still fall back to the test sender.
+- **The test sender is for testing only.** Production accepts `onboarding@resend.dev` only when `RESEND_FROM_EMAIL` is set to it; it is never substituted there. It delivers only to the email address of the Resend account itself, so the form works only if that account is `ac.ajiteshchanna@gmail.com`. Resend does not intend it for production: deliverability is not assured and Resend can restrict it. If a send is refused, the visitor sees the email link.
+- **For dependable delivery, verify a domain** you own at https://resend.com/domains by adding the DNS records it shows (SPF and DKIM; DMARC is recommended), then set `RESEND_FROM_EMAIL` to an address on it, such as `Portfolio <hello@yourdomain.com>`. A `vercel.app` address cannot be verified because you do not control its DNS.
 - The code checks the sender's form, not whether the domain is verified. Resend rejects an unverified one, and the visitor sees the email link.
 
 ## Spam and rate limits
@@ -86,10 +86,10 @@ Limitations:
 
 ## Pending before production
 
-- [ ] **Sending domain.** Verify a domain as described above. Needed for the form to work in production.
-- [ ] **Vercel environment variables.** Add `RESEND_API_KEY` for Production and Preview, and `RESEND_FROM_EMAIL` (your verified address for Production, `onboarding@resend.dev` for Preview). `.env` is not uploaded through Git.
+- [ ] **Sender.** Set `RESEND_FROM_EMAIL`. Until you verify a domain, use `onboarding@resend.dev`, knowing the limits above.
+- [ ] **Vercel environment variables.** Add `RESEND_API_KEY` for Production and Preview, and `RESEND_FROM_EMAIL` for both (`onboarding@resend.dev` until you have a verified address). `.env` is not uploaded through Git.
 - [ ] **Production address.** Run `node scripts/set-site-url.js`, as described under "Search and link previews".
-- [ ] **Production delivery check.** After the domain is verified and the site deployed, submit the live form and confirm that the email arrives, is not marked as spam, and that Reply addresses the visitor.
+- [ ] **Production delivery check.** After deploying, submit the live form and confirm that the email arrives, is not marked as spam, and that Reply addresses the visitor.
 
 ## Search and link previews
 
