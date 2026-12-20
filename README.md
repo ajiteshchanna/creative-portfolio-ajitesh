@@ -20,7 +20,7 @@ This is a static HTML/CSS/JavaScript site: no npm install, framework, API keys o
 ## What is where
 
 - `dist/index.html` — original page markup, embedded CSS and JavaScript. The primary editing file.
-- `dist/assets/` — locally hosted fonts, concept artwork and placeholder cover images. Includes licenses for third-party fonts and previously trialled font assets.
+- `dist/assets/` — locally hosted fonts, cover artwork for the published works, and unused placeholder images. Includes licenses for third-party fonts and previously trialled font assets.
 - `dist/assets/media/` — five placeholder covers for each portfolio category.
 - `scripts/build-heading-font.py` — optional source generator for the custom geometric TTF. It requires Python and fontTools only if regenerating that font; ordinary site development does not require it.
 - `CLAUDE_CODE_HANDOFF.txt` — the initial prompt for Claude Code.
@@ -31,7 +31,7 @@ Pure white (#ffffff) light and pure black (#000000) dark mode; custom geometric 
 
 ## Known intentional placeholders / limits
 
-- All current artwork thumbnails and descriptions are concept or temporary content, not verified released work.
+- Original Music has no released tracks yet and shows "Coming Soon".
 - The AC monogram and toolkit initials are CSS/text placeholders. They may be replaced later by supplied portraits or official software icons.
 - Contact is a message-preparation form: it copies content to the clipboard; it does not send email or store submissions. Connect it to a real contact destination only after Ajitesh confirms the details and behavior.
 - No hosting is configured in this local export. Deployment is a separate step.
