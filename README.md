@@ -67,8 +67,23 @@ Before relying on the form in production, complete the list below.
 - `scripts/dev-server.js` — local server for the site and the endpoint.
 - `tests/contact.test.js` — endpoint tests with a mocked Resend.
 - `vercel.json`, `.env.example` — deployment settings and the list of environment variables.
+- `dist/assets/optimized/` — generated WebP images and WOFF2 fonts that the page loads. Do not edit by hand.
+- `scripts/optimize-images.js`, `scripts/build-web-fonts.py` — regenerate them. See "Images and fonts".
 - `scripts/build-heading-font.py` — optional source generator for the custom geometric TTF. It requires Python and fontTools only if regenerating that font; ordinary site development does not require it.
 - `CLAUDE_CODE_HANDOFF.txt` — the initial prompt for Claude Code.
+
+## Images and fonts
+
+The lists in `dist/index.html` name the original artwork, which stays untouched. The page loads copies from `dist/assets/optimized/`. After adding or changing an image, run:
+
+```powershell
+npm install --prefix $env:TEMP\sharp-tool sharp
+$env:SHARP="$env:TEMP\sharp-tool\node_modules\sharp"
+node scripts/optimize-images.js
+node --test tests/assets.test.js
+```
+
+A new toolkit icon also needs a line in `scripts/optimize-images.js`. After changing a font, run `python scripts/build-web-fonts.py` (needs `fontTools` and `brotli`).
 
 ## What must stay intact
 

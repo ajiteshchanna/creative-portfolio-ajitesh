@@ -11,6 +11,9 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <title>Ajitesh Channa — Creative Portfolio</title>
 <meta name="description" content="Ajitesh Channa — filmmaker, writer and creative storyteller.">
+<link rel="preload" href="assets/optimized/fonts/arvo-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/optimized/fonts/arvo-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/optimized/fonts/channa-geometry.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 :root{color-scheme:light;--bg:#ffffff;--ink:#222420;--muted:#646861;--soft:#ededE8;--panel:#fff;--line:#dfE1da;--accent:#485f52;--on:#fff;--shadow:0 15px 54px #20251b20;--w:650px}
 :root[data-theme=dark]{color-scheme:dark;--bg:#000000;--ink:#f3f3f3;--muted:#a6a6a6;--soft:#171717;--panel:#101010;--line:#2a2a2a;--accent:#b2c9b3;--on:#000000;--shadow:0 18px 54px #0005}
@@ -19,9 +22,9 @@ dialog{border:1px solid var(--line);background:var(--panel);color:var(--ink);bor
 @media(max-width:650px){.wrap{padding:0 23px}.top{padding-top:42px}.identity h1{font-size:29px}.section{margin-top:53px}.rail{padding-left:23px;padding-right:23px;scroll-padding-left:23px}.gallery-grid{grid-template-columns:1fr 1fr}.gallery-dialog{padding:18px;max-height:calc(100dvh - 26px);width:calc(100vw - 26px)}.gallery-dialog .modal-head{top:-18px}.footer{margin-top:45px}.row-top{flex-wrap:wrap;gap:4px 8px}.row-top span{margin-left:0}.card-foot .muted{white-space:normal;text-align:right}}
 @media(max-width:390px){.disciplines,.gallery-grid{grid-template-columns:1fr}.pair{grid-template-columns:1fr}.controls{gap:4px}.gallery-open{margin-right:0}.actions{gap:12px}.tools{gap:5px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
 
-@font-face{font-family:PortfolioText;src:url("assets/arvo-regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:PortfolioText;src:url("assets/arvo-bold.ttf") format("truetype");font-weight:700;font-style:normal;font-display:swap}
-@font-face{font-family:PortfolioDisplay;src:url('assets/channa-geometry.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:PortfolioText;src:url("assets/optimized/fonts/arvo-regular.woff2") format("woff2"),url("assets/arvo-regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:PortfolioText;src:url("assets/optimized/fonts/arvo-bold.woff2") format("woff2"),url("assets/arvo-bold.ttf") format("truetype");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:PortfolioDisplay;src:url('assets/optimized/fonts/channa-geometry.woff2') format('woff2'),url('assets/channa-geometry.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
 h1,.section-label,.modal-head h2{font-family:PortfolioDisplay,'Arial Narrow',sans-serif;font-weight:400;letter-spacing:.055em}
 h1{font-size:43px;line-height:1.2}
 .section-label{font-size:26px;line-height:1.3;color:var(--ink);text-transform:none;letter-spacing:.055em}
@@ -113,7 +116,7 @@ h1{font-size:43px;line-height:1.2}
 .article-grid{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:20px}
 @media(max-width:650px){.article-rail.media-rail{grid-auto-columns:calc((100% - 10px)/1.5)}.article-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:390px){.writing-tab{padding:5px 9px;font-size:11px}.article-grid{grid-template-columns:1fr}}
-@font-face{font-family:PoemDevanagari;src:url("assets/noto-serif-devanagari.ttf") format("truetype");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:PoemDevanagari;src:url("assets/optimized/fonts/noto-serif-devanagari.woff2") format("woff2"),url("assets/noto-serif-devanagari.ttf") format("truetype");font-weight:100 900;font-style:normal;font-display:swap}
 .poem-reader{width:100vw;max-width:100vw;height:100vh;height:100dvh;max-height:100dvh;margin:0;padding:0;border:0;border-radius:0;background:var(--bg);box-shadow:none;overflow:hidden}
 .poem-reader[open]{display:flex;flex-direction:column;animation:poem-in .28s ease-out}
 .poem-reader.closing[open]{animation:poem-out .2s ease-in forwards}
@@ -152,7 +155,7 @@ h1{font-size:43px;line-height:1.2}
 <body>
 <main id="top">
 <div class="wrap">
-<header class="top"><div class="mark"><span class="avatar"><img src="assets/profile.webp" alt="Ajitesh Channa"></span></div><nav class="tools" aria-label="Display preferences"><button class="icon" id="sound" aria-label="Mute interaction sounds" aria-pressed="true" title="Toggle sound"></button><div class="switch" aria-label="Color theme"><button class="icon" id="light" aria-label="Light theme" title="Light theme"></button><button class="icon" id="dark" aria-label="Dark theme" title="Dark theme"></button></div></nav></header>
+<header class="top"><div class="mark"><span class="avatar"><img src="assets/optimized/profile.webp" alt="Ajitesh Channa" fetchpriority="high"></span></div><nav class="tools" aria-label="Display preferences"><button class="icon" id="sound" aria-label="Mute interaction sounds" aria-pressed="true" title="Toggle sound"></button><div class="switch" aria-label="Color theme"><button class="icon" id="light" aria-label="Light theme" title="Light theme"></button><button class="icon" id="dark" aria-label="Dark theme" title="Dark theme"></button></div></nav></header>
 <div class="identity"><h1>Ajitesh Channa</h1><div class="role">Filmmaker · Writer · Creative storyteller</div><div class="actions"><button class="primary contact-trigger">Let's create</button><button class="textbtn gallery-trigger">Explore my work</button></div></div>
 <div class="intro">
   <p>
@@ -195,7 +198,7 @@ h1{font-size:43px;line-height:1.2}
 <div class="row focus-item"><span class="tile">NSD</span><div class="row-text"><div class="row-top"><b>National School of Drama</b><span>New Delhi</span></div><ul class="course-list"><li><span>Online Special Workshop for Children</span><time datetime="2021">2021</time></li></ul><p class="course-note">Organized by Sanskaar Rang Toli, Theatre in Education Company.</p></div></div>
 </div></section>
 <section class="section reveal"><h2 class="section-label">Creative disciplines</h2><div class="disciplines focus-group"><div class="discipline focus-item"><h3>Filmmaking</h3><p>Visual storytelling, film concepts and cinematic sequences.</p></div><div class="discipline focus-item"><h3>Creative writing</h3><p>Scripts, narratives, character development and ideas.</p></div><div class="discipline focus-item"><h3>Video editing</h3><p>Rhythm, pacing, atmosphere and visual composition.</p></div><div class="discipline focus-item"><h3>Creative direction</h3><p>Shaping a cohesive mood and visual identity for a story.</p></div></div></section>
-<section class="section reveal"><h2 class="section-label">Creative toolkit</h2><ul class="stack focus-group"><li class="focus-item"><span class="appicon"><img src="assets/toolkit/notion.webp" alt=""></span><span class="stack-name">Notion</span><span class="leader"></span><span class="stack-use">Documentation</span></li><li class="focus-item"><span class="appicon"><img src="assets/toolkit/premiere-pro.webp" alt=""></span><span class="stack-name">Adobe Premiere Pro</span><span class="leader"></span><span class="stack-use">Video Editing</span></li><li class="focus-item"><span class="appicon icon-fadein"><img src="assets/toolkit/fade-in.png" alt=""></span><span class="stack-name">Fade In</span><span class="leader"></span><span class="stack-use">Screenwriting</span></li><li class="focus-item"><span class="appicon icon-plate"><img src="assets/toolkit/bandlab.png" alt=""></span><span class="stack-name">BandLab</span><span class="leader"></span><span class="stack-use">Music Production</span></li><li class="focus-item"><span class="appicon"><img src="assets/toolkit/waveform.png" alt=""></span><span class="stack-name">Waveform</span><span class="leader"></span><span class="stack-use">Music Production</span></li><li class="focus-item"><span class="appicon"><img src="assets/toolkit/claude.png" alt=""></span><span class="stack-name">Claude</span><span class="leader"></span><span class="stack-use">Research &amp; Writing</span></li><li class="focus-item"><span class="appicon icon-plate icon-inset"><img src="assets/toolkit/chatgpt.png" alt=""></span><span class="stack-name">ChatGPT</span><span class="leader"></span><span class="stack-use">Ideation &amp; Research</span></li></ul></section>
+<section class="section reveal"><h2 class="section-label">Creative toolkit</h2><ul class="stack focus-group"><li class="focus-item"><span class="appicon"><img src="assets/optimized/toolkit/notion.webp" alt="" loading="lazy" decoding="async"></span><span class="stack-name">Notion</span><span class="leader"></span><span class="stack-use">Documentation</span></li><li class="focus-item"><span class="appicon"><img src="assets/optimized/toolkit/premiere-pro.webp" alt="" loading="lazy" decoding="async"></span><span class="stack-name">Adobe Premiere Pro</span><span class="leader"></span><span class="stack-use">Video Editing</span></li><li class="focus-item"><span class="appicon icon-fadein"><img src="assets/optimized/toolkit/fade-in.webp" alt="" loading="lazy" decoding="async"></span><span class="stack-name">Fade In</span><span class="leader"></span><span class="stack-use">Screenwriting</span></li><li class="focus-item"><span class="appicon icon-plate"><img src="assets/optimized/toolkit/bandlab.webp" alt="" loading="lazy" decoding="async"></span><span class="stack-name">BandLab</span><span class="leader"></span><span class="stack-use">Music Production</span></li><li class="focus-item"><span class="appicon"><img src="assets/optimized/toolkit/waveform.webp" alt="" loading="lazy" decoding="async"></span><span class="stack-name">Waveform</span><span class="leader"></span><span class="stack-use">Music Production</span></li><li class="focus-item"><span class="appicon"><img src="assets/optimized/toolkit/claude.webp" alt="" loading="lazy" decoding="async"></span><span class="stack-name">Claude</span><span class="leader"></span><span class="stack-use">Research &amp; Writing</span></li><li class="focus-item"><span class="appicon icon-plate icon-inset"><img src="assets/optimized/toolkit/chatgpt.webp" alt="" loading="lazy" decoding="async"></span><span class="stack-name">ChatGPT</span><span class="leader"></span><span class="stack-use">Ideation &amp; Research</span></li></ul></section>
 <section class="section reveal"><h2 class="section-label">A few things to know</h2><div class="faq">
 <details><summary>What kind of creative work do you do?<span data-icon="plus"></span></summary><p>I work across cinematic storytelling, creative writing, editing, and visual experimentation.</p></details>
 <details><summary>Can we collaborate on a film or script?<span data-icon="plus"></span></summary><p>Yes. Share the idea, its intended format, and the stage you're at so we can explore how to work together.</p></details>
@@ -281,14 +284,19 @@ const writingCollections={
  ]},
  poetry:{label:"Poetry",items:poems}
 };
+/* The lists above name the original artwork. The page loads the smaller WebP copies made from it
+   by scripts/optimize-images.js; run that script after adding or changing an image. */
+const webp=(src,width)=>src.replace("assets/","assets/optimized/").replace(/\.\w+$/,(width?"-"+width:"")+".webp");
+const GRID_SIZES="(max-width:390px) 80vw, (max-width:650px) 40vw, 320px",RAIL_SIZES="(max-width:650px) 53vw, 140px";
+function setCover(img,src){img.sizes=GRID_SIZES;img.srcset=webp(src,640)+" 640w, "+webp(src,1280)+" 1280w";img.src=webp(src,640)}
 function articleCard(item){
  const a=document.createElement("a");a.className="media-card article-card";a.href=item.url;a.target="_blank";a.rel="noopener noreferrer";a.draggable=false;a.title=item.title;a.setAttribute("aria-label",item.title+" (opens on "+(item.url.includes("instagram.com")?"Instagram":"Medium")+" in a new tab)");
- const img=document.createElement("img");img.src=item.cover;img.alt="";img.className="article-cover";img.draggable=false;img.loading="lazy";img.decoding="async";if(item.focus)img.style.objectPosition=item.focus;if(item.trim)img.classList.add("trim-margin");a.append(img);return a
+ const img=document.createElement("img");img.alt="";img.className="article-cover";img.draggable=false;img.loading="lazy";img.decoding="async";setCover(img,item.cover);if(item.focus)img.style.objectPosition=item.focus;if(item.trim)img.classList.add("trim-margin");a.append(img);return a
 }
 const poemCover=p=>"assets/writings/poetry/"+p.file;
 function poemCard(p){
  const b=document.createElement("button");b.type="button";b.className="media-card article-card";b.title=p.title;b.setAttribute("aria-label","Read poem: "+p.title);b.setAttribute("aria-haspopup","dialog");
- const img=document.createElement("img");img.src=poemCover(p);img.alt="";img.className="article-cover";img.draggable=false;img.loading="lazy";img.decoding="async";b.append(img);b.onclick=()=>openPoem(poems.indexOf(p));return b
+ const img=document.createElement("img");img.alt="";img.className="article-cover";img.draggable=false;img.loading="lazy";img.decoding="async";setCover(img,poemCover(p));b.append(img);b.onclick=()=>openPoem(poems.indexOf(p));return b
 }
 const reader=$("#poem-reader");let poemIndex=0,poemClosing=0;
 function showPoem(i){
@@ -349,7 +357,7 @@ function workCard(work){
  if(work.poem){c=document.createElement("button");c.type="button";c.setAttribute("aria-label","Read poem: "+label);c.setAttribute("aria-haspopup","dialog");c.onclick=()=>openPoem(poems.indexOf(item))}
  else{c=document.createElement("a");c.href=item.url;c.target="_blank";c.rel="noopener noreferrer";c.draggable=false;c.setAttribute("aria-label",label+" (opens on "+(item.platform||(item.url.includes("instagram.com")?"Instagram":"Medium"))+" in a new tab)")}
  c.className="card";
- const art=document.createElement("div");art.className="art";art.style.setProperty("--art",'url("'+(work.poem?poemCover(item):item.cover)+'")');if(work.focus)art.style.setProperty("--focus",work.focus);
+ const art=document.createElement("div");art.className="art";art.style.setProperty("--art",'url("'+webp(work.poem?poemCover(item):item.cover,1280)+'")');if(work.focus)art.style.setProperty("--focus",work.focus);
  const foot=document.createElement("div");foot.className="card-foot";
  const name=document.createElement("span");name.textContent=title;const type=document.createElement("span");type.className="muted";type.textContent=work.type;
  foot.append(name," ",type);c.append(art,foot);return c
@@ -374,7 +382,7 @@ function writingView(key,note,viewAll,heading,card=articleCard){
 function initMediaPanel(panel,view){
  panel.innerHTML='<div class="media-panel-head"><p class="media-note">'+view.note+'</p><div class="media-controls"><button class="icon media-prev" type="button" aria-label="Previous '+view.title+' covers">'+svg("left")+'</button><button class="icon media-next" type="button" aria-label="Next '+view.title+' covers">'+svg("right")+'</button></div></div><div class="media-rail'+view.railClass+'" tabindex="0" aria-label="'+view.title+' covers"></div><div class="media-footer"><button type="button" class="media-view-all">'+view.viewAll+'</button></div>';
  const rail=panel.querySelector(".media-rail"),prev=panel.querySelector(".media-prev"),next=panel.querySelector(".media-next");
- rail.append(...view.cards());
+ rail.append(...view.cards());rail.querySelectorAll("img").forEach(img=>img.sizes=RAIL_SIZES);
  const nav=()=>{const max=rail.scrollWidth-rail.clientWidth;prev.disabled=rail.scrollLeft<=3;next.disabled=rail.scrollLeft>=max-3};
  const step=()=>rail.querySelector(".media-card").getBoundingClientRect().width+10;
  const move=d=>rail.scrollBy({left:d*step(),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
