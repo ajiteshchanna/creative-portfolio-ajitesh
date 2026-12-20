@@ -25,6 +25,8 @@ test.beforeEach(() => {
   reply = () => Response.json({ id: 'mock-id' });
   process.env.RESEND_API_KEY = 're_test_not_a_real_key';
   delete process.env.RESEND_FROM_EMAIL;
+  delete process.env.VERCEL_ENV;
+  delete process.env.NODE_ENV;
 });
 
 const good = { name: 'Asha Rao', email: 'asha@example.com', type: 'Writing', timeline: 'Flexible', message: 'Hello.\nA second line.', contact_ref: '' };
@@ -68,6 +70,39 @@ test('a Gmail or malformed RESEND_FROM_EMAIL falls back to the test sender', asy
     assert.equal(calls.at(-1).body.reply_to, 'asha@example.com');
   }
   assert.doesNotMatch(logs.join('\n'), /re_test|asha@example\.com/);
+});
+
+test('in production a missing or unusable sender sends nothing', async () => {
+  for (const environment of [{ VERCEL_ENV: 'production' }, { NODE_ENV: 'production' }]) {
+    Object.assign(process.env, environment);
+    for (const value of [undefined, '  ', 'ac.ajiteshchanna@gmail.com', 're_test_pasted_in_wrong_place', 'a@b.com, c@d.com',
+      'onboarding@resend.dev', 'Portfolio <Onboarding@Resend.Dev>']) {
+      if (value === undefined) delete process.env.RESEND_FROM_EMAIL;
+      else process.env.RESEND_FROM_EMAIL = value;
+      const result = await post(good);
+      assert.equal(result.status, 503, String(value));
+      assert.deepEqual(result.json, { ok: false, error: 'The contact form is not set up yet.' });
+    }
+    delete process.env.VERCEL_ENV;
+    delete process.env.NODE_ENV;
+  }
+  assert.equal(calls.length, 0);
+  assert.match(logs.join('\n'), /RESEND_FROM_EMAIL is not set/);
+  assert.doesNotMatch(logs.join('\n'), /re_test|asha@example\.com/);
+});
+
+test('production sends with a usable sender, and previews keep the test fallback', async () => {
+  process.env.VERCEL_ENV = 'production';
+  process.env.RESEND_FROM_EMAIL = 'Portfolio <hello@example.org>';
+  assert.equal((await post(good)).status, 200);
+  process.env.VERCEL_ENV = 'preview';
+  process.env.NODE_ENV = 'production';
+  delete process.env.RESEND_FROM_EMAIL;
+  assert.equal((await post(good)).status, 200);
+  assert.equal(calls.at(-1).body.from, 'Ajitesh Portfolio <onboarding@resend.dev>');
+  process.env.RESEND_FROM_EMAIL = 'onboarding@resend.dev';
+  assert.equal((await post({ ...good, message: 'Preview with the test sender.' })).status, 200);
+  assert.equal(calls.length, 3);
 });
 
 test('the sender is logged locally but not on Vercel', async () => {

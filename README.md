@@ -19,7 +19,7 @@ A plain static server (`py -m http.server 8000 --directory dist`) still shows th
 | Name | Required | Purpose |
 |---|---|---|
 | `RESEND_API_KEY` | Yes | Resend API key. Server only. |
-| `RESEND_FROM_EMAIL` | No | Sender. Defaults to `onboarding@resend.dev`. |
+| `RESEND_FROM_EMAIL` | In production | Sender on your verified domain. Elsewhere it defaults to `onboarding@resend.dev`. |
 
 The recipient is fixed in `api/contact.js`.
 
@@ -67,13 +67,29 @@ Set `BROWSER_CHANNEL=chrome` to use Google Chrome. The suites check Selected Wor
 
 Before relying on the form in production, complete the list below.
 
+## Sending in production
+
+- **A sender must be set.** In production (`VERCEL_ENV=production`) a missing, malformed, free-mailbox or `resend.dev` `RESEND_FROM_EMAIL` disables sending: the form answers "not set up", offers the direct email link, and the reason is in the function log. Local runs and previews still fall back to the test sender.
+- **The test sender is for testing only.** `onboarding@resend.dev` works locally and on previews, delivering only to the email address of the Resend account itself. Production rejects it, so **the live form stays unavailable until you verify a domain you own**. Until then visitors use the email link.
+- **To enable the form, verify a domain** you own at https://resend.com/domains by adding the DNS records it shows (SPF and DKIM; DMARC is recommended), then set `RESEND_FROM_EMAIL` to an address on it, such as `Portfolio <hello@yourdomain.com>`. A `vercel.app` address cannot be verified because you do not control its DNS.
+- The code checks the sender's form, not whether the domain is verified. Resend rejects an unverified one, and the visitor sees the email link.
+
+## Spam and rate limits
+
+In place: a hidden trap field, a same-site check, size and field limits, at most 5 links per message, 5 messages per 10 minutes per address, and no duplicate of an identical message within 24 hours.
+
+Limitations:
+
+- The rate limit is kept in memory by each server instance. It resets when an instance restarts, is not shared between instances and is cleared if more than 1,000 addresses accumulate.
+- Someone using many addresses, or a script that leaves the trap field empty, can get through. That could use up the Resend sending quota and fill the inbox.
+- There is no CAPTCHA. Stronger protection, such as Vercel Firewall rate limiting or Cloudflare Turnstile, is deferred until after deployment.
+
 ## Pending before production
 
-- [ ] **Verified sending domain.** Verify your own domain at https://resend.com/domains and set `RESEND_FROM_EMAIL` to an address on it, such as `Portfolio <hello@yourdomain.com>`.
-- [ ] **Strict production sender validation.** Today a missing, malformed or free-mailbox sender silently falls back to `onboarding@resend.dev` (with only a log line when running locally). In production it should fail with a clear server log instead, and accept only the verified domain.
-- [ ] **Stronger spam protection.** Add a CAPTCHA (such as Cloudflare Turnstile) or Vercel firewall rate limiting. The current rate limit is per server instance.
-- [ ] **Vercel environment variables.** Add `RESEND_API_KEY` and `RESEND_FROM_EMAIL` for Production and Preview. `.env` is not uploaded through Git.
-- [ ] **Production delivery check.** After deploying, submit the live form and confirm that the email arrives, is not marked as spam, and that Reply addresses the visitor.
+- [ ] **Sending domain.** Verify a domain as described above. Needed for the form to work in production.
+- [ ] **Vercel environment variables.** Add `RESEND_API_KEY` for Production and Preview, and `RESEND_FROM_EMAIL` (your verified address for Production, `onboarding@resend.dev` for Preview). `.env` is not uploaded through Git.
+- [ ] **Production address.** Run `node scripts/set-site-url.js`, as described under "Search and link previews".
+- [ ] **Production delivery check.** After the domain is verified and the site deployed, submit the live form and confirm that the email arrives, is not marked as spam, and that Reply addresses the visitor.
 
 ## Search and link previews
 

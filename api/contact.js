@@ -1,11 +1,13 @@
 /* POST /api/contact: validates the contact form and emails it through Resend.
    Runs as a Vercel function, and locally through scripts/dev-server.js.
-   Environment: RESEND_API_KEY (required), RESEND_FROM_EMAIL (optional). */
+   Environment: RESEND_API_KEY (required), RESEND_FROM_EMAIL (required in production). */
 const crypto = require('node:crypto');
 
 // Fixed here on purpose: nothing in a request can change where mail goes.
 const RECIPIENT = 'ac.ajiteshchanna@gmail.com';
 const TEST_SENDER = 'onboarding@resend.dev';
+// Resend's shared domain is for testing: local runs and previews only.
+const TEST_DOMAIN = /@resend\.dev>?$/i;
 // Mailbox providers' domains can never be verified in Resend, so they cannot be senders.
 const UNVERIFIABLE = /@(gmail|googlemail|outlook|hotmail|live|yahoo|icloud|proton|protonmail)\.[a-z.]+>?$/i;
 const SENDER = /^(?:[^<>@]*<[^\s<>@]+@[^\s<>@]+>|[^\s<>@]+@[^\s<>@]+)$/;
@@ -108,6 +110,18 @@ function effectiveSender() {
   return { from: sender.includes('<') ? sender : `Ajitesh Portfolio <${sender}>`, ignored };
 }
 
+// VERCEL_ENV separates production from preview. NODE_ENV covers a project that does not expose it.
+const isProduction = () => (process.env.VERCEL_ENV || process.env.NODE_ENV) === 'production';
+
+// In production a missing or unusable sender is an error, not something to quietly replace.
+function senderProblem() {
+  if (!isProduction()) return '';
+  if (!(process.env.RESEND_FROM_EMAIL || '').trim()) return 'RESEND_FROM_EMAIL is not set';
+  const { from, ignored } = effectiveSender();
+  if (ignored) return ignored;
+  return TEST_DOMAIN.test(from) ? 'RESEND_FROM_EMAIL is the Resend test sender; production needs a verified domain' : '';
+}
+
 function buildEmail(data) {
   const rows = [['Name', data.name], ['Email', data.email], ['Project type', data.type], ['Timeline', data.timeline]];
   const cell = 'padding:6px 0;vertical-align:top;font-size:14px;';
@@ -163,6 +177,11 @@ async function handler(req, res) {
   const key = process.env.RESEND_API_KEY;
   if (!key) {
     console.error('contact: RESEND_API_KEY is not set');
+    return fail(res, 503, 'The contact form is not set up yet.');
+  }
+  const problem = senderProblem();
+  if (problem) {
+    console.error('contact:', problem);
     return fail(res, 503, 'The contact form is not set up yet.');
   }
 
