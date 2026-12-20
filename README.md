@@ -2,6 +2,13 @@
 
 A static portfolio site in `dist/`, with one serverless function in `api/` that emails the contact form through [Resend](https://resend.com). No credentials are stored in the repository.
 
+**Version 1.0** is live at https://creative-portfolio-ajitesh.vercel.app. The owner has tested it in production.
+
+Known limitations of this release:
+
+- The contact form sends through Resend's testing sender, `onboarding@resend.dev`, which only delivers to the Resend account's own address and is not meant for production. See "Sending in production".
+- Stronger spam protection is deferred. See "Spam and rate limits".
+
 ## Run locally
 
 Needs [Node.js](https://nodejs.org) 20.12 or newer. There is nothing to install and no build step.
@@ -65,7 +72,7 @@ Set `BROWSER_CHANNEL=chrome` to use Google Chrome. The suites check Selected Wor
 2. Under **Settings → Environment Variables** add `RESEND_API_KEY` and `RESEND_FROM_EMAIL` for Production and Preview. Redeploy after changing them.
 3. Deploy a preview first. Check that the site loads, that opening `/api/contact` shows "Method not allowed", and that a test message arrives.
 
-Before relying on the form in production, complete the list below.
+The limitations of the contact form are described below.
 
 ## Sending in production
 
@@ -84,31 +91,25 @@ Limitations:
 - Someone using many addresses, or a script that leaves the trap field empty, can get through. That could use up the Resend sending quota and fill the inbox.
 - There is no CAPTCHA. Stronger protection, such as Vercel Firewall rate limiting or Cloudflare Turnstile, is deferred until after deployment.
 
-## Pending before production
+## Before relying on the contact form long term
 
-- [ ] **Sender.** Set `RESEND_FROM_EMAIL`. Until you verify a domain, use `onboarding@resend.dev`, knowing the limits above.
-- [ ] **Vercel environment variables.** Add `RESEND_API_KEY` for Production and Preview, and `RESEND_FROM_EMAIL` for both (`onboarding@resend.dev` until you have a verified address). `.env` is not uploaded through Git.
-- [ ] **Production address.** Run `node scripts/set-site-url.js`, as described under "Search and link previews".
-- [ ] **Production delivery check.** After deploying, submit the live form and confirm that the email arrives, is not marked as spam, and that Reply addresses the visitor.
+- [ ] Verify a domain you own in Resend and set `RESEND_FROM_EMAIL` to an address on it.
+- [ ] Add stronger spam protection.
 
 ## Search and link previews
 
 The page title, description, Open Graph and X card tags and the Person and WebSite structured data are in the head of `dist/index.html`. `node scripts/build-social-card.js` redraws the preview image, `dist/assets/social-card.jpg`.
 
-### Set the production address
+### Production address
 
-The address is not final, so the site has no canonical link and no sitemap yet, and the preview image address is relative, which most social networks cannot load. Once the address is confirmed in Vercel:
+The canonical link, sharing metadata, structured data, `sitemap.xml` and `robots.txt` use https://creative-portfolio-ajitesh.vercel.app. If the address changes, run this and redeploy:
 
 ```powershell
-node scripts/set-site-url.js https://YOUR-ADDRESS
+node scripts/set-site-url.js https://NEW-ADDRESS
 node --test tests/assets.test.js tests/seo.test.js
 ```
 
-Review the diff, deploy, then:
-
-- Check that `/robots.txt`, `/sitemap.xml` and `/assets/social-card.jpg` open.
-- Check the link in the Facebook Sharing Debugger and the LinkedIn Post Inspector, and by pasting it into a chat or draft post.
-- Submit the sitemap in Google Search Console and run the Rich Results Test or the Schema Markup Validator.
+Still worth doing: check the link preview in the Facebook Sharing Debugger or LinkedIn Post Inspector, and submit the sitemap in Google Search Console.
 
 Vercel sends `X-Robots-Tag: noindex` on preview deployments by default, so they stay out of search results. That does not apply to a custom domain assigned to a non-production branch. Check a preview with `curl -I`.
 

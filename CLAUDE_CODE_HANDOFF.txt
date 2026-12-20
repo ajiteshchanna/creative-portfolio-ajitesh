@@ -6,9 +6,9 @@ State
 - Static page (dist/index.html: HTML, CSS, vanilla JS; no framework, no build step) and one Vercel function (api/contact.js).
 - Checkpoints are annotated Git tags named checkpoint-NN-*. See `git tag -n` for what each holds.
 - Done: Selected Work, Writings, Short Films & Reels, poem reader, contact form and social links, image and font optimization, asset and code cleanup.
-- SEO and sharing metadata are in place. The production address still has to be set with scripts/set-site-url.js (README.md, "Set the production address").
+- Version 1.0 (tag v1.0.0) is live at https://creative-portfolio-ajitesh.vercel.app. Do not begin Version 1.1 without approval.
 - Original Music shows "Coming Soon". The empty `tracks` list in dist/index.html is where released tracks will go.
-- The items still open before production are listed in README.md under "Pending before production".
+- Open items: the Resend testing sender and deferred spam protection (README.md).
 
 Keep
 - The current visual design, logo, favicon, both pure themes (white and black), fonts, animations, sounds, carousels and readers.
