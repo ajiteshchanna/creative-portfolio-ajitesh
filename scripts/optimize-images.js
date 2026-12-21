@@ -15,6 +15,7 @@ const COVER_WIDTHS = [640, 1280];
 // Fitted inside a square of this size, about three times the largest size each is drawn at.
 const SINGLE = {
   'profile.webp': 640,
+  'branding/profile-creative.jpeg': 480, // alternate portrait shown by the ink reveal (output: branding/profile-creative.webp)
   'toolkit/bandlab.png': 128, 'toolkit/chatgpt.png': 128, 'toolkit/claude.png': 128,
   'toolkit/fade-in.png': 256, // shown enlarged (scale 2.28) to crop its margins
   'toolkit/notion.webp': 128, 'toolkit/premiere-pro.webp': 128, 'toolkit/waveform.png': 128,
