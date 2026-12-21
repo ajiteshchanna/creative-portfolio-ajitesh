@@ -46,7 +46,7 @@ test('original artwork and fonts match their recorded fingerprints', () => {
 
 test('dist holds only what the site serves', () => {
   assert.deepEqual(files(dist).sort().filter((f) => !f.startsWith('assets/optimized/')), [
-    'assets/arvo-OFL.txt', 'assets/arvo-bold.ttf', 'assets/arvo-regular.ttf', 'assets/channa-geometry.ttf',
+    'assets/arvo-OFL.txt', 'assets/arvo-bold.ttf', 'assets/arvo-regular.ttf', 'assets/audio/beat-loop-01.mp3', 'assets/audio/beat-loop-02.mp3', 'assets/audio/beat-loop-03.mp3', 'assets/audio/beat-loop-04.mp3', 'assets/channa-geometry.ttf',
     'assets/icons/apple-touch-icon.png', 'assets/icons/favicon-16.png', 'assets/icons/favicon-32.png', 'assets/icons/favicon-48.png', 'assets/icons/icon-512.png', 'assets/institutions/ftii.svg', 'assets/institutions/gsv.png', 'assets/institutions/nsd.png', 'assets/intro-logo.webp',
     'assets/noto-serif-devanagari-OFL.txt', 'assets/noto-serif-devanagari.ttf',
     'assets/social-card.jpg', 'assets/writings/poetry/poems.js', 'favicon.ico', 'index.html', 'robots.txt',
@@ -103,4 +103,11 @@ test('institution logos: sanitized self-contained SVG, optimized PNGs, originals
   }
   for (const name of ['ftii.svg', 'gsv.png', 'nsd.png']) assert.ok(fs.existsSync(path.join(source, 'education', name)), name + ' original preserved');
   for (const f of ['ftii.svg', 'gsv.png', 'nsd.png']) assert.equal((page.match(new RegExp('src="assets/institutions/' + f.replace('.', '\\.') + '"', 'g')) || []).length, 1, f + ' appears once in the page');
+});
+
+test('the deployed tracks are byte-for-byte copies of the originals', () => {
+  for (const n of [1, 2, 3, 4]) {
+    const name = `beat-loop-0${n}.mp3`;
+    assert.ok(fs.readFileSync(path.join(dist, 'assets/audio', name)).equals(fs.readFileSync(path.join(root, 'source-assets/music', name))), name);
+  }
 });

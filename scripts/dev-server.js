@@ -10,7 +10,7 @@ const root = path.resolve(__dirname, '..');
 const site = path.join(root, 'dist');
 const types = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml',
-  '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.ttf': 'font/ttf', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml',
+  '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.ttf': 'font/ttf', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml',
 };
 
 function serveFile(req, res) {
@@ -21,7 +21,15 @@ function serveFile(req, res) {
   fs.readFile(file, (error, data) => {
     if (error) { res.statusCode = 404; return res.end('Not found'); }
     res.setHeader('Content-Type', types[path.extname(file).toLowerCase()] || 'application/octet-stream');
-    res.end(data);
+    // Byte ranges let the audio player seek, as it can on the deployed site.
+    const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
+    res.setHeader('Accept-Ranges', 'bytes');
+    if (!range || (!range[1] && !range[2])) return res.end(data);
+    const from = range[1] ? Number(range[1]) : Math.max(0, data.length - Number(range[2]));
+    const to = range[1] && range[2] ? Math.min(Number(range[2]), data.length - 1) : data.length - 1;
+    if (from > to) { res.writeHead(416, { 'Content-Range': `bytes */${data.length}` }); return res.end(); }
+    res.writeHead(206, { 'Content-Range': `bytes ${from}-${to}/${data.length}`, 'Content-Length': to - from + 1 });
+    res.end(data.subarray(from, to + 1));
   });
 }
 

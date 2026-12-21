@@ -28,7 +28,7 @@ const launch = async ({ intro = false } = {}) => {
 };
 
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png',
-  '.jpg': 'image/jpeg', '.webp': 'image/webp', '.ttf': 'font/ttf', '.woff2': 'font/woff2' };
+  '.jpg': 'image/jpeg', '.webp': 'image/webp', '.ttf': 'font/ttf', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg' };
 
 // Resolves to the URL of a server for one folder. It does not keep the process alive.
 function serve(dir = path.join(root, 'dist')) {
@@ -38,7 +38,12 @@ function serve(dir = path.join(root, 'dist')) {
     fs.readFile(file, (error, data) => {
       if (error || !file.startsWith(dir + path.sep)) { res.statusCode = 404; return res.end(); }
       res.setHeader('Content-Type', TYPES[path.extname(file)] || 'application/octet-stream');
-      res.end(data);
+      const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
+      res.setHeader('Accept-Ranges', 'bytes');
+      if (!range) return res.end(data);
+      const from = Number(range[1] || 0), to = Math.min(Number(range[2] || data.length - 1), data.length - 1);
+      res.writeHead(206, { 'Content-Range': `bytes ${from}-${to}/${data.length}`, 'Content-Length': to - from + 1 });
+      res.end(data.subarray(from, to + 1));
     });
   });
   return new Promise((done) => server.listen(0, '127.0.0.1', () => { server.unref(); done(`http://127.0.0.1:${server.address().port}/`); }));
