@@ -2,9 +2,11 @@
 
 A static portfolio site in `dist/`, with one serverless function in `api/` that emails the contact form through [Resend](https://resend.com). No credentials are stored in the repository.
 
-**Version 1.0** is live at https://creative-portfolio-ajitesh.vercel.app. The owner has tested it in production.
+**Version 1.1.0 — Creative Identity Update** is live at https://creative-portfolio-ajitesh.vercel.app (tag `v1.1.0`; Version 1.0 is tag `v1.0.0`). It adds twelve upgrades, listed in [CHANGELOG.md](CHANGELOG.md): Piano Scroll, circular AC identity and icons, cinematic footer, availability pulse, cinematic intro, pen-nib cursor, pure white/black themes, Creative Archive, hero social links, animated selection borders, institution logos and the portrait ink reveal.
 
 Known limitations of this release:
+
+- The browser suite `tests/browser/selected-work-focus.js` crashes on the development machine and is unverified (see "Browser tests"). Browser checks were run in Microsoft Edge only; Safari, Firefox and real phones are untested, in particular for the ink reveal and orbiting borders.
 
 - The contact form sends through Resend's testing sender, `onboarding@resend.dev`, which only delivers to the Resend account's own address and is not meant for production. See "Sending in production".
 - Stronger spam protection is deferred. See "Spam and rate limits".
@@ -60,6 +62,7 @@ node tests/browser/compare.js checkpoint-10-cleanup
 ```
 
 - `run.js` runs the behaviour suites: Selected Work, cover rails and archives, the contact form and the Piano Scroll bar. Each can also be run on its own.
+- Version 1.1.0 suites are not part of `run.js`; run each on its own: `cursor.js`, `footer.js`, `intro.js`, `light-theme.js`, `archive.js`, `hero-social.js`, `tab-border.js`, `institution-logos.js`, `portrait-ink.js`. The last three also need `sharp` and `axe-core` (installed by `npm install --prefix tests/browser`; set `NODE_PATH` or `SHARP` if they live elsewhere).
 - `compare.js <ref> [sizes]` compares the working site with the one in a commit or tag (default `HEAD`), state by state, at 1440, 768, 390 and 320px in both themes. After an intended visual change, expect differences and review the saved screenshots.
 
 Both take a few minutes. Run one at a time, since a heavily loaded machine can time out the browser.
@@ -126,6 +129,8 @@ Vercel sends `X-Robots-Tag: noindex` on preview deployments by default, so they 
 - `api/contact.js` - the contact form endpoint (`POST /api/contact`).
 - `scripts/dev-server.js` - local server for the site and the endpoint.
 - `scripts/optimize-images.js`, `scripts/build-web-fonts.py` - regenerate `dist/assets/optimized/`.
+- `scripts/optimize-logos.js` - builds `dist/assets/institutions/` (sanitized FTII SVG, optimized GSV and NSD PNGs) from `source-assets/artwork/education/`.
+- `scripts/build-icons.js` - builds the site icons from the original logo.
 - `scripts/build-heading-font.py` - source of the custom heading font (`dist/assets/channa-geometry.ttf`). Needs fontTools; only for regenerating that font.
 - `scripts/set-site-url.js`, `scripts/build-social-card.js` - see "Search and link previews".
 - `tests/` - endpoint, asset and metadata tests, and the browser suites in `tests/browser/`.
@@ -161,10 +166,23 @@ Pure white (#ffffff) light and pure black (#000000) dark mode; custom geometric 
 
 The keyboard-shaped bar on the right edge mirrors the page's scroll position and also lets you click, drag or use the keyboard (arrow keys, Page Up/Down, Home, End) to scroll. Native scrolling is untouched. It is built in `dist/index.html` (the `.piano` styles, the `#piano` element and the script at the end) and covered by `tests/browser/piano-scroll.js`.
 
+## Version 1.1.0 features
+
+All are in `dist/index.html` (markup, CSS and script) and each has a browser suite in `tests/browser/`.
+
+- **Piano Scroll** — see above.
+- **Cinematic intro** — plays once per browser session (`sessionStorage` key `ac-intro`), 2.4 s; skipped with reduced motion.
+- **Pen-nib cursor** — follows the pointer over links and buttons on devices with a fine pointer.
+- **Creative Archive** — the "Explore my work" dialog, built from the same data as the rails.
+- **Animated selection borders** — the `addOrbit` helper adds one SVG dash to the selected tab; the rule lives next to `.category-tab`.
+- **Portrait ink reveal** — the profile photo (`.avatar`) reveals `assets/optimized/branding/profile-creative.webp` through an SVG mask on hover, touch hold (about 120 ms) or held Enter/Space. Progress is one value moving toward 0 or 1, which keeps quick changes smooth.
+- **Institution logos** — regenerate with `node scripts/optimize-logos.js`.
+
 ## Known limits
 
 - Original Music has no released tracks yet and shows "Coming Soon".
 - Contact form messages are emailed to ac.ajiteshchanna@gmail.com and are not stored by the site.
+- Deferred security work: a verified Resend sending domain and stronger spam protection (see above).
 - Spam protection is a hidden field, input limits and a limit of 5 messages per 10 minutes per address. That last limit is kept in memory by each server instance, so it is not strict.
 
 ## Working on the site

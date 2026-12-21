@@ -1,0 +1,42 @@
+# Changelog
+
+## 1.1.0 — Creative Identity Update
+
+Live at https://creative-portfolio-ajitesh.vercel.app. Built as twelve small, individually approved upgrades (checkpoints 13–24) on top of 1.0.0. Content, fonts and the contact form are unchanged.
+
+| # | Checkpoint | Upgrade |
+|---|---|---|
+| 1 | `checkpoint-13-piano-scroll` | **Piano Scroll.** A keyboard-shaped scroll bar on the right edge mirrors the page position and can be clicked, dragged or driven by keyboard. Native scrolling is untouched; the native scroll bar is hidden once it initialises. |
+| 2 | `checkpoint-14-creative-identity` | **Creative identity.** Circular "AC" piano logo, favicons (16, 32, 48 px, `favicon.ico`), Apple touch icon and 512 px icon, generated from the original by `scripts/build-icons.js`. |
+| 3 | `checkpoint-15-cinematic-footer` | **Cinematic end-credits footer**, with a champagne-gold (#C8A66A) hover in dark mode. |
+| 4 | `checkpoint-16-availability-pulse` | **Availability pulse.** The status dot animates. |
+| 5 | `checkpoint-17-cinematic-intro` | **Cinematic opening animation** (2.4 s, once per browser session, with a CSS fail-safe and reduced-motion support). |
+| 6 | `checkpoint-18-creative-cursor` | **Pen-nib cursor** over interactive elements (white in dark mode, red in light mode). The reference image was not supplied, so the nib is an original drawing. |
+| 7 | `checkpoint-19-light-theme` | **Pure white / pure black themes**, with stronger contrast in light mode. |
+| 8 | `checkpoint-20-creative-archive` | **Complete Creative Archive.** All 29 works in one dialog with All, Films & Reels, Articles, Stories, Poetry and Music filters and a live count. |
+| 9 | `checkpoint-21-hero-social-links` | **Hero social links.** LinkedIn, Instagram and X icons after "Explore my work"; LinkedIn added to the Person structured data. |
+| 10 | `checkpoint-22-animated-tab-border` | **Animated selection borders.** One dash orbits the selected category tab, Writings subtab and Creative Archive filter every 4 s (static with reduced motion). |
+| 11 | `checkpoint-23-institution-logos` | **Institution logos** for GSV, FTII (sanitized vector SVG) and NSD in Education & Training, on a light plate so they read in both themes. |
+| 12 | `checkpoint-24-portrait-ink-reveal` | **Portrait ink reveal.** Hover, touch hold or holding Enter/Space on the profile photo reveals a second portrait through an organic SVG ink mask (700 ms in, 500 ms out; instant with reduced motion). |
+
+### Added files
+- `dist/assets/institutions/`, `dist/assets/optimized/branding/profile-creative.webp`, favicon and icon files under `dist/assets/icons/`.
+- `scripts/optimize-logos.js`; `scripts/optimize-images.js` now also builds the alternate portrait.
+- Originals in `source-assets/artwork/` (`education/`, `branding/`) with fingerprints in `source-assets/SHA256SUMS`.
+- Browser suites in `tests/browser/`: `cursor.js`, `footer.js`, `intro.js`, `light-theme.js`, `archive.js`, `hero-social.js`, `tab-border.js`, `institution-logos.js`, `portrait-ink.js`.
+
+### Known limitations
+- `tests/browser/selected-work-focus.js` crashes the browser tab on the development machine, also on `main`, since checkpoint-17. It is unverified until it runs cleanly elsewhere.
+- Each upgrade was checked with its own focused suite. The full `tests/browser/run.js` set and `compare.js` were not re-run for the release, and `run.js` does not yet list the newer suites; run them individually.
+- Everything was tested in Microsoft Edge (Chromium) only. Touch behaviour was simulated; Safari, Firefox and real phones have not been tried. This matters most for the ink reveal (SVG filter and mask) and the orbiting borders.
+- The profile photo is now a keyboard stop with `role="button"`; the alternate portrait (about 29 KB) loads with the page.
+- Unchanged from 1.0.0 and still open: the contact form sends through Resend's testing sender (`onboarding@resend.dev`), which only delivers to the Resend account's own address; and spam protection is basic (see below).
+
+### Deferred security improvements
+- Verify a domain in Resend and set `RESEND_FROM_EMAIL` to an address on it.
+- Stronger spam protection (Vercel Firewall rate limiting or Cloudflare Turnstile). The current rate limit is per server instance, in memory, and resets on restart.
+- Nothing credential-related is stored in Git: `.env` is ignored and only `.env.example` is tracked.
+
+## 1.0.0
+
+First production release: Selected Work, Writings, Short Films & Reels, poem reader, contact form through Resend, optimized images and fonts, SEO and hardening (`checkpoint-01` to `checkpoint-12`, tag `v1.0.0`).
