@@ -237,6 +237,23 @@ html.intro-on #intro{display:flex;animation:intro-out 2.4s linear forwards}
 @keyframes intro-logo{from{opacity:0;transform:scale(.965)}to{opacity:1;transform:none}}
 @keyframes intro-text{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){#intro{display:none!important}}
+/* Creative cursor: a fountain-pen nib, tip at the hotspot (2,2). Only for a mouse or trackpad, never with reduced motion.
+   The image cursors cannot animate, so the nib that follows the mouse over clickable things is drawn in the page and fades its colour. */
+#nib{display:none}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+html{--nib:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='27' height='27' viewBox='0 0 30 30'%3E%3Cg transform='translate(2.222 2.222) scale(1.1) rotate(-45)'%3E%3Cpath d='M0 0C-2.5 5.5-7 11-7 18C-7 21-5.5 23-4 24L4 24C5.5 23 7 21 7 18C7 11 2.5 5.5 0 0ZM-.6 2.8H.6V13.4H-.6Z M0 13.6A1.9 1.9 0 1 1 0 17.4A1.9 1.9 0 1 1 0 13.6ZM-5 25.4H5V28.6H-5Z' fill='none' stroke='%23ffffff' stroke-width='1.8' stroke-linejoin='round'/%3E%3Cpath d='M0 0C-2.5 5.5-7 11-7 18C-7 21-5.5 23-4 24L4 24C5.5 23 7 21 7 18C7 11 2.5 5.5 0 0ZM-.6 2.8H.6V13.4H-.6Z M0 13.6A1.9 1.9 0 1 1 0 17.4A1.9 1.9 0 1 1 0 13.6Z' fill='%231d1f1c' fill-rule='evenodd'/%3E%3Cpath d='M-5 25.4H5V28.6H-5Z' fill='%231d1f1c'/%3E%3C/g%3E%3C/svg%3E");--nib-big:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='31' height='31' viewBox='0 0 30 30'%3E%3Cg transform='translate(2.222 2.222) scale(1.1) rotate(-45)'%3E%3Cpath d='M0 0C-2.5 5.5-7 11-7 18C-7 21-5.5 23-4 24L4 24C5.5 23 7 21 7 18C7 11 2.5 5.5 0 0ZM-.6 2.8H.6V13.4H-.6Z M0 13.6A1.9 1.9 0 1 1 0 17.4A1.9 1.9 0 1 1 0 13.6ZM-5 25.4H5V28.6H-5Z' fill='none' stroke='%23ffffff' stroke-width='1.8' stroke-linejoin='round'/%3E%3Cpath d='M0 0C-2.5 5.5-7 11-7 18C-7 21-5.5 23-4 24L4 24C5.5 23 7 21 7 18C7 11 2.5 5.5 0 0ZM-.6 2.8H.6V13.4H-.6Z M0 13.6A1.9 1.9 0 1 1 0 17.4A1.9 1.9 0 1 1 0 13.6Z' fill='%23dc2626' fill-rule='evenodd'/%3E%3Cpath d='M-5 25.4H5V28.6H-5Z' fill='%23dc2626'/%3E%3C/g%3E%3C/svg%3E");--nib-fill:#1d1f1c;--nib-edge:#ffffff;--nib-hover:#dc2626}
+:root[data-theme=dark]{--nib:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='27' height='27' viewBox='0 0 30 30'%3E%3Cg transform='translate(2.222 2.222) scale(1.1) rotate(-45)'%3E%3Cpath d='M0 0C-2.5 5.5-7 11-7 18C-7 21-5.5 23-4 24L4 24C5.5 23 7 21 7 18C7 11 2.5 5.5 0 0ZM-.6 2.8H.6V13.4H-.6Z M0 13.6A1.9 1.9 0 1 1 0 17.4A1.9 1.9 0 1 1 0 13.6ZM-5 25.4H5V28.6H-5Z' fill='none' stroke='%23000000' stroke-width='1.8' stroke-linejoin='round'/%3E%3Cpath d='M0 0C-2.5 5.5-7 11-7 18C-7 21-5.5 23-4 24L4 24C5.5 23 7 21 7 18C7 11 2.5 5.5 0 0ZM-.6 2.8H.6V13.4H-.6Z M0 13.6A1.9 1.9 0 1 1 0 17.4A1.9 1.9 0 1 1 0 13.6Z' fill='%23c8a66a' fill-rule='evenodd'/%3E%3Cpath d='M-5 25.4H5V28.6H-5Z' fill='%23c8a66a'/%3E%3C/g%3E%3C/svg%3E");--nib-big:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='31' height='31' viewBox='0 0 30 30'%3E%3Cg transform='translate(2.222 2.222) scale(1.1) rotate(-45)'%3E%3Cpath d='M0 0C-2.5 5.5-7 11-7 18C-7 21-5.5 23-4 24L4 24C5.5 23 7 21 7 18C7 11 2.5 5.5 0 0ZM-.6 2.8H.6V13.4H-.6Z M0 13.6A1.9 1.9 0 1 1 0 17.4A1.9 1.9 0 1 1 0 13.6ZM-5 25.4H5V28.6H-5Z' fill='none' stroke='%23000000' stroke-width='1.8' stroke-linejoin='round'/%3E%3Cpath d='M0 0C-2.5 5.5-7 11-7 18C-7 21-5.5 23-4 24L4 24C5.5 23 7 21 7 18C7 11 2.5 5.5 0 0ZM-.6 2.8H.6V13.4H-.6Z M0 13.6A1.9 1.9 0 1 1 0 17.4A1.9 1.9 0 1 1 0 13.6Z' fill='%23ffffff' fill-rule='evenodd'/%3E%3Cpath d='M-5 25.4H5V28.6H-5Z' fill='%23ffffff'/%3E%3C/g%3E%3C/svg%3E");--nib-fill:#c8a66a;--nib-edge:#000000;--nib-hover:#ffffff}
+html{cursor:var(--nib) 2 2,auto}
+:is(a[href],button:not(:disabled),summary,[role=button],[role=tab],select){cursor:var(--nib-big) 2 2,pointer}
+:where(p,h1,h2,h3,h4,h5,h6,li,blockquote,figcaption,dt,dd,.role,.status):not(:is(a,button,summary,label,[role=button]) *){cursor:text}
+#nib{display:block;position:fixed;left:0;top:0;width:27px;height:27px;z-index:1100;pointer-events:none;will-change:transform}
+#nib i{display:block;width:27px;height:27px;transform-origin:2px 2px;transform:scale(1);opacity:0;transition:transform .18s ease-out,opacity .1s}
+#nib svg{display:block;width:27px;height:27px;overflow:visible}
+#nib .e{fill:none;stroke:var(--nib-edge);stroke-width:1.8;stroke-linejoin:round}
+#nib .f{fill:var(--nib-fill);transition:fill .15s ease}
+html.nib-active,html.nib-active *{cursor:none!important}
+html.nib-active #nib i{opacity:1;transform:scale(1.15)}html.nib-active #nib .f{fill:var(--nib-hover)}
+}
 /* Piano Scroll: a keyboard-shaped progress bar. Keys light up as the page is scrolled; the gold marker shows the position. */
 .piano{--pk-off:#dcdcd6;--pk-on:#222420;--pk-bk:#a9a9a2;--pk-bk-on:#efefe9;--pk-gold:#c8a66a;position:fixed;top:50%;right:14px;z-index:30;width:30px;height:95vh;height:95dvh;min-height:200px;transform:translateY(-50%);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer;transition:opacity .25s}
 :root[data-theme=dark] .piano{--pk-off:#2b2b2d;--pk-on:#f3f3f3;--pk-bk:#0b0b0b;--pk-bk-on:#0b0b0b}
@@ -258,6 +275,7 @@ html.piano-on .rail{margin-right:54px}
 </style>
 </head>
 <body>
+<div id="nib" aria-hidden="true"><i><svg viewBox="0 0 30 30" focusable="false"><g transform="translate(2.222 2.222) scale(1.1) rotate(-45)"><path class="e" d="M0 0C-2.5 5.5-7 11-7 18C-7 21-5.5 23-4 24L4 24C5.5 23 7 21 7 18C7 11 2.5 5.5 0 0ZM-.6 2.8H.6V13.4H-.6Z M0 13.6A1.9 1.9 0 1 1 0 17.4A1.9 1.9 0 1 1 0 13.6ZM-5 25.4H5V28.6H-5Z"/><path class="f" fill-rule="evenodd" d="M0 0C-2.5 5.5-7 11-7 18C-7 21-5.5 23-4 24L4 24C5.5 23 7 21 7 18C7 11 2.5 5.5 0 0ZM-.6 2.8H.6V13.4H-.6Z M0 13.6A1.9 1.9 0 1 1 0 17.4A1.9 1.9 0 1 1 0 13.6Z"/><path class="f" d="M-5 25.4H5V28.6H-5Z"/></g></svg></i></div>
 <div id="intro" aria-hidden="true"><i></i><b></b><strong>AJITESH CHANNA</strong><em>Frames and words.</em></div>
 <main id="top">
 <div class="wrap">
@@ -553,6 +571,24 @@ const observer=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){
  });
  paint();
  document.documentElement.classList.add("piano-on");
+})();
+/* Creative cursor: a pen nib that grows slightly over clickable things. The native cursor stays everywhere else and if this fails. */
+(()=>{
+ const nib=$("#nib"),query=matchMedia("(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)"),root=document.documentElement;
+ let target=null,frame=0,x=0,y=0;
+ const clear=()=>{target=null;root.classList.remove("nib-active")};
+ const place=()=>{frame=0;nib.style.transform="translate("+(x-2)+"px,"+(y-2)+"px)"};
+ // Outside dialogs only (a dialog sits above everything), and only where the page itself asks for the hand.
+ const wants=el=>el&&!el.closest("dialog")&&/(^|,\s*)pointer$/.test(getComputedStyle(el).cursor.trim());
+ document.addEventListener("pointermove",e=>{
+  if(!query.matches||e.pointerType!=="mouse")return clear();
+  x=e.clientX;y=e.clientY;
+  if(e.target!==target){target=e.target;root.classList.remove("nib-active");root.classList.toggle("nib-active",!!wants(target))} // the class hides every cursor, so it is lifted to read the page's own
+  if(root.classList.contains("nib-active")&&!frame)frame=requestAnimationFrame(place)
+ },{passive:true});
+ document.addEventListener("pointerleave",clear);document.documentElement.addEventListener("mouseleave",clear);
+ addEventListener("blur",clear);document.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse")clear()},true);
+ query.addEventListener("change",clear);
 })();
 </script>
 </body>
