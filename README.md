@@ -119,7 +119,7 @@ Vercel sends `X-Robots-Tag: noindex` on preview deployments by default, so they 
   - `index.html` - page markup, embedded CSS and JavaScript. The primary editing file.
   - `assets/writings/poetry/poems.js` - the poems.
   - `assets/optimized/` - generated WebP images and WOFF2 fonts that the page loads. Do not edit by hand.
-  - `assets/*.ttf` - fallbacks for the WOFF2 fonts, with the licences of the third-party ones. `favicon.svg` is the site icon.
+  - `assets/*.ttf` - fallbacks for the WOFF2 fonts, with the licences of the third-party ones. `icons/` and `favicon.ico` (in `dist/`) are the site icons, made from the original logo by `node scripts/build-icons.js`.
 - `source-assets/` - original artwork and unused files. Never deployed. See `source-assets/README.md`.
 - `api/contact.js` - the contact form endpoint (`POST /api/contact`).
 - `scripts/dev-server.js` - local server for the site and the endpoint.
