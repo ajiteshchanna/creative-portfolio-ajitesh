@@ -6,9 +6,10 @@ State
 - Static page (dist/index.html: HTML, CSS, vanilla JS; no framework, no build step) and one Vercel function (api/contact.js).
 - Checkpoints are annotated Git tags named checkpoint-NN-*. See `git tag -n` for what each holds.
 - Done: Selected Work, Writings, Short Films & Reels, poem reader, contact form and social links, image and font optimization, asset and code cleanup.
-- Version 1.1.0 (tag v1.1.0, "Creative Identity Update") is live at https://creative-portfolio-ajitesh.vercel.app and is frozen. Version 1.0 is tag v1.0.0. Do not begin further work without approval.
+- Version 1.1.1 (tag v1.1.1, "Frosted Glass Update") is live at https://creative-portfolio-ajitesh.vercel.app and is frozen. It adds only the frosted glass contact dialog (checkpoint-25-contact-glass) to Version 1.1.0 (tag v1.1.0, "Creative Identity Update"). Version 1.0 is tag v1.0.0. Do not begin further work without approval.
 - 1.1.0 added twelve upgrades, one checkpoint each (checkpoint-13 to checkpoint-24): Piano Scroll, circular AC identity and icons, cinematic footer, availability pulse, cinematic intro, pen-nib cursor, pure white/black themes, Creative Archive, hero social links, animated selection borders, institution logos, portrait ink reveal. CHANGELOG.md has the details; README.md has a "Version 1.1.0 features" section.
 - Known limitations: tests/browser/selected-work-focus.js crashes the browser tab on the development machine (unverified); browser checks were done in Edge only (no Safari, Firefox or real phones); the 1.1.0 browser suites are run individually, not through run.js; only focused suites were run per checkpoint, not the full run.js/compare.js set.
+- Contrast limitation (1.1.1): the contact dialog's text measures 7.17:1 or better over the page as it is, but the dark dialog's grey subtitle would fall to about 2.4:1 if bright content sat directly behind it. Re-check (tests/browser/contact-glass.js) if the page behind the dialog changes.
 - Deferred security: verify a Resend domain, add stronger spam protection (rate limit is in memory per instance).
 - Original Music shows "Coming Soon". The empty `tracks` list in dist/index.html is where released tracks will go.
 - Open items: the Resend testing sender and deferred spam protection (README.md).

@@ -2,7 +2,7 @@
 
 A static portfolio site in `dist/`, with one serverless function in `api/` that emails the contact form through [Resend](https://resend.com). No credentials are stored in the repository.
 
-**Version 1.1.0 — Creative Identity Update** is live at https://creative-portfolio-ajitesh.vercel.app (tag `v1.1.0`; Version 1.0 is tag `v1.0.0`). It adds twelve upgrades, listed in [CHANGELOG.md](CHANGELOG.md): Piano Scroll, circular AC identity and icons, cinematic footer, availability pulse, cinematic intro, pen-nib cursor, pure white/black themes, Creative Archive, hero social links, animated selection borders, institution logos and the portrait ink reveal.
+**Version 1.1.1 — Frosted Glass Update** is live at https://creative-portfolio-ajitesh.vercel.app (tag `v1.1.1`). It adds a frosted glass contact dialog to **Version 1.1.0 — Creative Identity Update** (tag `v1.1.0`); Version 1.0 is tag `v1.0.0`. It adds twelve upgrades, listed in [CHANGELOG.md](CHANGELOG.md): Piano Scroll, circular AC identity and icons, cinematic footer, availability pulse, cinematic intro, pen-nib cursor, pure white/black themes, Creative Archive, hero social links, animated selection borders, institution logos and the portrait ink reveal.
 
 Known limitations of this release:
 
@@ -166,7 +166,7 @@ Pure white (#ffffff) light and pure black (#000000) dark mode; custom geometric 
 
 The keyboard-shaped bar on the right edge mirrors the page's scroll position and also lets you click, drag or use the keyboard (arrow keys, Page Up/Down, Home, End) to scroll. Native scrolling is untouched. It is built in `dist/index.html` (the `.piano` styles, the `#piano` element and the script at the end) and covered by `tests/browser/piano-scroll.js`.
 
-## Version 1.1.0 features
+## Version 1.1.0 and 1.1.1 features
 
 All are in `dist/index.html` (markup, CSS and script) and each has a browser suite in `tests/browser/`.
 
@@ -177,7 +177,7 @@ All are in `dist/index.html` (markup, CSS and script) and each has a browser sui
 - **Animated selection borders** — the `addOrbit` helper adds one SVG dash to the selected tab; the rule lives next to `.category-tab`.
 - **Portrait ink reveal** — the profile photo (`.avatar`) reveals `assets/optimized/branding/profile-creative.webp` through an SVG mask on hover, touch hold (about 120 ms) or held Enter/Space. Progress is one value moving toward 0 or 1, which keeps quick changes smooth.
 - **Institution logos** — regenerate with `node scripts/optimize-logos.js`.
-- **Frosted glass contact dialog** (after 1.1.0, `checkpoint-25-contact-glass`) — CSS only, at the end of the `<style>` block, inside an `@supports (backdrop-filter)` rule so other browsers keep the opaque panel. Known contrast limitation: text measures 7.17:1 or better over the page as it is, but the dark dialog's grey subtitle would fall to about 2.4:1 if bright content sat directly behind it. Check contrast again if the page behind the dialog changes (`tests/browser/contact-glass.js`).
+- **Frosted glass contact dialog** (1.1.1, `checkpoint-25-contact-glass`) — CSS only, at the end of the `<style>` block, inside an `@supports (backdrop-filter)` rule so other browsers keep the opaque panel. Known contrast limitation: text measures 7.17:1 or better over the page as it is, but the dark dialog's grey subtitle would fall to about 2.4:1 if bright content sat directly behind it. Check contrast again if the page behind the dialog changes (`tests/browser/contact-glass.js`).
 
 ## Known limits
 
