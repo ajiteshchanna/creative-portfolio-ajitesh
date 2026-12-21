@@ -47,7 +47,7 @@ test('original artwork and fonts match their recorded fingerprints', () => {
 test('dist holds only what the site serves', () => {
   assert.deepEqual(files(dist).sort().filter((f) => !f.startsWith('assets/optimized/')), [
     'assets/arvo-OFL.txt', 'assets/arvo-bold.ttf', 'assets/arvo-regular.ttf', 'assets/channa-geometry.ttf',
-    'assets/icons/apple-touch-icon.png', 'assets/icons/favicon-16.png', 'assets/icons/favicon-32.png', 'assets/icons/favicon-48.png', 'assets/icons/icon-512.png',
+    'assets/icons/apple-touch-icon.png', 'assets/icons/favicon-16.png', 'assets/icons/favicon-32.png', 'assets/icons/favicon-48.png', 'assets/icons/icon-512.png', 'assets/intro-logo.webp',
     'assets/noto-serif-devanagari-OFL.txt', 'assets/noto-serif-devanagari.ttf',
     'assets/social-card.jpg', 'assets/writings/poetry/poems.js', 'favicon.ico', 'index.html', 'robots.txt',
   ].concat(fs.existsSync(path.join(dist, 'sitemap.xml')) ? ['sitemap.xml'] : []));

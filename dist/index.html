@@ -8,6 +8,14 @@
 /* Apply the saved theme before first paint. The theme controls are set up by the main script. */
 (function(){var t="light";try{t=localStorage.getItem("ac-theme")==="dark"?"dark":"light"}catch(e){}document.documentElement.dataset.theme=t;if(t==="dark")document.querySelector('meta[name="theme-color"]').content="#000000"})();
 </script>
+<script>
+/* Opening animation: plays once per browser session, never with reduced motion. The overlay hides itself with CSS after 2.4s
+   even if this script stops, so it cannot block the page. Any click, key, touch or scroll skips it. */
+(function(){var d=document,h=d.documentElement,done=false,timer;try{if(matchMedia("(prefers-reduced-motion: reduce)").matches||sessionStorage.getItem("ac-intro"))return;sessionStorage.setItem("ac-intro","1")}catch(e){return}
+var skip=["pointerdown","keydown","wheel","touchstart"];
+function end(){if(done)return;done=true;clearTimeout(timer);skip.forEach(function(n){d.removeEventListener(n,end,true)});h.classList.remove("intro-on")}
+h.classList.add("intro-on");skip.forEach(function(n){d.addEventListener(n,end,{capture:true,passive:true})});timer=setTimeout(end,2500)})();
+</script>
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="assets/icons/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="assets/icons/favicon-16.png" type="image/png" sizes="16x16">
@@ -217,6 +225,18 @@ h1{font-size:43px;line-height:1.2}
 .foot-base .up svg{width:16px;height:16px}
 @media(max-width:650px){.foot-name{font-size:min(34px,9vw)}.foot-marks{gap:22px}}
 .form-foot .primary{flex:none;white-space:nowrap}.primary[aria-disabled=true]{opacity:.5;cursor:default;transform:none}.feedback.failed{color:var(--ink)}
+/* Opening animation. Hidden unless the head script switched it on; hides itself after 2.4s even without JavaScript running. */
+#intro{display:none;position:fixed;inset:0;z-index:1000;flex-direction:column;align-items:center;justify-content:center;background:var(--bg);color:var(--ink);text-align:center;cursor:pointer}
+html.intro-on #intro{display:flex;animation:intro-out 2.4s linear forwards}
+#intro i{display:block;width:min(240px,56vw);aspect-ratio:640/308;background:var(--ink);-webkit-mask:url(assets/intro-logo.webp) center/contain no-repeat;mask:url(assets/intro-logo.webp) center/contain no-repeat;animation:intro-logo .7s .5s cubic-bezier(.2,.7,.2,1) both}
+#intro b{display:block;width:min(150px,36vw);height:1px;margin:20px 0 22px;background:#c8a66a;transform-origin:center;animation:intro-line .5s ease-out both}
+#intro strong{display:block;font:400 clamp(24px,7vw,40px)/1.25 PortfolioDisplay,'Arial Narrow',sans-serif;letter-spacing:.055em;white-space:nowrap;animation:intro-text .4s 1.2s ease-out both}
+#intro em{display:block;margin-top:8px;font-size:14px;color:var(--muted);animation:intro-text .3s 1.4s ease-out both}
+@keyframes intro-out{0%,83.34%{opacity:1;visibility:visible}99.9%{opacity:0;visibility:visible}100%{opacity:0;visibility:hidden}}
+@keyframes intro-line{from{opacity:0;transform:scaleX(0)}to{opacity:1;transform:none}}
+@keyframes intro-logo{from{opacity:0;transform:scale(.965)}to{opacity:1;transform:none}}
+@keyframes intro-text{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#intro{display:none!important}}
 /* Piano Scroll: a keyboard-shaped progress bar. Keys light up as the page is scrolled; the gold marker shows the position. */
 .piano{--pk-off:#dcdcd6;--pk-on:#222420;--pk-bk:#a9a9a2;--pk-bk-on:#efefe9;--pk-gold:#c8a66a;position:fixed;top:50%;right:14px;z-index:30;width:30px;height:95vh;height:95dvh;min-height:200px;transform:translateY(-50%);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer;transition:opacity .25s}
 :root[data-theme=dark] .piano{--pk-off:#2b2b2d;--pk-on:#f3f3f3;--pk-bk:#0b0b0b;--pk-bk-on:#0b0b0b}
@@ -238,6 +258,7 @@ html.piano-on .rail{margin-right:54px}
 </style>
 </head>
 <body>
+<div id="intro" aria-hidden="true"><i></i><b></b><strong>AJITESH CHANNA</strong><em>Frames and words.</em></div>
 <main id="top">
 <div class="wrap">
 <header class="top"><div class="mark"><span class="avatar"><img src="assets/optimized/profile.webp" alt="Ajitesh Channa" fetchpriority="high"></span></div><nav class="tools" aria-label="Display preferences"><button class="icon" id="sound" aria-label="Mute interaction sounds" aria-pressed="true" title="Toggle sound"></button><div class="switch" role="group" aria-label="Color theme"><button class="icon" id="light" aria-label="Light theme" title="Light theme"></button><button class="icon" id="dark" aria-label="Dark theme" title="Dark theme"></button></div></nav></header>

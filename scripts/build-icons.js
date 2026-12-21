@@ -1,6 +1,8 @@
 /* Writes the site icons from the original logo, source-assets/artwork/branding/ac-logo.png, which is only read.
    The logo is placed, unchanged, centred on a black circle with transparent corners; it is scaled uniformly, never
    stretched, redrawn or recoloured. The circle is sized from the artwork's farthest point, so nothing is ever clipped.
+   It also writes dist/assets/intro-logo.webp, the logo's artwork alone as a mask (white where the logo is ink, transparent
+   elsewhere), which the opening animation colours to suit the theme.
    Run after replacing the logo:  node scripts/build-icons.js
    Needs the "sharp" package. Set SHARP to its folder if it is installed somewhere else. */
 const fs = require('node:fs');
@@ -37,6 +39,18 @@ async function render(sharp, size) {
   return sharp(rgba, { raw: { width: size, height: size, channels: 4 } }).png({ compressionLevel: 9 }).toBuffer();
 }
 
+/* The artwork cropped to its own edges, as white on transparent: the logo's brightness becomes the alpha channel. */
+async function renderMask(sharp, width) {
+  const { data, info } = await sharp(logo).removeAlpha().greyscale().raw().toBuffer({ resolveWithObject: true });
+  let [x0, y0, x1, y1] = [info.width, info.height, -1, -1];
+  for (let y = 0; y < info.height; y++) for (let x = 0; x < info.width; x++) {
+    if (data[y * info.width + x] > 16) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+  }
+  const w = x1 - x0 + 1, h = y1 - y0 + 1, rgba = Buffer.alloc(w * h * 4, 255);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) rgba[(y * w + x) * 4 + 3] = data[(y0 + y) * info.width + x0 + x];
+  return sharp(rgba, { raw: { width: w, height: h, channels: 4 } }).resize(width, null, { kernel: 'lanczos3' }).webp({ lossless: true, effort: 6 }).toBuffer();
+}
+
 /* favicon.ico holding PNG images, which every current browser reads. */
 function ico(images) {
   const head = Buffer.alloc(6 + 16 * images.length);
@@ -57,7 +71,8 @@ async function main() {
   fs.mkdirSync(path.join(dist, 'assets', 'icons'), { recursive: true });
   for (const [name, size] of Object.entries(SIZES)) fs.writeFileSync(path.join(dist, 'assets', 'icons', name), made[size]);
   fs.writeFileSync(path.join(dist, 'favicon.ico'), ico(ICO_SIZES.map((size) => ({ size, png: made[size] }))));
-  console.log('icons written to dist/assets/icons/ and dist/favicon.ico');
+  fs.writeFileSync(path.join(dist, 'assets', 'intro-logo.webp'), await renderMask(sharp, 640));
+  console.log('icons written to dist/assets/icons/ and dist/favicon.ico; mask to dist/assets/intro-logo.webp');
 }
 
 if (require.main === module) main().catch((e) => { console.error(e); process.exit(1); });

@@ -9,11 +9,23 @@ const OUT = path.join(__dirname, 'output');
 fs.mkdirSync(OUT, { recursive: true });
 
 // Software rendering: GPU rasterization varies between runs and makes screenshot comparisons unreliable.
-const launch = () => chromium.launch({
-  channel: process.env.BROWSER_CHANNEL || 'msedge',
-  args: ['--disable-gpu', '--disable-gpu-rasterization', '--num-raster-threads=1', '--disable-partial-raster',
-    '--disable-checker-imaging', '--disable-threaded-animation', '--force-color-profile=srgb'],
-});
+const launch = async ({ intro = false } = {}) => {
+  const browser = await chromium.launch({
+    channel: process.env.BROWSER_CHANNEL || 'msedge',
+    args: ['--disable-gpu', '--disable-gpu-rasterization', '--num-raster-threads=1', '--disable-partial-raster',
+      '--disable-checker-imaging', '--disable-threaded-animation', '--force-color-profile=srgb'],
+  });
+  // The opening animation plays once per session; every suite but its own starts with it already played.
+  if (!intro) {
+    const create = browser.newContext.bind(browser);
+    browser.newContext = async (options) => {
+      const context = await create(options);
+      await context.addInitScript(() => { try { sessionStorage.setItem('ac-intro', '1'); } catch (e) {} });
+      return context;
+    };
+  }
+  return browser;
+};
 
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png',
   '.jpg': 'image/jpeg', '.webp': 'image/webp', '.ttf': 'font/ttf', '.woff2': 'font/woff2' };
