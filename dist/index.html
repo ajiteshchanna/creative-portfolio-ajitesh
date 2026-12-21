@@ -112,10 +112,11 @@ h1{font-size:43px;line-height:1.2}
 .discipline h3{font-weight:600;letter-spacing:-.02em}
 .categories{margin-top:48px}
 .category-tabs{display:grid;grid-template-columns:1fr 1.65fr 1.15fr;gap:4px;padding:4px;background:var(--soft);border:1px solid var(--line);border-radius:13px}
-.category-tab{display:flex;align-items:center;justify-content:center;gap:7px;min-height:43px;border-radius:9px;color:var(--muted);font-size:14px;font-weight:500;line-height:1.25;padding:8px 9px;transition:background .2s,color .2s,box-shadow .2s}
+.category-tab{position:relative;display:flex;align-items:center;justify-content:center;gap:7px;min-height:43px;border-radius:9px;color:var(--muted);font-size:14px;font-weight:500;line-height:1.25;padding:8px 9px;transition:background .2s,color .2s,box-shadow .2s}
 .category-tab:hover{color:var(--ink)}.category-tab[aria-selected=true]{color:var(--ink);background:var(--panel);box-shadow:0 1px 4px #00000013}
 :root[data-theme=dark] .category-tab[aria-selected=true]{background:#292929;box-shadow:none}
-.category-tab svg{width:16px;height:16px;flex:none}
+.category-tab svg:not(.tab-orbit){width:16px;height:16px;flex:none}
+.tab-orbit{position:absolute;inset:.875px;width:calc(100% - 1.75px);height:calc(100% - 1.75px);overflow:visible;pointer-events:none;display:none}.tab-orbit rect{fill:none;stroke:#000;stroke-width:1.75;stroke-linecap:round;stroke-dasharray:9 91;stroke-dashoffset:0}:root[data-theme=dark] .tab-orbit rect{stroke:#fff}[aria-selected=true]>.tab-orbit{display:block}[aria-selected=true]>.tab-orbit rect{animation:tab-orbit 4s linear infinite}@keyframes tab-orbit{to{stroke-dashoffset:-100}}@media(prefers-reduced-motion:reduce){[aria-selected=true]>.tab-orbit rect{animation:none}}
 .category-panel{margin-top:16px;min-height:132px;display:flex;align-items:center;gap:14px;padding:22px;border:1px solid var(--line);border-radius:15px;animation:category-in .23s ease-out}
 .category-panel[hidden]{display:none}.category-symbol{width:42px;height:42px;border-radius:12px;background:var(--soft);color:var(--muted);display:grid;place-items:center;flex:none}
 .category-symbol svg{width:23px;height:23px}.category-panel p{color:var(--muted);font-size:14px;line-height:1.55;margin:0}
@@ -175,7 +176,7 @@ h1{font-size:43px;line-height:1.2}
 .icon-fadein img{transform:scale(2.28)}
 @media(max-width:340px){.stack.focus-group li{gap:8px}.stack-use{white-space:nowrap}}
 .writing-tabs{display:flex;width:fit-content;max-width:100%;margin:0 auto 14px;gap:2px;padding:3px;background:var(--soft);border:1px solid var(--line);border-radius:10px}
-.writing-tab{min-height:30px;padding:5px 13px;border-radius:7px;color:var(--muted);font-size:12px;line-height:1.25;transition:background .2s,color .2s,box-shadow .2s}
+.writing-tab{position:relative;min-height:30px;padding:5px 13px;border-radius:7px;color:var(--muted);font-size:12px;line-height:1.25;transition:background .2s,color .2s,box-shadow .2s}
 .writing-tab:hover{color:var(--ink)}.writing-tab[aria-selected=true]{color:var(--ink);background:var(--panel);box-shadow:0 1px 4px #00000013}
 :root[data-theme=dark] .writing-tab[aria-selected=true]{background:#292929;box-shadow:none}
 .writing-panel{animation:category-in .23s ease-out}.writing-panel[hidden]{display:none}
@@ -388,7 +389,9 @@ contactForm.onsubmit=async e=>{
 
 const categoryIcons={writing:'<path d="M12 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l3 3 3-3h5a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2h-8Zm0-14v14"/>',film:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 3v18M17 3v18M3 8h4M3 16h4M17 8h4M17 16h4"/>',music:'<path d="M9 18V5l11-2v13M9 18a3 3 0 1 1-3-3c1.7 0 3 1.3 3 3Zm11-2a3 3 0 1 1-3-3c1.7 0 3 1.3 3 3Z"/>'};
 $$("[data-category-icon]").forEach(el=>el.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+categoryIcons[el.dataset.categoryIcon]+'</svg>');
+const addOrbit=(btn,r)=>{btn.insertAdjacentHTML("beforeend",'<svg class="tab-orbit" aria-hidden="true" focusable="false"><rect x="0" y="0" width="100%" height="100%" rx="'+r+'" pathLength="100"></rect></svg>')};
 const categoryTabs=$$(".category-tab");
+categoryTabs.forEach(t=>addOrbit(t,8.125));
 function chooseCategory(tab,focus=false){categoryTabs.forEach(btn=>{const active=btn===tab;btn.setAttribute("aria-selected",String(active));btn.tabIndex=active?0:-1;document.getElementById(btn.getAttribute("aria-controls")).hidden=!active});if(focus)tab.focus()}
 categoryTabs.forEach((tab,index)=>{tab.addEventListener("click",()=>chooseCategory(tab));tab.addEventListener("keydown",e=>{let next=index;if(e.key==="ArrowRight")next=(index+1)%categoryTabs.length;else if(e.key==="ArrowLeft")next=(index+categoryTabs.length-1)%categoryTabs.length;else if(e.key==="Home")next=0;else if(e.key==="End")next=categoryTabs.length-1;else return;e.preventDefault();chooseCategory(categoryTabs[next],true);clickSound()})});
 
@@ -538,6 +541,7 @@ function initWritings(panel){
  const keys=Object.keys(writingCollections);
  panel.innerHTML='<div class="writing-tabs" role="tablist" aria-label="Writing types">'+keys.map((k,i)=>'<button type="button" class="writing-tab" role="tab" id="writing-tab-'+k+'" aria-controls="writing-'+k+'" aria-selected="'+(i===0)+'" tabindex="'+(i?-1:0)+'">'+writingCollections[k].label+'</button>').join("")+'</div>'+keys.map((k,i)=>'<div class="writing-panel" role="tabpanel" id="writing-'+k+'" aria-labelledby="writing-tab-'+k+'"'+(i?' hidden':'')+'>'+'</div>').join("");
  const tabs=[...panel.querySelectorAll(".writing-tab")];
+ tabs.forEach(t=>addOrbit(t,6.125));
  const choose=(tab,focus=false)=>{tabs.forEach(t=>{const active=t===tab;t.setAttribute("aria-selected",String(active));t.tabIndex=active?0:-1;document.getElementById(t.getAttribute("aria-controls")).hidden=!active});if(focus)tab.focus()};
  tabs.forEach((tab,index)=>{tab.addEventListener("click",()=>choose(tab));tab.addEventListener("keydown",e=>{let next=index;if(e.key==="ArrowRight")next=(index+1)%tabs.length;else if(e.key==="ArrowLeft")next=(index+tabs.length-1)%tabs.length;else if(e.key==="Home")next=0;else if(e.key==="End")next=tabs.length-1;else return;e.preventDefault();choose(tabs[next],true);clickSound()})});
  initMediaPanel(panel.querySelector("#writing-articles"),writingView("articles","Published on Medium","View All Articles","All articles"));
@@ -564,7 +568,7 @@ archiveSections.forEach(s=>(s.items||[]).forEach(item=>{
 }));
 const archiveFilters=$("#archive-filters"),archiveGrid=$("#grid"),archiveCount=$("#archive-count");
 archiveFilters.innerHTML=archiveSections.map((s,i)=>'<button type="button" class="writing-tab" role="tab" id="archive-tab-'+s.key+'" aria-controls="grid" aria-selected="'+(i===0)+'" tabindex="'+(i?-1:0)+'">'+s.label+'</button>').join("");
-const archiveTabs=[...archiveFilters.querySelectorAll(".writing-tab")];
+const archiveTabs=[...archiveFilters.querySelectorAll(".writing-tab")];archiveTabs.forEach(t=>addOrbit(t,6.125));
 function showArchive(key){
  archiveTabs.forEach((t,i)=>{const on=archiveSections[i].key===key;t.setAttribute("aria-selected",String(on));t.tabIndex=on?0:-1});
  archiveGrid.setAttribute("aria-labelledby","archive-tab-"+key);
