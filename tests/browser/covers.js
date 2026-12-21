@@ -31,6 +31,7 @@ for(const theme of ['light','dark']){
    if(view==='all'){await p.locator(set[3]+' .media-view-all').tap();await wait(p)}
    const card=p.locator(scope+' > .media-card').nth(0);let s;
    if(set[0]==='poetry'){await card.tap();await wait(p);ok(await p.$eval('#poem-reader',d=>d.open),t+' reader');await p.locator('#poem-reader .close').tap();await wait(p,900)}
+   else if(set[0]==='films'){await card.tap();await wait(p);ok(await p.$eval('#video-viewer',d=>d.open),t+' video viewer');await p.locator('#video-viewer .close').tap();await wait(p,900)}
    else{const [pop]=await Promise.all([c.waitForEvent('page'),card.tap()]);await pop.close();await p.bringToFront();await wait(p)}
    ok(sharp(s=await state(p,scope)),t+' after tap '+s);ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),t+' overflow');
    if(view==='all'){await p.locator('#media-archive .close').tap();await wait(p)}

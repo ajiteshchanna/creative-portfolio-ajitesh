@@ -40,7 +40,9 @@ for(const [scope] of [['#rail']]){
    ok(await p.$$eval('#grid .card-foot',fs=>fs.every(f=>f.scrollWidth<=f.clientWidth+1)),tag+' grid foot overflow')}
   if(scope==='#grid'){ok(await p.$$eval('#grid .card',cs=>{const r=cs.map(c=>c.getBoundingClientRect());return r.every((x,i)=>i%2===0||Math.abs(x.top-r[i-1].top)<1||x.left===r[i-1].left)}),tag+' grid row alignment');
    const v=p.viewportSize();await p.setViewportSize({width:412,height:844});await p.waitForTimeout(300);await p.screenshot({path:OUT+'/'+tag+'-all412.png'});await p.setViewportSize(v);await p.waitForTimeout(300)}
-  for(const k of [0,1,2,4]){const [pop]=await Promise.all([ctx.waitForEvent('page'),p.locator(scope+' .card').nth(k).click()]);await pop.waitForLoadState().catch(()=>{});ok(pop.url()===info[k].href,tag+scope+' link '+k+' '+pop.url());ok(await pop.evaluate(()=>window.opener===null),'opener');await pop.close()}
+  // Films play in the shared viewer (see video-viewer.js); writing still opens its platform in a new tab.
+  for(const k of [0,1]){await p.locator(scope+' .card').nth(k).click();await p.waitForTimeout(250);ok(await p.$eval('#video-viewer',d=>d.open)&&await p.$eval('#video-external',a=>a.href)===info[k].href,tag+scope+' video '+k);await p.locator('#video-viewer .close').click();await p.waitForTimeout(250)}
+  for(const k of [2,4]){const [pop]=await Promise.all([ctx.waitForEvent('page'),p.locator(scope+' .card').nth(k).click()]);await pop.waitForLoadState().catch(()=>{});ok(pop.url()===info[k].href,tag+scope+' link '+k+' '+pop.url());ok(await pop.evaluate(()=>window.opener===null),'opener');await pop.close()}
   // poem reader and focus restoration
   const poem=p.locator(scope+' .card').nth(3);
   for(const how of ['enter-escape','space-close','next-escape']){
