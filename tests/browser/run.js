@@ -3,7 +3,7 @@ const { spawn } = require('node:child_process');
 const path = require('node:path');
 
 const queue = [['selected-work.js', 'desktop'], ['selected-work.js', 'mobile'], ['selected-work.js', 'narrow'],
-  ['covers.js', 'mouse'], ['covers.js', 'touch'], ['selected-work-focus.js'], ['contact-form.js']];
+  ['covers.js', 'mouse'], ['covers.js', 'touch'], ['selected-work-focus.js'], ['contact-form.js'], ['piano-scroll.js']];
 let failed = false;
 
 async function worker() {
