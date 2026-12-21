@@ -168,7 +168,8 @@ h1{font-size:43px;line-height:1.2}
 }
 @media(max-width:650px){.media-panel{padding:12px 10px 10px}.media-rail{grid-auto-columns:calc((100% - 20px)/3);gap:10px}.media-archive-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}}
 @media(max-width:390px){.media-rail{grid-auto-columns:calc((100% - 10px)/2.5)}.media-panel-head .media-note{font-size:12px}}
-.avatar{display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;isolation:isolate;box-shadow:0 0 0 1px var(--line)}
+.avatar{position:relative;display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;isolation:isolate;box-shadow:0 0 0 1px var(--line);-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.avatar:focus-visible{outline:2px solid var(--ink);outline-offset:3px}.avatar .ink{position:absolute;inset:0;width:100%;height:100%;visibility:hidden;pointer-events:none}
 .avatar img{display:block;width:100%;height:100%;object-fit:cover;object-position:38% 0;transform:scale(2.1);transform-origin:50% 0}
 .appicon img{display:block;width:100%;height:100%;object-fit:contain}
 .icon-plate{background:#fff;overflow:hidden}
@@ -290,7 +291,7 @@ html.piano-on .rail{margin-right:54px}
 <div id="intro" aria-hidden="true"><i></i><b></b><strong>AJITESH CHANNA</strong><em>Frames and words.</em></div>
 <main id="top">
 <div class="wrap">
-<header class="top"><div class="mark"><span class="avatar"><img src="assets/optimized/profile.webp" alt="Ajitesh Channa" fetchpriority="high"></span></div><nav class="tools" aria-label="Display preferences"><button class="icon" id="sound" aria-label="Mute interaction sounds" aria-pressed="true" title="Toggle sound"></button><div class="switch" role="group" aria-label="Color theme"><button class="icon" id="light" aria-label="Light theme" title="Light theme"></button><button class="icon" id="dark" aria-label="Dark theme" title="Dark theme"></button></div></nav></header>
+<header class="top"><div class="mark"><span class="avatar" tabindex="0" role="button" aria-label="Ajitesh Channa. Hold Enter or Space to reveal the creative portrait."><img src="assets/optimized/profile.webp" alt="" fetchpriority="high"></span></div><nav class="tools" aria-label="Display preferences"><button class="icon" id="sound" aria-label="Mute interaction sounds" aria-pressed="true" title="Toggle sound"></button><div class="switch" role="group" aria-label="Color theme"><button class="icon" id="light" aria-label="Light theme" title="Light theme"></button><button class="icon" id="dark" aria-label="Dark theme" title="Dark theme"></button></div></nav></header>
 <div class="identity"><h1>Ajitesh Channa</h1><div class="role">Filmmaker · Writer · Creative storyteller</div><div class="actions"><button class="primary contact-trigger">Let's create</button><button class="textbtn gallery-trigger">Explore my work</button><nav class="hero-social" aria-label="Ajitesh Channa on social media"><a href="https://www.linkedin.com/in/ajiteshchanna/" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn (opens in a new tab)"><svg class="brand" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a><a href="https://www.instagram.com/ajitesh_channa/" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Instagram (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></a><a href="https://x.com/ajitesh_channa" target="_blank" rel="noopener noreferrer" title="X" aria-label="X, formerly Twitter (opens in a new tab)"><svg class="brand" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a></nav></div></div>
 <div class="intro">
   <p>
@@ -637,6 +638,28 @@ const observer=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){
  document.addEventListener("pointerleave",clear);document.documentElement.addEventListener("mouseleave",clear);
  addEventListener("blur",clear);document.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse")clear()},true);
  query.addEventListener("change",clear);
+})();
+// Portrait ink reveal: hover / touch hold / keyboard hold reveals the creative portrait through an organic ink mask inside the photo circle.
+(()=>{const av=document.querySelector(".avatar");if(!av)return;
+const NS="http://www.w3.org/2000/svg",ink=[[14,52,0,52],[50,44,.1,34],[28,22,.18,34],[54,10,.3,30],[8,14,.34,30],[40,62,.22,28]];
+const svg=document.createElementNS(NS,"svg");svg.setAttribute("class","ink");svg.setAttribute("viewBox","0 0 65 65");svg.setAttribute("aria-hidden","true");svg.setAttribute("focusable","false");
+svg.innerHTML='<defs><filter id="ink-rough" filterUnits="userSpaceOnUse" x="-12" y="-12" width="89" height="89"><feTurbulence type="fractalNoise" baseFrequency=".055" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation=".7"/></filter><mask id="ink-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="65" height="65"><g filter="url(#ink-rough)" fill="#fff">'+ink.map(b=>'<circle cx="'+b[0]+'" cy="'+b[1]+'" r="0"/>').join("")+'</g><rect width="65" height="65" fill="#fff" opacity="0"/></mask></defs><image href="assets/optimized/branding/profile-creative.webp" x="-25.5" y="-23.4" width="117" height="117" preserveAspectRatio="xMidYMid slice" mask="url(#ink-mask)"/>';
+av.appendChild(svg);
+const dots=[...svg.querySelectorAll("circle")],disp=svg.querySelector("feDisplacementMap"),full=svg.querySelector("rect"),ease=t=>t,reduce=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+let p=0,target=0,last=0,raf=0;
+const draw=()=>{svg.style.visibility=p>0?"visible":"hidden";dots.forEach((c,i)=>{const d=ink[i][2],t=Math.max(0,Math.min(1,(p-d)/(1-d)));c.setAttribute("r",(ink[i][3]*ease(t)).toFixed(2))});disp.setAttribute("scale",(6+8*Math.sin(Math.PI*p)).toFixed(2));full.setAttribute("opacity",Math.max(0,Math.min(1,(p-.9)*10)).toFixed(3))};
+const step=()=>{const now=performance.now(),dt=Math.min(now-last,50);last=now;p=target>p?Math.min(target,p+dt/700):Math.max(target,p-dt/500);draw();raf=p===target?0:requestAnimationFrame(step)};
+const go=v=>{target=v;if(reduce()){if(raf)cancelAnimationFrame(raf);raf=0;p=v;draw();return}if(!raf&&p!==target){last=performance.now();raf=requestAnimationFrame(step)}};
+const mark=av.parentNode;let hold=0,touching=false;
+mark.addEventListener("pointerenter",e=>{if(e.pointerType!=="touch")go(1)});
+mark.addEventListener("pointerleave",e=>{if(e.pointerType!=="touch")go(0)});
+mark.addEventListener("pointerdown",e=>{if(e.pointerType!=="touch")return;touching=true;clearTimeout(hold);hold=setTimeout(()=>go(1),120)});
+const release=e=>{if(e.pointerType!=="touch")return;clearTimeout(hold);touching=false;go(0)};
+["pointerup","pointercancel"].forEach(n=>mark.addEventListener(n,release));
+mark.addEventListener("contextmenu",e=>{if(touching)e.preventDefault()});
+av.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();if(!e.repeat)go(1)}else if(e.key==="Escape")go(0)});
+av.addEventListener("keyup",e=>{if(e.key==="Enter"||e.key===" ")go(0)});
+av.addEventListener("blur",()=>go(0));
 })();
 </script>
 </body>
