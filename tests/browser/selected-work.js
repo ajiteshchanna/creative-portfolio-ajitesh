@@ -16,7 +16,7 @@ for(const [size,opt] of only)for(const theme of ['light','dark']){
  const info=await p.$$eval('#rail .card',cs=>cs.map(c=>({tag:c.tagName,href:c.getAttribute('href'),target:c.target,rel:c.rel,label:c.getAttribute('aria-label'),text:[...c.querySelectorAll('.card-foot span')].map(s=>s.textContent),art:c.querySelector('.art').style.getPropertyValue('--art')})));
 
  ok(info.map(i=>i.text.join('|')).join()===['Chai Ki Tapri|Short Film','The Man Who Believed|Short Film','Unlike Charges…|Original Story','Tu Hai|Poetry','When OTT found the lost Authenticity in Indian Cinema!|Article'].join(),tag+' order');
- ok(await p.$$eval('#grid .card',c=>c.length)===5,tag+' grid 5');
+ ok(await p.$$eval('#rail .card',c=>c.length)===5&&await p.evaluate(()=>archiveWorks.length)===29,tag+' rail 5, archive 29');
  for(const i of info){const u=i.art.slice(5,-2);ok((await p.request.get(NEW+u)).ok(),tag+' cover '+u)}
  await p.$eval('#rail',e=>e.closest('body').querySelector('.section.reveal').scrollIntoView());await p.waitForTimeout(900);
  await p.screenshot({path:OUT+'/'+tag+'-rail.png'});
@@ -33,7 +33,8 @@ for(const [size,opt] of only)for(const theme of ['light','dark']){
  await p.click('#prev');await p.waitForTimeout(600);ok(!(await p.isDisabled('#next')),tag+' prev works');
  await p.$eval('#rail',r=>r.scrollTo({left:0,behavior:'instant'}));await p.focus('#rail');await p.keyboard.press('ArrowRight');await p.waitForTimeout(600);ok(await p.$eval('#rail',r=>r.scrollLeft>50),tag+' arrow key');
  // external links open new tab
- for(const [scope] of [['#rail'],['#grid']]){
+ // The gallery grid is now the complete Creative Archive; tests/browser/archive.js covers it. The curated rail is checked here.
+for(const [scope] of [['#rail']]){
   if(scope==='#grid'){await p.click('.controls .gallery-trigger');await p.waitForTimeout(350);await p.screenshot({path:OUT+'/'+tag+'-all.png'});
    ok(await p.$eval('#gallery',d=>d.scrollWidth<=d.clientWidth+1),tag+' gallery overflow');
    ok(await p.$$eval('#grid .card-foot',fs=>fs.every(f=>f.scrollWidth<=f.clientWidth+1)),tag+' grid foot overflow')}
@@ -56,7 +57,7 @@ for(const [size,opt] of only)for(const theme of ['light','dark']){
  }
  await p.addScriptTag({content:axeSrc});
  const ax=async(sel)=>(await p.evaluate(s=>axe.run(s,{resultTypes:['violations']}).then(r=>r.violations.map(v=>v.id+':'+v.nodes.map(n=>n.target.join(' ')).slice(0,4))),sel));
- await p.evaluate(()=>document.activeElement.blur());await p.mouse.move(2,2);await p.waitForTimeout(700);const g=await ax('#gallery');await p.keyboard.press('Escape');await p.waitForTimeout(300);
+ await p.click('.controls .gallery-trigger');await p.waitForTimeout(500);await p.evaluate(()=>document.activeElement.blur());await p.mouse.move(2,2);await p.waitForTimeout(700);const g=await ax('#gallery');await p.keyboard.press('Escape');await p.waitForTimeout(300);
  ok(await p.$eval('.controls .gallery-trigger',e=>e===document.activeElement),tag+' view-all focus restored');
  const r=await ax({include:[['#rail'],['.faq'],['.section-head']]});ok(!g.length&&!r.length,tag+' axe '+g+r);
  ok(!errs.length,tag+' errors '+errs);
