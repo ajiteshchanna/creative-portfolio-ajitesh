@@ -47,7 +47,7 @@ test('original artwork and fonts match their recorded fingerprints', () => {
 test('dist holds only what the site serves', () => {
   assert.deepEqual(files(dist).sort().filter((f) => !f.startsWith('assets/optimized/')), [
     'assets/arvo-OFL.txt', 'assets/arvo-bold.ttf', 'assets/arvo-regular.ttf', 'assets/channa-geometry.ttf',
-    'assets/icons/apple-touch-icon.png', 'assets/icons/favicon-16.png', 'assets/icons/favicon-32.png', 'assets/icons/favicon-48.png', 'assets/icons/icon-512.png', 'assets/intro-logo.webp',
+    'assets/icons/apple-touch-icon.png', 'assets/icons/favicon-16.png', 'assets/icons/favicon-32.png', 'assets/icons/favicon-48.png', 'assets/icons/icon-512.png', 'assets/institutions/ftii.svg', 'assets/institutions/gsv.png', 'assets/institutions/nsd.png', 'assets/intro-logo.webp',
     'assets/noto-serif-devanagari-OFL.txt', 'assets/noto-serif-devanagari.ttf',
     'assets/social-card.jpg', 'assets/writings/poetry/poems.js', 'favicon.ico', 'index.html', 'robots.txt',
   ].concat(fs.existsSync(path.join(dist, 'sitemap.xml')) ? ['sitemap.xml'] : []));
@@ -82,4 +82,25 @@ test('the icons are the logo at the right sizes and the page links to them', asy
   }
   assert.match(page, /<link rel="apple-touch-icon" href="assets\/icons\/apple-touch-icon.png" sizes="180x180">/);
   assert.ok(!page.includes('favicon.svg'));
+});
+
+test('institution logos: sanitized self-contained SVG, optimized PNGs, originals kept', async () => {
+  const sharp = require(process.env.SHARP || 'sharp');
+  const dir = path.join(dist, 'assets/institutions');
+  const svg = fs.readFileSync(path.join(dir, 'ftii.svg'), 'utf8');
+  assert.ok(/^<svg [^>]*viewBox="0 0 241\.5 235\.5"/.test(svg) && svg.trim().endsWith('</svg>'));
+  assert.equal((svg.match(/<svg/g) || []).length, 1);
+  assert.ok(!/<script|<foreignObject|<image|<use|<style|<!ENTITY|<!DOCTYPE|\son\w+=|javascript:|href=|url\(|inkscape|sodipodi|rdf|metadata/i.test(svg), 'no scripts, references or editor data');
+  assert.deepEqual([...svg.matchAll(/xmlns(?::\w+)?="([^"]+)"/g)].map((m) => m[1]), ['http://www.w3.org/2000/svg']);
+  const original = fs.readFileSync(path.join(source, 'education/ftii.svg'), 'utf8');
+  assert.equal(svg.match(/ d="([^"]+)"/)[1], original.match(/\sd="([^"]+)"/)[1], 'artwork path unchanged');
+  assert.ok(svg.includes('#0066ff') && fs.statSync(path.join(dir, 'ftii.svg')).size < 2000);
+  for (const name of ['gsv.png', 'nsd.png']) {
+    const meta = await sharp(path.join(dir, name)).metadata(), src = await sharp(path.join(source, 'education', name)).metadata();
+    assert.equal(meta.format, 'png'); assert.ok(meta.hasAlpha, name + ' keeps transparency');
+    assert.ok(Math.max(meta.width, meta.height) === 132 && Math.abs(meta.width / meta.height - src.width / src.height) < 0.01, name + ' keeps its proportions');
+    assert.ok(fs.statSync(path.join(dir, name)).size < 20000 && fs.statSync(path.join(dir, name)).size < fs.statSync(path.join(source, 'education', name)).size / 3, name + ' is optimized');
+  }
+  for (const name of ['ftii.svg', 'gsv.png', 'nsd.png']) assert.ok(fs.existsSync(path.join(source, 'education', name)), name + ' original preserved');
+  for (const f of ['ftii.svg', 'gsv.png', 'nsd.png']) assert.equal((page.match(new RegExp('src="assets/institutions/' + f.replace('.', '\\.') + '"', 'g')) || []).length, 1, f + ' appears once in the page');
 });
