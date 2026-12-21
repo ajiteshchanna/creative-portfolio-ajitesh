@@ -1,5 +1,10 @@
 # Changelog
 
+## After 1.1.0
+
+- `checkpoint-25-contact-glass` — **Frosted glass contact dialog.** The "Let's create" dialog is 60% translucent black (dark) or white (light) with a 24px backdrop blur, saturation boost, thin translucent border and soft shadow. Input backgrounds stay opaque. Browsers without `backdrop-filter` keep the original opaque panel. Typography, dimensions, wording, fields, animation and all form, Resend and security code are unchanged. Tag `v1.1.0` is not moved.
+  - **Known contrast limitation:** text contrast was measured on the real page at 7.17:1 or better in dark mode and 7.93:1 or better in light mode (WCAG needs 4.5:1), because the dialog's dimming overlay and blur keep the area behind it uniform. If bright content (for example a white image) sat directly behind the dark dialog, the grey subtitle could drop to about 2.4:1; behind the light dialog the worst case is about 7.4:1. Adjust the dark subtitle colour if the page behind the dialog is ever changed. Suite: `tests/browser/contact-glass.js`.
+
 ## 1.1.0 — Creative Identity Update
 
 Live at https://creative-portfolio-ajitesh.vercel.app. Built as twelve small, individually approved upgrades (checkpoints 13–24) on top of 1.0.0. Content, fonts and the contact form are unchanged.

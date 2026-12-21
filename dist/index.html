@@ -284,6 +284,11 @@ body:has(dialog[open]) .piano{opacity:0;pointer-events:none}
 html.piano-on .rail{margin-right:54px}
 @media(max-width:760px){html.piano-on .rail{margin-right:26px}}
 @media(forced-colors:active){.pk{background:Canvas;border:1px solid CanvasText;box-shadow:none}.pk.on{background:Highlight}.pb{background:CanvasText}.pb.on{background:HighlightText;border:1px solid CanvasText}.pm{background:Highlight;border:1px solid CanvasText;box-shadow:none;height:5px}}
+/* Contact dialog: frosted glass. Opaque panel by default; glass only where backdrop-filter works. */
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+#contact{background:#ffffff99;-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);border-color:#0000001f;box-shadow:0 24px 64px #00000029,inset 0 1px 0 #ffffff80}
+:root[data-theme=dark] #contact{background:#00000099;border-color:#ffffff2e;box-shadow:0 24px 64px #00000080,inset 0 1px 0 #ffffff14}
+#contact .modal-head{background:transparent}}
 </style>
 </head>
 <body>
