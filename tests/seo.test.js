@@ -50,9 +50,12 @@ test('structured data describes the person and the website, with the profiles th
   const [person, website] = data['@graph'];
   assert.deepEqual([person['@type'], website['@type']], ['Person', 'WebSite']);
   assert.equal(website.author['@id'], person['@id']);
-  const linked = [...page.matchAll(/href="(https:[^"]+)" target="_blank" rel="me /g)].map((m) => m[1]);
-  assert.equal(linked.length, 3);
-  assert.deepEqual(person.sameAs, linked);
+  // The profiles shown on the page: the footer's (rel="me") and the hero's LinkedIn, which only the hero links to.
+  const footer = [...page.matchAll(/href="(https:[^"]+)" target="_blank" rel="me /g)].map((m) => m[1]);
+  const linkedin = [...page.matchAll(/href="(https:\/\/www\.linkedin\.com\/[^"]+)" target="_blank" rel="noopener noreferrer"/g)].map((m) => m[1]);
+  assert.equal(footer.length, 3);
+  assert.deepEqual(linkedin, ['https://www.linkedin.com/in/ajiteshchanna/']);
+  assert.deepEqual(person.sameAs, [...linkedin, ...footer]);
   assert.ok(fs.existsSync(path.join(dist, new URL(person.image, 'https://site.invalid/').pathname)));
 });
 
