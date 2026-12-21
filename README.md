@@ -64,6 +64,8 @@ node tests/browser/compare.js checkpoint-10-cleanup
 
 Both take a few minutes. Run one at a time, since a heavily loaded machine can time out the browser.
 
+Known limitation: `selected-work-focus.js` (the hover-blur and focus checks for the Selected Work rail) currently crashes the browser tab ("Target crashed") on the development machine, on `main` as well as on later branches, so it has not been usable there since checkpoint-17. It passed at checkpoint-15 and its assertions were updated for the Creative Archive without being re-run. The rest of the browser suites, including `archive.js`, run normally. Treat it as unverified until it runs cleanly again, for example on another machine or after restarting the browser.
+
 Set `BROWSER_CHANNEL=chrome` to use Google Chrome. The suites check Selected Work titles and order and the cover counts, so update them when that content changes.
 
 ## Deploy to Vercel
