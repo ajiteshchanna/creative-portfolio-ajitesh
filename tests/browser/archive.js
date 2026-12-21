@@ -1,4 +1,4 @@
-// Complete Creative Archive: all 29 works, filters, count, data-driven content, links, poem reader, lazy images,
+// Complete Creative Archive: all 33 works, filters, count, data-driven content, links, poem reader, lazy images,
 // existing archives, carousel, accessibility and responsiveness. Usage: node archive.js
 const { OUT, launch, serve, counter } = require('./helpers');
 const axeSource = require('node:fs').readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
@@ -31,22 +31,22 @@ const frame = (p) => p.evaluate(() => new Promise((r) => requestAnimationFrame((
     // Both entry points open the same archive.
     for (const [name, sel] of [['Explore my work', '.actions .gallery-trigger'], ['Selected Work "View all"', '.controls .gallery-trigger']]) {
       await dom(p, sel); await p.waitForTimeout(400); const s = await state(p);
-      ok(s.open && s.cards === 29 && s.count === '29 works' && s.selected.join() === 'All', `${name} opens the complete archive on All: ${s.cards} cards, "${s.count}", selected ${s.selected}`);
+      ok(s.open && s.cards === 33 && s.count === '33 works' && s.selected.join() === 'All', `${name} opens the complete archive on All: ${s.cards} cards, "${s.count}", selected ${s.selected}`);
       await p.keyboard.press('Escape'); await p.waitForTimeout(300);
     }
     await dom(p, '.controls .gallery-trigger'); await p.waitForTimeout(400); let s = await state(p);
     ok(s.tabs.join() === 'All,Films & Reels,Articles,Stories,Poetry,Music', 'filters: ' + s.tabs);
-    ok(new Set(s.labels).size === 29 && s.labels.every(Boolean), 'all 29 works are unique (no duplicates)');
+    ok(new Set(s.labels).size === 33 && s.labels.every(Boolean), 'all 33 works are unique (no duplicates)');
     const kinds = s.types.reduce((m, t) => ((m[t] = (m[t] || 0) + 1), m), {});
-    ok(JSON.stringify(kinds) === JSON.stringify({ 'Short Film': 6, Article: 7, 'Original Story': 7, Poetry: 9 }), 'works by type ' + JSON.stringify(kinds));
+    ok(JSON.stringify(kinds) === JSON.stringify({ 'Short Film': 6, Article: 7, 'Original Story': 7, Poetry: 9, 'Original Music': 4 }), 'works by type ' + JSON.stringify(kinds));
     ok(new Set(s.hrefs).size === 20 && [...d.films, ...d.articles, ...d.stories].every((u) => s.hrefs.includes(u)), 'every film, article and story link is present exactly once');
     // Filters and dynamic count.
-    for (const [key, label, n, text] of [['films', 'Films & Reels', 6, '6 works'], ['articles', 'Articles', 7, '7 works'], ['stories', 'Stories', 7, '7 works'], ['poetry', 'Poetry', 9, '9 works'], ['all', 'All', 29, '29 works']]) {
+    for (const [key, label, n, text] of [['films', 'Films & Reels', 6, '6 works'], ['articles', 'Articles', 7, '7 works'], ['stories', 'Stories', 7, '7 works'], ['poetry', 'Poetry', 9, '9 works'], ['all', 'All', 33, '33 works']]) {
       await pick(p, key); await frame(p); s = await state(p);
       ok(s.cards === n && s.count === text && s.selected.join() === label && !s.soon, `${label}: ${s.cards} cards, "${s.count}"`);
     }
     await pick(p, 'music'); await frame(p); s = await state(p);
-    ok(s.cards === 0 && s.soon && s.count === 'Coming soon' && s.selected.join() === 'Music', 'Music: Coming Soon, no cards, count says so');
+    ok(s.cards === 4 && !s.soon && s.count === '4 works' && s.selected.join() === 'Music', 'Music: the four tracks, counted');
     await pick(p, 'films'); await frame(p); s = await state(p);
     ok(JSON.stringify(s.hrefs) === JSON.stringify(d.films), 'Films filter: destinations match the film list, in order');
     // Link attributes and destinations.
@@ -56,7 +56,7 @@ const frame = (p) => p.evaluate(() => new Promise((r) => requestAnimationFrame((
     await p.evaluate(() => document.querySelector('#archive-tab-films').focus());
     await p.keyboard.press('ArrowRight'); s = await state(p); ok(s.selected.join() === 'Articles' && s.cards === 7, 'ArrowRight moves to Articles');
     await p.keyboard.press('End'); s = await state(p); ok(s.selected.join() === 'Music', 'End goes to Music');
-    await p.keyboard.press('Home'); s = await state(p); ok(s.selected.join() === 'All' && s.cards === 29, 'Home goes to All');
+    await p.keyboard.press('Home'); s = await state(p); ok(s.selected.join() === 'All' && s.cards === 33, 'Home goes to All');
     ok(await p.evaluate(() => [...document.querySelectorAll('#archive-filters [role=tab]')].map((t) => t.tabIndex).join()) === '0,-1,-1,-1,-1,-1', 'roving tabindex');
     // Poem reader from the archive.
     await pick(p, 'poetry'); await frame(p);
@@ -69,7 +69,7 @@ const frame = (p) => p.evaluate(() => new Promise((r) => requestAnimationFrame((
     s = await state(p); ok(s.open && s.selected.join() === 'Poetry' && s.cards === 9, 'closing the reader returns to the archive, filter kept');
     // Reopening resets to All and the top.
     await p.keyboard.press('Escape'); await p.waitForTimeout(300); await dom(p, '.actions .gallery-trigger'); await p.waitForTimeout(400); s = await state(p);
-    ok(s.selected.join() === 'All' && s.cards === 29, 'reopening starts on All again'); await p.keyboard.press('Escape'); await p.waitForTimeout(300);
+    ok(s.selected.join() === 'All' && s.cards === 33, 'reopening starts on All again'); await p.keyboard.press('Escape'); await p.waitForTimeout(300);
     // Carousel and existing archives untouched.
     ok(d.selected === 5 && (await p.evaluate(() => document.querySelectorAll('#rail .card').length)) === 5, 'the Selected Work carousel keeps its five curated projects');
     for (const [name, prep, sel, count] of [['Films', () => dom(p, '#tab-film'), '#panel-film .media-view-all', 6], ['Articles', async () => { await dom(p, '#tab-writing'); await dom(p, '#writing-tab-articles'); }, '#writing-articles .media-view-all', 7],
@@ -85,11 +85,11 @@ const frame = (p) => p.evaluate(() => new Promise((r) => requestAnimationFrame((
   {
     const [c, p] = await open({}, 'light', (html) => html
       .replace('const films=[', 'const films=[\n {title:"Future Film",cover:"films/junoon",platform:"Instagram",url:"https://example.com/future-film"},')
-      .replace('const tracks=[];', 'const tracks=[{title:"Future Track",cover:"films/junoon",platform:"Spotify",url:"https://example.com/future-track"}];'));
+      .replace('const musicPlayer=', 'tracks.push({title:"Future Track",cover:"films/junoon",platform:"Spotify",url:"https://example.com/future-track"});\nconst musicPlayer='));
     await dom(p, '.controls .gallery-trigger'); await p.waitForTimeout(400); let s = await state(p);
-    ok(s.cards === 31 && s.count === '31 works' && s.labels.some((l) => /Future Film/.test(l)) && s.labels.some((l) => /Future Track/.test(l)), `a new film and a new track appear in All (${s.count})`);
+    ok(s.cards === 35 && s.count === '35 works' && s.labels.some((l) => /Future Film/.test(l)) && s.labels.some((l) => /Future Track/.test(l)), `a new film and a new track appear in All (${s.count})`);
     await pick(p, 'films'); s = await state(p); ok(s.cards === 7 && s.count === '7 works', 'the Films filter counts the new film');
-    await pick(p, 'music'); s = await state(p); ok(s.cards === 1 && !s.soon && s.count === '1 work', 'Music shows the new track and drops "Coming Soon"');
+    await pick(p, 'music'); s = await state(p); ok(s.cards === 5 && !s.soon && s.count === '5 works', 'Music shows the added track with the four');
     await c.close();
   }
 

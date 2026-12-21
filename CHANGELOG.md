@@ -2,6 +2,20 @@
 
 ## After 1.1.1
 
+- `checkpoint-28-original-music-player` — **Original Music player and liquid audio visualizer.** Four beat loops produced by Ajitesh Channa replace "Coming Soon": Beat Loop 01 (282 KB, 0:28), 02 (114 KB, 0:10), 03 (201 KB, 0:24) and 04 (253 KB, 0:24), all 64 kbps stereo at 48 kHz, deployed byte for byte from `source-assets/music/` without re-encoding. One shared player with seek, previous/next, volume, repeat (off, all, this track), automatic advance and four waves driven by the live audio (champagne gold in dark mode, black in light mode; still with reduced motion). The Creative Archive now holds 33 works, and its music cards open the same player in a dialog. Nothing is downloaded until play is pressed. The local dev server now supports byte ranges.
+
+### Master mute
+The speaker button in the header mutes both the click sounds and the music player, including every later track and every way into the player. A muted track keeps playing, so its position, selection and play/pause state are unchanged, and the waves lie flat because they follow what is heard. The player's volume slider still works while muted but does not unmute. The choice is remembered (`ac-sound`). Embedded video players are not affected.
+
+Music also stops when you leave the Music tab, close the player dialog (unless the Music tab is showing it) or open a video.
+
+### Music player limitations
+- Tested in Microsoft Edge only, with a simulated mouse and touch. Safari, Firefox and real phones are untested.
+- Expected from how iOS generally behaves, not tested: the volume slider is likely to have no effect on iPhone, and the silent switch or screen lock may mute playback because the sound passes through Web Audio.
+- MP3 loops have a short gap when repeated, so "repeat this track" is not seamless.
+- Seeking needs a server with byte-range support. Vercel and `node scripts/dev-server.js` have it; `py -m http.server` does not, and the player then says seeking is unavailable. Restart a dev server that was started before this checkpoint.
+- Suites: `tests/browser/music-player.js`, `music-seek.js`, `music-mute.js`.
+
 - `checkpoint-27-fluid-ink-cursor` — **Fluid ink cursor trail.** A thin, tapering ribbon flows from the pen nib's tip (champagne gold in dark mode, black in light mode) and dissolves in about 700 ms. Drawn on one transparent canvas that never takes the pointer. The nib artwork, size, hotspot and hover colours are unchanged.
 
 ### Cursor trail limitations

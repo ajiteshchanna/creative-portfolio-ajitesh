@@ -21,7 +21,7 @@ node scripts/dev-server.js
 
 Open http://localhost:8000 and stop the server with Ctrl+C. Set `$env:PORT` to use another port.
 
-A plain static server (`py -m http.server 8000 --directory dist`) still shows the site, but the contact form will report that it could not send.
+A plain static server (`py -m http.server 8000 --directory dist`) still shows the site, but the contact form will report that it could not send and the music player cannot seek (no byte-range support).
 
 ## Environment variables
 
@@ -192,9 +192,16 @@ Instagram decides whether a reel plays in an embed: at the last live check only 
 
 The last part of the cursor code in `dist/index.html` draws a short ink stroke behind the pen nib on a `#ink-trail` canvas (suite `tests/browser/ink-trail.js`). Tested in Edge only. It is deliberately off over text, fields, dialogs and players, on touch devices and with reduced motion. The nib can lead the trail slightly on fast movements, and frame cost (about 0.3 ms at 2x density) has not been measured on low-powered devices. Details in CHANGELOG.md.
 
+## Original Music player
+
+The `tracks` list in `dist/index.html` drives the Music tab, the playlist and the Creative Archive. To add a track, copy the MP3 to `source-assets/music/` and, unchanged, to `dist/assets/audio/`, add its line to `source-assets/SHA256SUMS`, add an entry with `audio: true` and its `duration` in seconds, and update the file list in `tests/assets.test.js`.
+
+The header speaker button is the master mute for click sounds and music; the player's volume slider never overrides it. Embedded videos are separate. Music stops on leaving the Music tab, closing the player dialog or opening a video.
+
+Tested in Edge only. On iPhone the volume slider is likely to do nothing, and the silent switch may mute playback (both expected, not tested). Repeated MP3s have a short gap, and seeking needs byte-range support. See CHANGELOG.md.
+
 ## Known limits
 
-- Original Music has no released tracks yet and shows "Coming Soon".
 - Contact form messages are emailed to ac.ajiteshchanna@gmail.com and are not stored by the site.
 - Deferred security work: a verified Resend sending domain and stronger spam protection (see above).
 - Spam protection is a hidden field, input limits and a limit of 5 messages per 10 minutes per address. That last limit is kept in memory by each server instance, so it is not strict.

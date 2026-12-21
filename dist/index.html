@@ -307,6 +307,37 @@ html.piano-on .rail{margin-right:54px}
 .video-note{margin:0;font-size:12px;line-height:1.5;color:var(--muted)}
 .video-external{font-size:14px;font-weight:600}
 @media(prefers-reduced-motion:reduce){#video-viewer[open]{animation:none}.video-status.loading::before{animation:none}}
+/* Original Music: one shared player. It sits in the Music tab and moves into a dialog when opened from the Creative Archive. */
+.player{--wave:#000000;text-align:center;background:var(--bg);padding:6px 0 2px;min-width:0}
+:root[data-theme=dark] .player{--wave:#c8a66a}
+.player-title{margin:0;font-family:PortfolioDisplay,'Arial Narrow',sans-serif;font-weight:400;font-size:24px;line-height:1.3;letter-spacing:.055em;overflow-wrap:anywhere}
+.player-by{margin:2px 0 0;font-size:12px;color:var(--muted)}
+.player-wave{display:block;width:100%;height:128px;margin:10px 0 6px}
+.player-seek{display:flex;align-items:center;gap:10px;font-size:12px;font-variant-numeric:tabular-nums;color:var(--muted)}
+.player input[type=range]{width:100%;height:24px;margin:0;padding:0;border:0;background:none;accent-color:var(--wave);min-width:0}
+.player-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;margin:8px 0 12px}
+.player-controls button{display:grid;place-items:center;width:40px;height:40px;padding:0;border-radius:50%;background:var(--soft);color:var(--ink)}
+.player-controls .player-play{width:50px;height:50px;background:var(--ink);color:var(--bg)}
+.player-controls svg{width:18px;height:18px;fill:currentColor;stroke:none}
+.player-controls .player-repeat{position:relative}
+.player-controls .player-repeat svg{fill:none;stroke:currentColor;stroke-width:1.8}
+.player-controls .player-repeat[data-mode=off]{color:var(--muted)}
+.player-controls .player-repeat:not([data-mode=off]){box-shadow:inset 0 0 0 1.5px var(--wave)}
+.player-repeat[data-mode=one]::after{content:"1";position:absolute;right:9px;bottom:6px;font-size:9px;font-weight:700;line-height:1}
+.player-volume{display:flex;align-items:center;gap:6px;width:120px;color:var(--muted)}
+.player-volume svg{flex:none;fill:none;stroke:currentColor;stroke-width:1.8}
+.player-error{margin:0 0 8px;font-size:13px;color:var(--muted)}.player-error:empty{display:none}
+.playlist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);text-align:left}
+.playlist button{display:flex;align-items:center;gap:12px;width:100%;padding:9px 10px;border-radius:9px;font-size:14px;color:var(--muted)}
+.playlist button span:last-child{margin-left:auto;font-size:12px;font-variant-numeric:tabular-nums}
+.playlist .dot{flex:none;width:7px;height:7px;border-radius:50%}
+.playlist button[aria-current=true]{color:var(--ink);background:var(--soft);font-weight:600}
+.playlist button[aria-current=true] .dot{background:var(--wave)}
+.music-dialog{width:min(560px,calc(100vw - 26px))}
+.music-dialog .player-title{margin-top:12px}
+.card .art-audio{display:grid;place-items:center;background:var(--soft);color:var(--ink)}
+.card .art-audio svg{width:46%;height:auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+:root[data-theme=dark] .card .art-audio{color:#c8a66a}
 </style>
 </head>
 <body>
@@ -370,6 +401,7 @@ html.piano-on .rail{margin-right:54px}
 <dialog id="contact" aria-labelledby="contacttitle"><div class="modal-head"><h2 id="contacttitle">Let's create</h2><button class="icon close" aria-label="Close"></button></div><p class="modal-sub">Tell me what you're imagining.</p><form id="contactform"><label>Your name<input name="name" maxlength="100" autocomplete="name" placeholder="Name" required></label><label>Email address<input name="email" type="email" maxlength="254" autocomplete="email" placeholder="you@example.com" required></label><div class="pair"><label>Project type<select name="type" required><option value="">Choose a type</option><option>Film / video</option><option>Writing</option><option>Creative collaboration</option><option>Other</option></select></label><label>Timeline<select name="timeline"><option>Flexible</option><option>This month</option><option>Next 1–3 months</option><option>Exploring an idea</option></select></label></div><label>About your project<textarea name="message" maxlength="5000" placeholder="What story are we telling?" required></textarea></label><div class="sr" aria-hidden="true"><label>Leave this empty<input name="contact_ref" tabindex="-1" autocomplete="off"></label></div><div class="form-foot"><span class="form-note">Your email address is only used to reply to you.</span><button type="submit" class="primary">Send message</button></div><p class="feedback" id="feedback" role="status"></p></form></dialog>
 <dialog class="gallery-dialog" id="gallery" aria-labelledby="gallerytitle"><div class="modal-head"><h2 id="gallerytitle">Creative archive</h2><button class="icon close" aria-label="Close gallery"></button></div><div class="archive-bar"><div class="writing-tabs archive-filters" role="tablist" aria-label="Archive categories" id="archive-filters"></div><p class="archive-count" id="archive-count" role="status" aria-live="polite"></p></div><div class="gallery-grid" id="grid" role="tabpanel" aria-labelledby="archive-tab-all"></div></dialog>
 <dialog class="gallery-dialog media-archive-dialog" id="media-archive" aria-labelledby="media-archive-title"><div class="modal-head"><h2 id="media-archive-title"></h2><button class="icon close" aria-label="Close archive"></button></div><div class="media-archive-grid focus-group" id="media-archive-grid"></div></dialog>
+<dialog class="music-dialog" id="music-dialog" aria-labelledby="music-dialog-title"><div class="modal-head"><h2 id="music-dialog-title">Original Music</h2><button class="icon close" type="button" aria-label="Close player"></button></div><div id="music-slot"></div></dialog>
 <dialog class="video-viewer" id="video-viewer" aria-labelledby="video-title"><div class="modal-head"><h2 id="video-title"></h2><button class="icon close" type="button" aria-label="Close video"></button></div><div class="video-frame" id="video-frame"><p class="video-status" id="video-status" role="status"></p></div><div class="video-foot"><p class="video-note" id="video-note"></p><a class="video-external" id="video-external" target="_blank" rel="noopener noreferrer"></a></div></dialog>
 <dialog class="poem-reader" id="poem-reader" aria-labelledby="poem-title"><div class="poem-bar"><button class="icon close" type="button" aria-label="Close poem"></button></div><div class="poem-scroll" id="poem-scroll"><article class="poem" id="poem"><h2 class="poem-title" id="poem-title" tabindex="-1"></h2><p class="poem-author">Ajitesh Channa</p><p class="poem-date" id="poem-date"></p><div class="poem-verses" id="poem-verses"></div></article></div><nav class="poem-nav" aria-label="Poem navigation"><button type="button" id="poem-prev"></button><button type="button" id="poem-next"></button></nav><p class="sr" id="poem-status" role="status"></p></dialog>
 <script src="assets/writings/poetry/poems.js"></script>
@@ -380,8 +412,8 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const storage={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};
 let soundOn=storage.get("ac-sound")!=="off",audio=null,lastSound=-Infinity;
 function clickSound(kind="click"){if(!soundOn)return;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;audio=audio||new C();if(audio.state==="suspended")audio.resume().catch(()=>{});const t=audio.currentTime;if(t-lastSound<.045)return;lastSound=t;const o=audio.createOscillator(),g=audio.createGain();o.type="sine";o.frequency.setValueAtTime(kind==="open"?660:kind==="close"?400:kind==="hover"?780:570,t);o.frequency.exponentialRampToValueAtTime(kind==="open"?460:kind==="close"?260:390,t+.055);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(kind==="hover"?.007:.035,t+.007);g.gain.exponentialRampToValueAtTime(.0001,t+.085);o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+.095)}catch(e){}}
-function updateSound(){$("#sound").innerHTML=svg(soundOn?"sound":"muted");$("#sound").setAttribute("aria-pressed",String(soundOn));$("#sound").setAttribute("aria-label",soundOn?"Mute interaction sounds":"Enable interaction sounds")}
-$("#sound").onclick=()=>{soundOn=!soundOn;storage.set("ac-sound",soundOn?"on":"off");updateSound();if(soundOn)clickSound("open")};updateSound();
+function updateSound(){$("#sound").innerHTML=svg(soundOn?"sound":"muted");$("#sound").setAttribute("aria-pressed",String(soundOn));$("#sound").setAttribute("aria-label",soundOn?"Mute all sound":"Turn sound on")}
+$("#sound").onclick=()=>{soundOn=!soundOn;storage.set("ac-sound",soundOn?"on":"off");updateSound();musicPlayer.mute(!soundOn);if(soundOn)clickSound("open")};updateSound();
 function theme(t){document.documentElement.dataset.theme=t;storage.set("ac-theme",t);["light","dark"].forEach(v=>{let b=$("#"+v);b.classList.toggle("chosen",v===t);b.setAttribute("aria-pressed",String(v===t))});document.querySelector('meta[name="theme-color"]').content=t==="dark"?"#000000":"#ffffff"}
 ["light","dark"].forEach(v=>{$("#"+v).innerHTML=svg(v==="light"?"sun":"moon");$("#"+v).onclick=()=>theme(v)});theme(storage.get("ac-theme")||"light");
 $("#prev").innerHTML=svg("left");$("#next").innerHTML=svg("right");$$("[data-icon]").forEach(e=>e.innerHTML=svg(e.dataset.icon));$$(".close").forEach(b=>b.innerHTML=svg("x"));
@@ -534,6 +566,7 @@ function fitVideo(){
 function openVideo(item,trigger){
  const source=videoSource(item.url);if(!source)return;
  videoTrigger=trigger;videoScroll=scrollY;
+ musicPlayer.pause();
  document.getElementById("video-title").textContent=item.title;
  viewer.classList.toggle("is-vertical",item.format?item.format==="vertical":source.vertical);
  const link=document.getElementById("video-external");link.href=item.url;link.textContent="Watch on "+source.name;
@@ -575,6 +608,9 @@ const selectedWork=[
 ];
 function workCard(work,lazy=false){
  const item=work.item,title=item.title,label=title+", "+work.type;let c;
+ if(item.audio){c=document.createElement("button");c.type="button";c.className="card";c.setAttribute("aria-label","Play "+label);c.setAttribute("aria-haspopup","dialog");c.onclick=()=>openMusic(item);
+  const art=document.createElement("div");art.className="art art-audio";art.innerHTML='<svg viewBox="0 0 48 24" aria-hidden="true"><path d="M3 10v4m6-8v12m6-15v18m6-13v8m6-11v14m6-17v20m6-14v8m6-6v4"/></svg>';
+  const foot=document.createElement("div");foot.className="card-foot";const name=document.createElement("span");name.textContent=title;const type=document.createElement("span");type.className="muted";type.textContent=work.type;foot.append(name," ",type);c.append(art,foot);return c}
  if(work.poem){c=document.createElement("button");c.type="button";c.setAttribute("aria-label","Read poem: "+label);c.setAttribute("aria-haspopup","dialog");c.onclick=()=>openPoem(poems.indexOf(item))}
  else{c=document.createElement("a");c.href=item.url;c.target="_blank";c.rel="noopener noreferrer";c.draggable=false;c.setAttribute("aria-label",label+" (opens on "+(item.platform||(item.url.includes("instagram.com")?"Instagram":"Medium"))+" in a new tab)")}
  c.className="card";
@@ -592,12 +628,131 @@ function openFilmArchive(){
  $("#media-archive-title").textContent="All Films & Reels";const grid=$("#media-archive-grid");grid.classList.add("article-grid");grid.replaceChildren(...films.map(filmCard));open($("#media-archive"))
 }
 const filmView={title:"Short Films & Reels",note:"Published on Instagram & Google Drive",viewAll:"View All Films & Reels",cards:()=>films.map(filmCard),openAll:openFilmArchive,railClass:" article-rail"};
-/* Original Music: add released tracks here as {title, cover, url, platform}. The tab shows "Coming Soon" whatever this list holds,
-   until initMusic can render track cards. Replace the fallback there when that is built. */
-const tracks=[];
+/* Original Music: released tracks, in playlist order. An entry with audio:true plays in the shared player; duration is in seconds
+   and is shown before the file is requested. Nothing is downloaded until a visitor presses play. */
+const tracks=[1,2,3,4].map((n,i)=>({title:"Beat Loop 0"+n,url:"assets/audio/beat-loop-0"+n+".mp3",audio:true,producer:"Ajitesh Channa",duration:[28,10,24,24][i]}));
+const musicPlayer=(()=>{
+ const playlist=tracks.filter(t=>t.audio),sound=new Audio();sound.preload="none";
+ const reduce=()=>matchMedia("(prefers-reduced-motion: reduce)").matches,clock=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
+ const icon={play:'<path d="M8 5v14l11-7z"/>',pause:'<path d="M7 5h4v14H7zm6 0h4v14h-4z"/>',prev:'<path d="M6 5h2.4v14H6zm13 0v14l-9.6-7z"/>',next:'<path d="M15.6 5H18v14h-2.4zM5 5l9.6 7L5 19z"/>',repeat:'<path d="M17 3l3 3-3 3M20 6H8a4 4 0 0 0-4 4v1m3 10-3-3 3-3M4 18h12a4 4 0 0 0 4-4v-1"/>',volume:'<path d="M4 9v6h4l5 4V5L8 9H4Zm12-1c2 2 2 6 0 8"/>'};
+ const glyph=n=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+icon[n]+'</svg>';
+ const el=document.createElement("div");el.className="player";
+ el.innerHTML='<h3 class="player-title"></h3><p class="player-by"></p><canvas class="player-wave" aria-hidden="true"></canvas>'+
+  '<div class="player-seek"><span class="player-now">0:00</span><input class="player-position" type="range" min="0" max="1000" step="1" value="0" aria-label="Seek"><span class="player-length"></span></div>'+
+  '<div class="player-controls"><button type="button" class="player-prev" aria-label="Previous track">'+glyph("prev")+'</button><button type="button" class="player-play"></button><button type="button" class="player-next" aria-label="Next track">'+glyph("next")+'</button><button type="button" class="player-repeat">'+glyph("repeat")+'</button>'+
+  '<label class="player-volume">'+glyph("volume")+'<input type="range" min="0" max="100" step="1" aria-label="Volume"></label></div><p class="player-error" role="status"></p>'+
+  '<ol class="playlist" aria-label="Playlist">'+playlist.map((t,i)=>'<li><button type="button" data-track="'+i+'"><span class="dot" aria-hidden="true"></span><span>'+t.title+'</span><span>'+clock(t.duration)+'</span></button></li>').join("")+'</ol>';
+ const q=c=>el.querySelector(c),title=q(".player-title"),by=q(".player-by"),canvas=q("canvas"),seek=q(".player-position"),now=q(".player-now"),length=q(".player-length"),playButton=q(".player-play"),repeatButton=q(".player-repeat"),volume=q(".player-volume input"),error=q(".player-error"),rows=[...el.querySelectorAll("[data-track]")];
+ let index=0,loaded=-1,repeat="off",pending=null,seeking=false,context=null,analyser=null,spectrum=null,wave=null;
+ const playing=()=>!sound.paused&&!sound.ended;
+ const length_of=()=>loaded===index&&isFinite(sound.duration)?sound.duration:playlist[index].duration;
+ function time(){
+  const total=length_of(),at=loaded===index?sound.currentTime:(pending||0)*total;
+  now.textContent=clock(at);length.textContent=clock(total);if(!seeking)seek.value=Math.round(at/total*1000)||0;
+  seek.setAttribute("aria-valuetext",clock(at)+" of "+clock(total))
+ }
+ function show(){
+  title.textContent=playlist[index].title;by.textContent="Producer: "+playlist[index].producer;
+  rows.forEach((r,i)=>r.setAttribute("aria-current",String(i===index)));
+  playButton.innerHTML=glyph(playing()?"pause":"play");playButton.setAttribute("aria-label",playing()?"Pause":"Play");
+  repeatButton.dataset.mode=repeat;repeatButton.setAttribute("aria-label","Repeat: "+{off:"off",all:"all tracks",one:"this track"}[repeat]);
+  time();wake()
+ }
+ const failed=()=>{error.textContent="This track couldn’t be played. Check the connection and press play again.";loaded=-1;show()};
+ // The analyser is created on the first press of play, as browsers require a gesture. Without Web Audio the music still plays.
+ function listen(){
+  if(context){if(context.state==="suspended")context.resume().catch(()=>{});return}
+  const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+  try{context=new C();const source=context.createMediaElementSource(sound);analyser=context.createAnalyser();analyser.fftSize=2048;analyser.smoothingTimeConstant=.8;
+   source.connect(analyser);analyser.connect(context.destination);spectrum=new Uint8Array(analyser.frequencyBinCount);wave=new Uint8Array(analyser.fftSize);if(context.state==="suspended")context.resume().catch(()=>{})}catch{}
+ }
+ function play(){
+  error.textContent="";
+  if(loaded!==index){loaded=index;sound.src=playlist[index].url}
+  listen();sound.play().catch(e=>{if(e.name!=="AbortError")failed()});show()
+ }
+ function pause(){sound.pause();show()}
+ // Moves to another track; it starts only if asked to.
+ function select(i,start){
+  const next=(i+playlist.length)%playlist.length;
+  if(next!==index){sound.pause();index=next;loaded=-1;pending=null;sound.removeAttribute("src");sound.load()}
+  if(start)play();else show()
+ }
+ playButton.onclick=()=>playing()?pause():play();
+ q(".player-next").onclick=()=>select(index+1,playing());
+ q(".player-prev").onclick=()=>{if(loaded===index&&sound.currentTime>3){sound.currentTime=0;time()}else select(index-1,playing())};
+ repeatButton.onclick=()=>{repeat={off:"all",all:"one",one:"off"}[repeat];show()};
+ rows.forEach((r,i)=>r.onclick=()=>{if(i===index&&playing())pause();else select(i,true)});
+ // A server without byte-range support cannot seek, and asking it to sends the track back to 0:00, so the position is left alone.
+ const reachable=at=>{for(let i=0;i<sound.seekable.length;i++)if(at>=sound.seekable.start(i)-.5&&at<=sound.seekable.end(i)+.5)return true;return false};
+ seek.addEventListener("input",()=>{seeking=true;const r=seek.value/1000;error.textContent="";
+  if(loaded!==index||!sound.readyState)pending=r;
+  else if(reachable(r*sound.duration))sound.currentTime=r*sound.duration;
+  else error.textContent="Seeking isn’t available from this server.";
+  time()});
+ // "change" does not fire when a drag ends where it began, so the release is watched too.
+ ["change","pointerup","pointercancel","blur"].forEach(n=>seek.addEventListener(n,()=>{seeking=false;time()}));
+ const setVolume=v=>{sound.volume=v/100;volume.value=v;volume.setAttribute("aria-valuetext",v+"%"+(sound.muted?", muted by the header sound button":""))};
+ // The header speaker button is the master mute. It silences whatever is playing and every later track; volume, position and playback stay as they are.
+ const mute=off=>{sound.muted=off;volume.parentNode.title=off?"Sound is off. Use the speaker button at the top to turn it on.":"";setVolume(Number(volume.value||80))};
+ const stored=Number(storage.get("ac-volume")??80);setVolume(stored>=0&&stored<=100?Math.round(stored):80);mute(!soundOn);
+ volume.addEventListener("input",()=>{setVolume(Number(volume.value));storage.set("ac-volume",volume.value)});
+ sound.addEventListener("loadedmetadata",()=>{if(pending!==null){sound.currentTime=pending*sound.duration;pending=null}time()});
+ ["timeupdate","seeked"].forEach(n=>sound.addEventListener(n,time));
+ ["play","pause"].forEach(n=>sound.addEventListener(n,show));
+ sound.addEventListener("error",()=>{if(sound.getAttribute("src"))failed()});
+ sound.addEventListener("ended",()=>{
+  if(repeat==="one"){sound.currentTime=0;play()}
+  else if(index<playlist.length-1||repeat==="all")select(index+1,true);
+  else{sound.currentTime=0;show()}
+ });
+ /* Waves: four lines, each driven by one part of the spectrum, shaped further by the live signal. They ease to a flat line when the
+    music stops, and nothing is drawn while the player is off screen or the tab is hidden. */
+ const BANDS=[[1,9,1.3,.055,1,2.2],[9,41,2.1,-.072,.66,1.6],[41,130,3.2,.09,.45,1.3],[130,420,4.5,-.11,.3,1]],amp=[0,0,0,0],phase=[0,1.7,3.1,4.6];
+ let frame=0,visible=false,ctx=canvas.getContext("2d"),W=0,H=0;
+ function size(){const k=Math.min(devicePixelRatio||1,2);W=canvas.clientWidth;H=canvas.clientHeight;canvas.width=W*k;canvas.height=H*k;if(ctx)ctx.setTransform(k,0,0,k,0,0)}
+ function paint(levels,signal){
+  ctx.clearRect(0,0,W,H);ctx.strokeStyle=getComputedStyle(el).getPropertyValue("--wave").trim();ctx.lineJoin=ctx.lineCap="round";
+  const flat=levels.every(a=>a<.004);
+  BANDS.forEach(([,,cycles,,alpha,line],k)=>{
+   if(flat&&k)return;ctx.globalAlpha=alpha;ctx.lineWidth=flat?1.5:line;ctx.beginPath();
+   for(let x=0;x<=W;x+=3){const u=x/W,envelope=Math.pow(Math.sin(Math.PI*u),1.6),live=signal?(signal[Math.floor(u*(signal.length-1))]-128)/128:0;
+    const y=H/2+envelope*levels[k]*H*.46*Math.sin(u*cycles*6.283+phase[k])*(.75+.25*Math.sin(u*9+phase[k]*.6))+envelope*live*H*.12*alpha*(flat?0:1);
+    x?ctx.lineTo(x,y):ctx.moveTo(x,y)}
+   ctx.stroke()});
+  ctx.globalAlpha=1
+ }
+ function waveFrame(){
+  frame=0;if(!visible||document.hidden||!ctx)return;
+  if(canvas.clientWidth!==W)size();
+  if(reduce()){paint(playing()?[.42,.3,.2,.12]:[0,0,0,0]);return}
+  const on=playing()&&analyser;
+  if(on){analyser.getByteFrequencyData(spectrum);analyser.getByteTimeDomainData(wave)}
+  BANDS.forEach(([from,to,,speed],k)=>{let sum=0;if(on)for(let i=from;i<to;i++)sum+=spectrum[i];
+   const goal=on?Math.min(1,Math.pow(sum/(to-from)/255,1.35)*(1+k*.22)*1.15):0;amp[k]+=(goal-amp[k])*(goal>amp[k]?.35:.12);if(amp[k]<.004&&!goal)amp[k]=0;phase[k]+=speed*(.4+amp[k]*1.8)*(on?1:.5)});
+  paint(amp,on?wave:null);
+  if(on||amp.some(a=>a>0))frame=requestAnimationFrame(waveFrame)
+ }
+ function wake(){if(!frame&&visible&&!document.hidden)frame=requestAnimationFrame(waveFrame)}
+ const stopDrawing=()=>{cancelAnimationFrame(frame);frame=0};
+ new IntersectionObserver(es=>{visible=es[es.length-1].isIntersecting;visible?wake():stopDrawing()}).observe(canvas);
+ new ResizeObserver(()=>{if(canvas.clientWidth){size();wake()}}).observe(canvas);
+ document.addEventListener("visibilitychange",()=>document.hidden?stopDrawing():wake());
+ new MutationObserver(wake).observe(document.documentElement,{attributeFilter:["data-theme"]});
+ show();
+ return {el,sound,select,pause,mute,indexOf:t=>playlist.indexOf(t),get index(){return index},get levels(){return amp.slice()},get drawing(){return !!frame},get analyser(){return analyser}}
+})();
 function initMusic(panel){
- panel.tabIndex=0;panel.innerHTML='<div class="music-soon"><span class="category-symbol"><svg viewBox="0 0 24 24" aria-hidden="true">'+categoryIcons.music+'</svg></span><p>Coming Soon</p></div>'
+ panel.append(musicPlayer.el);
+ // Leaving the Music tab hides the controls, so the music stops with them.
+ new MutationObserver(()=>{if(panel.hidden&&panel.contains(musicPlayer.el))musicPlayer.pause()}).observe(panel,{attributeFilter:["hidden"]})
 }
+function openMusic(track){
+ const dialog=$("#music-dialog");$("#music-slot").append(musicPlayer.el);open(dialog);musicPlayer.select(musicPlayer.indexOf(track),true)
+}
+$("#music-dialog").addEventListener("close",()=>{
+ const panel=$("#panel-music");panel.append(musicPlayer.el);if(panel.hidden)musicPlayer.pause()
+});
 function openWritingArchive(key,heading,card){
  $("#media-archive-title").textContent=heading;const grid=$("#media-archive-grid");grid.classList.add("article-grid");grid.replaceChildren(...writingCollections[key].items.map(card));open($("#media-archive"))
 }

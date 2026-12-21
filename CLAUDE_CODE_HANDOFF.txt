@@ -14,7 +14,7 @@ State
 - Fluid ink cursor trail (checkpoint-27): tested in Edge only; may lag the nib slightly; one untraced long task seen in the performance run; low-powered devices unmeasured. Details in CHANGELOG.md.
 - Pending roadmap (not started): Migrate the five Instagram videos to Google Drive for embedded playback, keeping their original "Watch on Instagram" links. (The viewer builds the player and the external link from the same `url`, so this needs a second field for the playback source.)
 - Deferred security: verify a Resend domain, add stronger spam protection (rate limit is in memory per instance).
-- Original Music shows "Coming Soon". The empty `tracks` list in dist/index.html is where released tracks will go.
+- Original Music (checkpoint-28) has four tracks in the `tracks` list in dist/index.html; files in dist/assets/audio/ are byte-for-byte copies of source-assets/music/. The header speaker button is the master mute for click sounds and music (not embedded videos). Seeking needs HTTP byte ranges (Vercel and scripts/dev-server.js have them). Tested in Edge only; see CHANGELOG.md for limitations.
 - Open items: the Resend testing sender and deferred spam protection (README.md).
 
 Keep

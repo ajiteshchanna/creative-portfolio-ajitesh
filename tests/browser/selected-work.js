@@ -16,7 +16,7 @@ for(const [size,opt] of only)for(const theme of ['light','dark']){
  const info=await p.$$eval('#rail .card',cs=>cs.map(c=>({tag:c.tagName,href:c.getAttribute('href'),target:c.target,rel:c.rel,label:c.getAttribute('aria-label'),text:[...c.querySelectorAll('.card-foot span')].map(s=>s.textContent),art:c.querySelector('.art').style.getPropertyValue('--art')})));
 
  ok(info.map(i=>i.text.join('|')).join()===['Chai Ki Tapri|Short Film','The Man Who Believed|Short Film','Unlike Charges…|Original Story','Tu Hai|Poetry','When OTT found the lost Authenticity in Indian Cinema!|Article'].join(),tag+' order');
- ok(await p.$$eval('#rail .card',c=>c.length)===5&&await p.evaluate(()=>archiveWorks.length)===29,tag+' rail 5, archive 29');
+ ok(await p.$$eval('#rail .card',c=>c.length)===5&&await p.evaluate(()=>archiveWorks.length)===33,tag+' rail 5, archive 33');
  for(const i of info){const u=i.art.slice(5,-2);ok((await p.request.get(NEW+u)).ok(),tag+' cover '+u)}
  await p.$eval('#rail',e=>e.closest('body').querySelector('.section.reveal').scrollIntoView());await p.waitForTimeout(900);
  await p.screenshot({path:OUT+'/'+tag+'-rail.png'});
@@ -64,7 +64,7 @@ for(const [scope] of [['#rail']]){
  const r=await ax({include:[['#rail'],['.faq'],['.section-head']]});ok(!g.length&&!r.length,tag+' axe '+g+r);
  ok(!errs.length,tag+' errors '+errs);
  // other covers, tabs
- await p.click('#tab-film');ok(await p.$$eval('#panel-film .media-card',c=>c.length)===6,'films');await p.click('#tab-music');ok((await p.textContent('#panel-music')).includes('Coming Soon'),'music');await p.click('#tab-writing');
+ await p.click('#tab-film');ok(await p.$$eval('#panel-film .media-card',c=>c.length)===6,'films');await p.click('#tab-music');ok(await p.$$eval('#panel-music .playlist button',b=>b.length)===4,'music: four tracks');await p.click('#tab-writing');
  ok(await p.$$eval('.writing-panel',ps=>ps.map(x=>x.querySelectorAll('.media-card').length).join())==='7,7,'+await p.evaluate(()=>poems.length),'writing counts');
  await ctx.close();
 }
