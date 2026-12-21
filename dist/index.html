@@ -286,9 +286,26 @@ html.piano-on .rail{margin-right:54px}
 @media(forced-colors:active){.pk{background:Canvas;border:1px solid CanvasText;box-shadow:none}.pk.on{background:Highlight}.pb{background:CanvasText}.pb.on{background:HighlightText;border:1px solid CanvasText}.pm{background:Highlight;border:1px solid CanvasText;box-shadow:none;height:5px}}
 /* Contact dialog: frosted glass. Opaque panel by default; glass only where backdrop-filter works. */
 @supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
-#contact{background:#ffffff99;-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);border-color:#0000001f;box-shadow:0 24px 64px #00000029,inset 0 1px 0 #ffffff80}
-:root[data-theme=dark] #contact{background:#00000099;border-color:#ffffff2e;box-shadow:0 24px 64px #00000080,inset 0 1px 0 #ffffff14}
-#contact .modal-head{background:transparent}}
+#contact,#video-viewer{background:#ffffff99;-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);border-color:#0000001f;box-shadow:0 24px 64px #00000029,inset 0 1px 0 #ffffff80}
+:root[data-theme=dark] #contact,:root[data-theme=dark] #video-viewer{background:#00000099;border-color:#ffffff2e;box-shadow:0 24px 64px #00000080,inset 0 1px 0 #ffffff14}
+#contact .modal-head,#video-viewer .modal-head{background:transparent}}
+/* Video viewer: one dialog for every film and reel. The iframe exists only while it is open. */
+#video-viewer{width:min(880px,calc(100vw - 26px),max(340px,calc((100dvh - 230px) * 16 / 9)))}
+#video-viewer.is-vertical{width:min(430px,calc(100vw - 26px))}
+#video-viewer .modal-head h2{min-width:0;overflow-wrap:anywhere;line-height:1.25}
+#video-viewer .modal-head .icon{flex:none}
+.video-frame{position:relative;margin-top:12px;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}
+.is-vertical .video-frame{aspect-ratio:auto;height:max(300px,min(700px,calc(100dvh - 220px)))}
+@media(max-width:500px){.is-vertical .video-frame{height:max(300px,min(700px,calc(100dvh - 260px)))}}
+.video-frame iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+.video-status{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;margin:0;padding:20px;color:#fff;font-size:14px;line-height:1.5;text-align:center;pointer-events:none}
+.video-status:empty{display:none}
+.video-status.loading::before{content:"";width:28px;height:28px;border-radius:50%;border:2px solid #ffffff40;border-top-color:#fff;animation:video-spin .8s linear infinite}
+@keyframes video-spin{to{transform:rotate(360deg)}}
+.video-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;margin-top:12px}
+.video-note{margin:0;font-size:12px;line-height:1.5;color:var(--muted)}
+.video-external{font-size:14px;font-weight:600}
+@media(prefers-reduced-motion:reduce){#video-viewer[open]{animation:none}.video-status.loading::before{animation:none}}
 </style>
 </head>
 <body>
@@ -352,6 +369,7 @@ html.piano-on .rail{margin-right:54px}
 <dialog id="contact" aria-labelledby="contacttitle"><div class="modal-head"><h2 id="contacttitle">Let's create</h2><button class="icon close" aria-label="Close"></button></div><p class="modal-sub">Tell me what you're imagining.</p><form id="contactform"><label>Your name<input name="name" maxlength="100" autocomplete="name" placeholder="Name" required></label><label>Email address<input name="email" type="email" maxlength="254" autocomplete="email" placeholder="you@example.com" required></label><div class="pair"><label>Project type<select name="type" required><option value="">Choose a type</option><option>Film / video</option><option>Writing</option><option>Creative collaboration</option><option>Other</option></select></label><label>Timeline<select name="timeline"><option>Flexible</option><option>This month</option><option>Next 1–3 months</option><option>Exploring an idea</option></select></label></div><label>About your project<textarea name="message" maxlength="5000" placeholder="What story are we telling?" required></textarea></label><div class="sr" aria-hidden="true"><label>Leave this empty<input name="contact_ref" tabindex="-1" autocomplete="off"></label></div><div class="form-foot"><span class="form-note">Your email address is only used to reply to you.</span><button type="submit" class="primary">Send message</button></div><p class="feedback" id="feedback" role="status"></p></form></dialog>
 <dialog class="gallery-dialog" id="gallery" aria-labelledby="gallerytitle"><div class="modal-head"><h2 id="gallerytitle">Creative archive</h2><button class="icon close" aria-label="Close gallery"></button></div><div class="archive-bar"><div class="writing-tabs archive-filters" role="tablist" aria-label="Archive categories" id="archive-filters"></div><p class="archive-count" id="archive-count" role="status" aria-live="polite"></p></div><div class="gallery-grid" id="grid" role="tabpanel" aria-labelledby="archive-tab-all"></div></dialog>
 <dialog class="gallery-dialog media-archive-dialog" id="media-archive" aria-labelledby="media-archive-title"><div class="modal-head"><h2 id="media-archive-title"></h2><button class="icon close" aria-label="Close archive"></button></div><div class="media-archive-grid focus-group" id="media-archive-grid"></div></dialog>
+<dialog class="video-viewer" id="video-viewer" aria-labelledby="video-title"><div class="modal-head"><h2 id="video-title"></h2><button class="icon close" type="button" aria-label="Close video"></button></div><div class="video-frame" id="video-frame"><p class="video-status" id="video-status" role="status"></p></div><div class="video-foot"><p class="video-note" id="video-note"></p><a class="video-external" id="video-external" target="_blank" rel="noopener noreferrer"></a></div></dialog>
 <dialog class="poem-reader" id="poem-reader" aria-labelledby="poem-title"><div class="poem-bar"><button class="icon close" type="button" aria-label="Close poem"></button></div><div class="poem-scroll" id="poem-scroll"><article class="poem" id="poem"><h2 class="poem-title" id="poem-title" tabindex="-1"></h2><p class="poem-author">Ajitesh Channa</p><p class="poem-date" id="poem-date"></p><div class="poem-verses" id="poem-verses"></div></article></div><nav class="poem-nav" aria-label="Poem navigation"><button type="button" id="poem-prev"></button><button type="button" id="poem-next"></button></nav><p class="sr" id="poem-status" role="status"></p></dialog>
 <script src="assets/writings/poetry/poems.js"></script>
 <script>
@@ -369,7 +387,7 @@ $("#prev").innerHTML=svg("left");$("#next").innerHTML=svg("right");$$("[data-ico
 const rail=$("#rail");function nav(){const max=rail.scrollWidth-rail.clientWidth;$("#prev").disabled=rail.scrollLeft<4;$("#next").disabled=rail.scrollLeft>=max-4}function move(d){const w=rail.querySelector(".card").getBoundingClientRect().width+16;rail.scrollBy({left:d*w,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"})}$("#prev").onclick=()=>move(-1);$("#next").onclick=()=>move(1);rail.addEventListener("scroll",nav,{passive:true});window.addEventListener("resize",nav);rail.onkeydown=e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();move(e.key==="ArrowRight"?1:-1);clickSound()}};nav();
 let openDialogs=[];function open(d){if(d.open)return;d.showModal();openDialogs.push(d);document.body.style.overflow="hidden";clickSound("open")}function close(d){if(d.open){d.close();clickSound("close")}}$$("dialog").forEach(d=>{d.querySelector(".close").onclick=()=>close(d);d.addEventListener("click",e=>{if(e.target===d){let r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close(d)}});d.addEventListener("close",()=>{openDialogs=openDialogs.filter(x=>x!==d);if(!openDialogs.length)document.body.style.overflow=""})});
 $$(".gallery-trigger").forEach(b=>b.onclick=()=>openArchive());$$(".contact-trigger").forEach(b=>b.onclick=()=>open($("#contact")));
-document.addEventListener("click",e=>{if(e.target.closest("button,summary,a.media-card,a.card,.social a,.hero-social a")&&!e.target.closest("#sound,.close,.contact-trigger,.gallery-trigger,button.card"))clickSound()});document.addEventListener("pointerover",e=>{if(audio?.state==="running"&&e.target.closest(".card,.media-card,.icon,summary")&&!e.target.closest(".card,.media-card,.icon,summary").contains(e.relatedTarget))clickSound("hover")});
+document.addEventListener("click",e=>{if(e.target.closest("button,summary,a.media-card,a.card,.social a,.hero-social a,.video-external")&&!e.target.closest("#sound,.close,.contact-trigger,.gallery-trigger,button.card"))clickSound()});document.addEventListener("pointerover",e=>{if(audio?.state==="running"&&e.target.closest(".card,.media-card,.icon,summary")&&!e.target.closest(".card,.media-card,.icon,summary").contains(e.relatedTarget))clickSound("hover")});
 $("#backtop").onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
 /* Contact form: api/contact.js emails the message. The text stays in the form unless it was sent. */
 const contactForm=$("#contactform"),feedback=$("#feedback"),sendButton=contactForm.querySelector("[type=submit]"),EMAIL="ac.ajiteshchanna@gmail.com";let sending=false;
@@ -482,8 +500,66 @@ const films=[
  {title:"Akhri Baar Bye",cover:"films/akhri-baar-bye",platform:"Instagram",url:"https://www.instagram.com/reel/DPI63KRkYJ8/"},
  {title:"Junoon: The Psycho Killer",cover:"films/junoon",platform:"Instagram",url:"https://www.instagram.com/reel/DThqe9ej6yy/"}
 ];
+/* Video viewer. Embeds are built only from a recognised https address on a trusted host; anything else stays an ordinary link.
+   A film may set format:"vertical" or "landscape" to override the shape guessed from its address. */
+function videoSource(url){
+ let u;try{u=new URL(url)}catch{return null}
+ if(u.protocol!=="https:"||u.username||u.password||u.port)return null;
+ const host=u.hostname.replace(/^www\./,""),path=u.pathname;let m;
+ if(host==="instagram.com"){m=path.match(/^\/(reel|p|tv)\/([A-Za-z0-9_-]+)\/?$/);return m?{name:"Instagram",embed:"https://www.instagram.com/"+m[1]+"/"+m[2]+"/embed/",vertical:m[1]==="reel"}:null}
+ if(host==="drive.google.com"){m=path.match(/^\/file\/d\/([A-Za-z0-9_-]+)\/(?:view|preview)\/?$/);return m?{name:"Google Drive",embed:"https://drive.google.com/file/d/"+m[1]+"/preview",vertical:false}:null}
+ let id=null,short=false;
+ if(host==="youtu.be")id=path.slice(1);
+ else if(host==="youtube.com"||host==="m.youtube.com"){
+  if(path==="/watch")id=u.searchParams.get("v");
+  else if((m=path.match(/^\/(shorts|embed)\/([^/]+)\/?$/))){id=m[2];short=m[1]==="shorts"}
+ }
+ return /^[A-Za-z0-9_-]{11}$/.test(id||"")?{name:"YouTube",embed:"https://www.youtube-nocookie.com/embed/"+id+"?rel=0&playsinline=1",vertical:short}:null
+}
+// Turns a film link into a viewer trigger. It stays a real link, so modified and middle clicks still open the platform.
+function asVideo(link,item,label){
+ const source=videoSource(item.url);if(!source)return;
+ link.dataset.video="";link.videoItem=item;link.setAttribute("aria-haspopup","dialog");link.setAttribute("aria-label",label+" (play video from "+source.name+")")
+}
+const viewer=document.getElementById("video-viewer"),videoFrame=document.getElementById("video-frame"),videoStatus=document.getElementById("video-status");
+let videoTimer=0,videoTrigger=null,videoScroll=0;
+function videoFailed(name){videoStatus.className="video-status failed";videoStatus.textContent="The player couldn’t load here. Use “Watch on "+name+"” below."}
+// Instagram's player is not laid out for less than 326px, so on the narrowest screens it is drawn at that width and scaled down.
+function fitVideo(){
+ const f=videoFrame.querySelector("iframe");if(!f)return;const w=videoFrame.clientWidth;
+ if(f.dataset.provider==="Instagram"&&w&&w<326){const k=w/326;f.style.cssText="width:326px;height:"+videoFrame.clientHeight/k+"px;transform:scale("+k+");transform-origin:0 0"}
+ else f.removeAttribute("style")
+}
+function openVideo(item,trigger){
+ const source=videoSource(item.url);if(!source)return;
+ videoTrigger=trigger;videoScroll=scrollY;
+ document.getElementById("video-title").textContent=item.title;
+ viewer.classList.toggle("is-vertical",item.format?item.format==="vertical":source.vertical);
+ const link=document.getElementById("video-external");link.href=item.url;link.textContent="Watch on "+source.name;
+ document.getElementById("video-note").textContent="If it doesn’t play here, open it on "+source.name+".";
+ videoStatus.className="video-status loading";videoStatus.textContent="Loading video…";
+ open(viewer);
+ if(navigator.onLine===false){videoFailed(source.name);return}
+ const f=document.createElement("iframe");f.title=item.title+", "+source.name+" video player";f.dataset.provider=source.name;
+ f.setAttribute("sandbox","allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-presentation allow-forms");
+ f.allow="fullscreen; encrypted-media; picture-in-picture";f.allowFullscreen=true;f.referrerPolicy="strict-origin-when-cross-origin";
+ f.addEventListener("load",()=>{clearTimeout(videoTimer);videoStatus.className="video-status";videoStatus.textContent=""});
+ f.src=source.embed;videoFrame.append(f);fitVideo();
+ videoTimer=setTimeout(videoFailed,12000,source.name)
+}
+viewer.addEventListener("close",()=>{
+ if(viewer.open)return;
+ clearTimeout(videoTimer);videoFrame.querySelectorAll("iframe").forEach(f=>f.remove());videoStatus.textContent="";
+ if(videoTrigger&&videoTrigger.isConnected)videoTrigger.focus({preventScroll:true});videoTrigger=null;
+ window.scrollTo({top:videoScroll,behavior:"instant"})
+});
+window.addEventListener("resize",fitVideo);
+document.addEventListener("click",e=>{
+ const link=e.target.closest("[data-video]");if(!link||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+ e.preventDefault();openVideo(link.videoItem,link)
+});
 function filmCard(item){
- const a=articleCard(item);a.classList.add("film-card");a.setAttribute("aria-label",item.title+" (opens video on "+item.platform+" in a new tab)");
+ const a=articleCard(item);a.classList.add("film-card");asVideo(a,item,item.title);
  const play=document.createElement("span");play.className="film-play";play.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7Z"/></svg>';a.append(play);return a
 }
 /* Selected Work, in display order. Each entry points at an item above, so covers and links are kept in one place.
@@ -501,6 +577,7 @@ function workCard(work,lazy=false){
  if(work.poem){c=document.createElement("button");c.type="button";c.setAttribute("aria-label","Read poem: "+label);c.setAttribute("aria-haspopup","dialog");c.onclick=()=>openPoem(poems.indexOf(item))}
  else{c=document.createElement("a");c.href=item.url;c.target="_blank";c.rel="noopener noreferrer";c.draggable=false;c.setAttribute("aria-label",label+" (opens on "+(item.platform||(item.url.includes("instagram.com")?"Instagram":"Medium"))+" in a new tab)")}
  c.className="card";
+ if(!work.poem&&item.platform)asVideo(c,item,label);
  const art=document.createElement("div");art.className="art";const cover=work.poem?poemCover(item):item.cover,focus=work.focus||item.focus;
  if(lazy){const img=document.createElement("img");img.alt="";img.draggable=false;img.loading="lazy";img.decoding="async";setCover(img,cover);if(item.trim)img.className="trim";art.classList.add("art-img");art.append(img)}
  else art.style.setProperty("--art",'url("'+webp(cover,1280)+'")');

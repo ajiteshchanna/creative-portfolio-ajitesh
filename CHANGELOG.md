@@ -1,5 +1,27 @@
 # Changelog
 
+## After 1.1.1
+
+- `checkpoint-26-embedded-video-player` — **Embedded video viewer.** Films and reels now open in one shared frosted-glass dialog from Selected Work, Short Films & Reels, View All and the Creative Archive, with a "Watch on …" link. Embeds are built only from recognised Instagram, Google Drive and YouTube addresses (`youtube-nocookie.com`), load only when the viewer opens, never autoplay and are removed on close. YouTube videos and Shorts are supported for future projects.
+
+### Instagram playback limitations
+Checked live in desktop Edge, signed out of Instagram:
+- Plays inside the viewer: Chai Ki Tapri (Google Drive) and Kuch Kehna Tha.
+- The Man Who Believed and Mai Kon Hu: the player loads, but pressing play opens Instagram in a new tab.
+- Akhri Baar Bye and Junoon: The Psycho Killer: Instagram shows only a preview with "Watch on Instagram".
+
+This is decided by Instagram and is not worked around. Signed-in visitors may see something different.
+
+### Interface limitations
+- Instagram's player brings its own header, footer and blank areas, and scrolls inside the frame.
+- Once focus is inside a player, Escape goes to the player; use the close button.
+- A player that loads but shows its own restriction cannot be detected, so the external link is always shown. The loading fallback appears after 12 seconds or when offline.
+- Third-party players are mocked in `tests/browser/video-viewer.js`. Safari, Firefox and real phones are untested.
+- `tests/browser/covers.js touch` crashes the browser tab on the development machine, on `main` too, so its updated film check has not run.
+
+### Pending roadmap
+- [ ] Migrate the five Instagram videos to Google Drive for embedded playback, keeping their original "Watch on Instagram" links. (The viewer builds the player and the external link from the same `url`, so this needs a second field for the playback source.)
+
 ## 1.1.1 — Frosted Glass Update
 
 Live at https://creative-portfolio-ajitesh.vercel.app. One visual refinement on top of 1.1.0; no functional change (tag `v1.1.0` is untouched).

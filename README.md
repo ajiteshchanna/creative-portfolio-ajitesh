@@ -179,6 +179,15 @@ All are in `dist/index.html` (markup, CSS and script) and each has a browser sui
 - **Institution logos** — regenerate with `node scripts/optimize-logos.js`.
 - **Frosted glass contact dialog** (1.1.1, `checkpoint-25-contact-glass`) — CSS only, at the end of the `<style>` block, inside an `@supports (backdrop-filter)` rule so other browsers keep the opaque panel. Known contrast limitation: text measures 7.17:1 or better over the page as it is, but the dark dialog's grey subtitle would fall to about 2.4:1 if bright content sat directly behind it. Check contrast again if the page behind the dialog changes (`tests/browser/contact-glass.js`).
 
+## Video viewer
+
+Films and reels open in an embedded viewer (`videoSource`, `asVideo` and `openVideo` in `dist/index.html`; suite `tests/browser/video-viewer.js`). To add a project, give it an Instagram, Google Drive or YouTube address (videos and Shorts) as its `url` and the platform name as `platform`; `format: "vertical"` or `"landscape"` overrides the guessed shape.
+
+Instagram decides whether a reel plays in an embed: at the last live check only Kuch Kehna Tha did among the five; the others open Instagram or show only a "Watch on Instagram" preview. Once focus is inside a player, Escape goes to the player, so use the close button. See CHANGELOG.md for the full list.
+
+**Pending roadmap**
+- [ ] Migrate the five Instagram videos to Google Drive for embedded playback, keeping their original "Watch on Instagram" links. (The viewer builds the player and the external link from the same `url`, so this needs a second field for the playback source.)
+
 ## Known limits
 
 - Original Music has no released tracks yet and shows "Coming Soon".

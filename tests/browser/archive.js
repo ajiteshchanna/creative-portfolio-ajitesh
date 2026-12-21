@@ -50,7 +50,7 @@ const frame = (p) => p.evaluate(() => new Promise((r) => requestAnimationFrame((
     await pick(p, 'films'); await frame(p); s = await state(p);
     ok(JSON.stringify(s.hrefs) === JSON.stringify(d.films), 'Films filter: destinations match the film list, in order');
     // Link attributes and destinations.
-    const links = await p.evaluate(() => [...document.querySelectorAll('#grid > a.card')].map((a) => [a.target, a.rel, /opens .* in a new tab\)$/.test(a.getAttribute('aria-label'))]));
+    const links = await p.evaluate(() => [...document.querySelectorAll('#grid > a.card')].map((a) => [a.target, a.rel, /(opens .* in a new tab|play video from .*)\)$/.test(a.getAttribute('aria-label'))]));
     ok(links.every(([t, r, l]) => t === '_blank' && /noopener/.test(r) && l), 'external links open in a new tab with noopener and a descriptive label');
     // Keyboard: tablist arrow keys, Home and End.
     await p.evaluate(() => document.querySelector('#archive-tab-films').focus());
