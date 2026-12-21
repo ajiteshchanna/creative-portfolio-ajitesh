@@ -2,6 +2,14 @@
 
 ## After 1.1.1
 
+- `checkpoint-27-fluid-ink-cursor` — **Fluid ink cursor trail.** A thin, tapering ribbon flows from the pen nib's tip (champagne gold in dark mode, black in light mode) and dissolves in about 700 ms. Drawn on one transparent canvas that never takes the pointer. The nib artwork, size, hotspot and hover colours are unchanged.
+
+### Cursor trail limitations
+- **Browsers:** tested in Microsoft Edge only, with a simulated mouse. Safari, Firefox and real hardware of other kinds are untested.
+- **Where it is off:** over body text and headings, text fields, open dialogs and embedded players, while a button is held, during the opening animation, on touch devices, with reduced motion and when the tab or window is inactive. Because the text column covers much of the page, the trail shows mainly in margins, gaps, and over cards, buttons and links.
+- **Lag:** the operating system draws the nib cursor itself, while the trail is painted on the next frame, so a small gap can appear on fast movements.
+- **Performance:** at 2x screen density, drawing took 0.28 ms per frame on average and 0.5 ms at the 95th percentile on the development machine. One long task (over 50 ms) was recorded during that run and its source was not traced. Low-powered devices have not been measured. Suite: `tests/browser/ink-trail.js`.
+
 - `checkpoint-26-embedded-video-player` — **Embedded video viewer.** Films and reels now open in one shared frosted-glass dialog from Selected Work, Short Films & Reels, View All and the Creative Archive, with a "Watch on …" link. Embeds are built only from recognised Instagram, Google Drive and YouTube addresses (`youtube-nocookie.com`), load only when the viewer opens, never autoplay and are removed on close. YouTube videos and Shorts are supported for future projects.
 
 ### Instagram playback limitations

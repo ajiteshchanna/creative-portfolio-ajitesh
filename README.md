@@ -188,6 +188,10 @@ Instagram decides whether a reel plays in an embed: at the last live check only 
 **Pending roadmap**
 - [ ] Migrate the five Instagram videos to Google Drive for embedded playback, keeping their original "Watch on Instagram" links. (The viewer builds the player and the external link from the same `url`, so this needs a second field for the playback source.)
 
+## Ink cursor trail
+
+The last part of the cursor code in `dist/index.html` draws a short ink stroke behind the pen nib on a `#ink-trail` canvas (suite `tests/browser/ink-trail.js`). Tested in Edge only. It is deliberately off over text, fields, dialogs and players, on touch devices and with reduced motion. The nib can lead the trail slightly on fast movements, and frame cost (about 0.3 ms at 2x density) has not been measured on low-powered devices. Details in CHANGELOG.md.
+
 ## Known limits
 
 - Original Music has no released tracks yet and shows "Coming Soon".

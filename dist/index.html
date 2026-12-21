@@ -251,14 +251,15 @@ html.intro-on #intro{display:flex;animation:intro-out 2.4s linear forwards}
 @media(prefers-reduced-motion:reduce){#intro{display:none!important}}
 /* Creative cursor: a fountain-pen nib, tip at the hotspot (2,2). Only for a mouse or trackpad, never with reduced motion.
    The image cursors cannot animate, so the nib that follows the mouse over clickable things is drawn in the page and fades its colour. */
-#nib{display:none}
+#nib,#ink-trail{display:none}
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
 html{--nib:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='27' height='27' viewBox='0 0 30 30'%3E%3Cg transform='translate(2.222 2.222) scale(1.1) rotate(-45)'%3E%3Cpath d='M0 0C-2.5 5.5-7 11-7 18C-7 21-5.5 23-4 24L4 24C5.5 23 7 21 7 18C7 11 2.5 5.5 0 0ZM-.6 2.8H.6V13.4H-.6Z M0 13.6A1.9 1.9 0 1 1 0 17.4A1.9 1.9 0 1 1 0 13.6ZM-5 25.4H5V28.6H-5Z' fill='none' stroke='%23ffffff' stroke-width='1.8' stroke-linejoin='round'/%3E%3Cpath d='M0 0C-2.5 5.5-7 11-7 18C-7 21-5.5 23-4 24L4 24C5.5 23 7 21 7 18C7 11 2.5 5.5 0 0ZM-.6 2.8H.6V13.4H-.6Z M0 13.6A1.9 1.9 0 1 1 0 17.4A1.9 1.9 0 1 1 0 13.6Z' fill='%231d1f1c' fill-rule='evenodd'/%3E%3Cpath d='M-5 25.4H5V28.6H-5Z' fill='%231d1f1c'/%3E%3C/g%3E%3C/svg%3E");--nib-big:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='31' height='31' viewBox='0 0 30 30'%3E%3Cg transform='translate(2.222 2.222) scale(1.1) rotate(-45)'%3E%3Cpath d='M0 0C-2.5 5.5-7 11-7 18C-7 21-5.5 23-4 24L4 24C5.5 23 7 21 7 18C7 11 2.5 5.5 0 0ZM-.6 2.8H.6V13.4H-.6Z M0 13.6A1.9 1.9 0 1 1 0 17.4A1.9 1.9 0 1 1 0 13.6ZM-5 25.4H5V28.6H-5Z' fill='none' stroke='%23ffffff' stroke-width='1.8' stroke-linejoin='round'/%3E%3Cpath d='M0 0C-2.5 5.5-7 11-7 18C-7 21-5.5 23-4 24L4 24C5.5 23 7 21 7 18C7 11 2.5 5.5 0 0ZM-.6 2.8H.6V13.4H-.6Z M0 13.6A1.9 1.9 0 1 1 0 17.4A1.9 1.9 0 1 1 0 13.6Z' fill='%23dc2626' fill-rule='evenodd'/%3E%3Cpath d='M-5 25.4H5V28.6H-5Z' fill='%23dc2626'/%3E%3C/g%3E%3C/svg%3E");--nib-fill:#1d1f1c;--nib-edge:#ffffff;--nib-hover:#dc2626}
 :root[data-theme=dark]{--nib:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='27' height='27' viewBox='0 0 30 30'%3E%3Cg transform='translate(2.222 2.222) scale(1.1) rotate(-45)'%3E%3Cpath d='M0 0C-2.5 5.5-7 11-7 18C-7 21-5.5 23-4 24L4 24C5.5 23 7 21 7 18C7 11 2.5 5.5 0 0ZM-.6 2.8H.6V13.4H-.6Z M0 13.6A1.9 1.9 0 1 1 0 17.4A1.9 1.9 0 1 1 0 13.6ZM-5 25.4H5V28.6H-5Z' fill='none' stroke='%23000000' stroke-width='1.8' stroke-linejoin='round'/%3E%3Cpath d='M0 0C-2.5 5.5-7 11-7 18C-7 21-5.5 23-4 24L4 24C5.5 23 7 21 7 18C7 11 2.5 5.5 0 0ZM-.6 2.8H.6V13.4H-.6Z M0 13.6A1.9 1.9 0 1 1 0 17.4A1.9 1.9 0 1 1 0 13.6Z' fill='%23c8a66a' fill-rule='evenodd'/%3E%3Cpath d='M-5 25.4H5V28.6H-5Z' fill='%23c8a66a'/%3E%3C/g%3E%3C/svg%3E");--nib-big:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='31' height='31' viewBox='0 0 30 30'%3E%3Cg transform='translate(2.222 2.222) scale(1.1) rotate(-45)'%3E%3Cpath d='M0 0C-2.5 5.5-7 11-7 18C-7 21-5.5 23-4 24L4 24C5.5 23 7 21 7 18C7 11 2.5 5.5 0 0ZM-.6 2.8H.6V13.4H-.6Z M0 13.6A1.9 1.9 0 1 1 0 17.4A1.9 1.9 0 1 1 0 13.6ZM-5 25.4H5V28.6H-5Z' fill='none' stroke='%23000000' stroke-width='1.8' stroke-linejoin='round'/%3E%3Cpath d='M0 0C-2.5 5.5-7 11-7 18C-7 21-5.5 23-4 24L4 24C5.5 23 7 21 7 18C7 11 2.5 5.5 0 0ZM-.6 2.8H.6V13.4H-.6Z M0 13.6A1.9 1.9 0 1 1 0 17.4A1.9 1.9 0 1 1 0 13.6Z' fill='%23ffffff' fill-rule='evenodd'/%3E%3Cpath d='M-5 25.4H5V28.6H-5Z' fill='%23ffffff'/%3E%3C/g%3E%3C/svg%3E");--nib-fill:#c8a66a;--nib-edge:#000000;--nib-hover:#ffffff}
 html{cursor:var(--nib) 2 2,auto}
 :is(a[href],button:not(:disabled),summary,[role=button],[role=tab],select){cursor:var(--nib-big) 2 2,pointer}
 :where(p,h1,h2,h3,h4,h5,h6,li,blockquote,figcaption,dt,dd,.role,.status):not(:is(a,button,summary,label,[role=button]) *){cursor:text}
-#nib{display:block;position:fixed;left:0;top:0;width:27px;height:27px;z-index:1100;pointer-events:none;will-change:transform}
+#ink-trail{display:block;position:fixed;left:0;top:0;z-index:1090;pointer-events:none}
+ #nib{display:block;position:fixed;left:0;top:0;width:27px;height:27px;z-index:1100;pointer-events:none;will-change:transform}
 #nib i{display:block;width:27px;height:27px;transform-origin:2px 2px;transform:scale(1);opacity:0;transition:transform .18s ease-out,opacity .1s}
 #nib svg{display:block;width:27px;height:27px;overflow:visible}
 #nib .e{fill:none;stroke:var(--nib-edge);stroke-width:1.8;stroke-linejoin:round}
@@ -720,6 +721,66 @@ const observer=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){
  document.addEventListener("pointerleave",clear);document.documentElement.addEventListener("mouseleave",clear);
  addEventListener("blur",clear);document.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse")clear()},true);
  query.addEventListener("change",clear);
+})();
+// Fluid ink trail: a short tapering stroke that flows from the nib tip and dissolves. Decoration only: the canvas never takes the pointer,
+// draws nothing while the mouse is still, and is off over text, fields, players, dialogs, on touch and with reduced motion.
+(()=>{
+ const query=matchMedia("(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)"),root=document.documentElement;
+ const LIFE=700,MAX_LENGTH=340,BANDS=[[0,.35,.85],[.35,.55,.64],[.55,.75,.4],[.75,1,.18]];
+ const TEXT="p,h1,h2,h3,h4,h5,h6,li,blockquote,figcaption,dt,dd,.role,.status",OWN="input,textarea,select,[contenteditable],iframe,dialog";
+ let canvas=null,ctx=null,points=[],frame=0,box=null,target=null,allowed=false,width=2.6;
+ const wipe=()=>{if(box){ctx.clearRect(box[0],box[1],box[2]-box[0],box[3]-box[1]);box=null}};
+ const stop=()=>{points=[];cancelAnimationFrame(frame);frame=0;if(ctx)wipe()};
+ const size=()=>{if(!canvas)return;const k=Math.min(devicePixelRatio||1,2);canvas.width=innerWidth*k;canvas.height=innerHeight*k;canvas.style.width=innerWidth+"px";canvas.style.height=innerHeight+"px";ctx.setTransform(k,0,0,k,0,0);box=null};
+ const allows=el=>!!el&&el.closest&&!el.closest(OWN)&&!(el.closest(TEXT)&&!el.closest("a,button,summary,label,[role=button]"));
+ // Catmull-Rom through the recorded positions, sampled every few pixels, so quick movement still draws a curve.
+ const samples=(points,now)=>{const out=[];for(let i=0;i<points.length-1;i++){const a=points[i-1]||points[i],b=points[i],c=points[i+1],d=points[i+2]||c;
+   const n=Math.max(1,Math.min(24,Math.ceil(Math.hypot(c.x-b.x,c.y-b.y)/3)));
+   for(let j=i?1:0;j<=n;j++){const t=j/n,t2=t*t,t3=t2*t,f=(k)=>.5*(2*b[k]+(c[k]-a[k])*t+(2*a[k]-5*b[k]+4*c[k]-d[k])*t2+(3*b[k]-a[k]-3*c[k]+d[k])*t3);
+    const age=now-(b.t+(c.t-b.t)*t),life=Math.min(1,Math.max(0,age/LIFE)),travel=b.d+(c.d-b.d)*t;
+    out.push({x:f("x"),y:f("y"),life,h:(b.w+(c.w-b.w)*t)/2*Math.pow(1-life,.8)*Math.min(1,.3+age/110)*(1+.14*Math.sin(travel*.11))})}}
+  return out};
+ // One stroke: a ribbon whose half-width follows the samples, filled in a few age bands so the tail dissolves.
+ const paint=(stroke,now,b)=>{
+  const s=samples(stroke,now),left=[],right=[];
+  s.forEach((q,i)=>{const a=s[i-1]||q,c=s[i+1]||q,dx=c.x-a.x,dy=c.y-a.y,m=Math.hypot(dx,dy)||1,nx=-dy/m*q.h,ny=dx/m*q.h;
+   left.push([q.x+nx,q.y+ny]);right.push([q.x-nx,q.y-ny]);b[0]=Math.min(b[0],q.x-6);b[1]=Math.min(b[1],q.y-6);b[2]=Math.max(b[2],q.x+6);b[3]=Math.max(b[3],q.y+6)});
+  BANDS.forEach(([from,to,alpha])=>{let first=-1,last=-1;s.forEach((q,i)=>{if(q.life>=from&&q.life<to){if(first<0)first=i;last=i}});if(first<0)return;
+   const end=Math.min(s.length-1,last+1);if(end===first)return;ctx.globalAlpha=alpha;ctx.beginPath();ctx.moveTo(...left[first]);
+   for(let i=first+1;i<=end;i++)ctx.lineTo(...left[i]);for(let i=end;i>=first;i--)ctx.lineTo(...right[i]);ctx.closePath();ctx.fill()});
+  const head=s[s.length-1];if(head.h>.2&&head.life<.35){ctx.globalAlpha=.85;ctx.beginPath();ctx.arc(head.x,head.y,head.h,0,7);ctx.fill()}
+ };
+ const draw=()=>{
+  frame=0;const now=performance.now();
+  while(points.length&&now-points[0].t>=LIFE)points.shift();
+  wipe();
+  if(!points.length)return;
+  const strokes=[];points.forEach((q,i)=>{if(!i||q.brk)strokes.push([]);strokes[strokes.length-1].push(q)});
+  const b=[1e9,1e9,-1e9,-1e9];ctx.fillStyle=root.dataset.theme==="dark"?"#c8a66a":"#000000";
+  strokes.forEach(st=>{if(st.length>1)paint(st,now,b)});
+  ctx.globalAlpha=1;if(b[2]>b[0])box=[Math.floor(b[0]),Math.floor(b[1]),Math.ceil(b[2]),Math.ceil(b[3])];
+  frame=requestAnimationFrame(draw)
+ };
+ document.addEventListener("pointermove",e=>{
+  if(!query.matches||e.pointerType!=="mouse")return stop();
+  if(e.target!==target){target=e.target;allowed=allows(target)}
+  // Not while a button is held (selecting text, dragging a rail or the Piano Scroll), during the opening, or with a dialog open.
+  if(!allowed||e.buttons||root.classList.contains("intro-on")||document.querySelector("dialog[open]"))return stop();
+  if(!canvas){canvas=document.createElement("canvas");canvas.id="ink-trail";canvas.setAttribute("aria-hidden","true");ctx=canvas.getContext("2d");if(!ctx){canvas=null;return}document.body.append(canvas);size()}
+  const now=performance.now(),last=points[points.length-1];
+  let gap=last?Math.hypot(e.clientX-last.x,e.clientY-last.y):0;
+  const brk=!last||gap>240||now-last.t>120;
+  if(!brk&&gap<2)return;
+  const speed=brk?0:gap/Math.max(8,now-last.t);width=brk?2.6:width*.7+(4.4-Math.min(speed,2)*1.5)*.3;
+  points.push({x:e.clientX,y:e.clientY,t:now,w:width,brk,d:last?last.d+(brk?0:gap):0});
+  while(points.length>2&&points[points.length-1].d-points[0].d>MAX_LENGTH)points.shift();
+  if(!frame)frame=requestAnimationFrame(draw)
+ },{passive:true});
+ // A still mouse adds nothing: after a pause the next movement starts a fresh stroke, while the old one finishes dissolving.
+ document.addEventListener("pointerdown",stop,true);document.documentElement.addEventListener("mouseleave",stop);
+ addEventListener("blur",stop);document.addEventListener("visibilitychange",()=>{if(document.hidden)stop()});
+ addEventListener("scroll",()=>{target=null},{passive:true});addEventListener("resize",()=>{stop();size()});query.addEventListener("change",stop);
+ new MutationObserver(()=>{if(document.querySelector("dialog[open]"))stop()}).observe(document.body,{subtree:true,attributeFilter:["open"]});
 })();
 // Portrait ink reveal: hover / touch hold / keyboard hold reveals the creative portrait through an organic ink mask inside the photo circle.
 (()=>{const av=document.querySelector(".avatar");if(!av)return;
