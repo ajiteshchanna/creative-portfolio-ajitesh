@@ -59,7 +59,7 @@ node tests/browser/run.js
 node tests/browser/compare.js checkpoint-10-cleanup
 ```
 
-- `run.js` runs the behaviour suites: Selected Work, cover rails and archives, and the contact form. Each can also be run on its own.
+- `run.js` runs the behaviour suites: Selected Work, cover rails and archives, the contact form and the Piano Scroll bar. Each can also be run on its own.
 - `compare.js <ref> [sizes]` compares the working site with the one in a commit or tag (default `HEAD`), state by state, at 1440, 768, 390 and 320px in both themes. After an intended visual change, expect differences and review the saved screenshots.
 
 Both take a few minutes. Run one at a time, since a heavily loaded machine can time out the browser.
@@ -154,6 +154,10 @@ With that version the script reproduces the committed files byte for byte. A new
 ## What must stay intact
 
 Pure white (#ffffff) light and pure black (#000000) dark mode; custom geometric heading font including the subtitle; Arvo body and secondary typography; selected work rail; category tabs and cover rails with four visible on desktop where space permits; drag/touch, arrows, view-all archives, previews, focus blur, reveal transitions, interactions and synthesized Web Audio sounds. Theme and sound preferences are localStorage-backed.
+
+## Piano Scroll
+
+The keyboard-shaped bar on the right edge mirrors the page's scroll position and also lets you click, drag or use the keyboard (arrow keys, Page Up/Down, Home, End) to scroll. Native scrolling is untouched. It is built in `dist/index.html` (the `.piano` styles, the `#piano` element and the script at the end) and covered by `tests/browser/piano-scroll.js`.
 
 ## Known limits
 
